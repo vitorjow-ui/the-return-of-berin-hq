@@ -48,16 +48,20 @@ jobs:
            orig=root/f'episodio{ep}-original.mp4'
            old=root/f'the-return-of-berin-episodio-0{ep}-com-trilha.mp4'
            orig_audio=pcm(orig)
-           old_audio=pcm(old)
+           prior=root/f'public-mix-{ep}.mp4'
+           old_audio=pcm(prior if prior.exists() else old)
            dur=float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(orig)))
            n=round(dur*F)
-           if min(len(orig_audio),len(old_audio))<n-12000: raise ValueError('Unexpected audio duration')
+           if len(orig_audio)<n-12000: raise ValueError('Original is unexpectedly short')
+           if len(old_audio)<n-11*F: raise ValueError('Published cutoff exceeds repair window')
+           print(ep,'old_audio',len(old_audio)/F,'original_audio',len(orig_audio)/F,'target',dur,flush=True)
            def ensure(a): return np.pad(a[:n],((0,max(0,n-len(a))), (0,0)))
            orig_audio=ensure(orig_audio)
            approved=ensure(old_audio)
-           length=F*9
+           seconds=14
+           length=F*seconds
            t=np.arange(length)/F
-           sample=music[int(41.8*F):int(41.8*F)+length].copy()
+           sample=music[int(36.8*F):int(36.8*F)+length].copy()
            if len(sample)!=length: raise ValueError('Missing official cue')
            # Smooth speech-dependent attenuation; do not turn down the original dialogue/effects.
            end_original=orig_audio[-length:].copy()
@@ -71,9 +75,9 @@ jobs:
             gain += coeff*(target-gain); side[i]=gain
            music_gain=(.74*np.interp(t,np.arange(len(side))/50,side))[:,None]
            # Use the track's naturally decaying phrase, finishing in a raised-cosine fade.
-           fade=np.cos((np.clip((t-(9-.52))/.52,0,1)*np.pi)/2)**2
+           fade=np.cos((np.clip((t-(seconds-.52))/.52,0,1)*np.pi)/2)**2
            candidate=end_original+sample*music_gain*fade[:,None]
-           # Preserve the earlier approved mix and hand off between versions during the last nine seconds.
+           # Preserve the earlier approved mix and hand off between versions during the last fourteen seconds.
            weight=(np.sin(np.clip(t/1.6,0,1)*np.pi/2)**2)[:,None]
            approved[-length:]=approved[-length:]*(1-weight)+candidate*weight
            peak=float(np.max(np.abs(approved[-length:])))
@@ -83,12 +87,14 @@ jobs:
             f.setnchannels(2);f.setsampwidth(2);f.setframerate(F)
             f.writeframes(np.round(np.clip(approved,-.998,.998)*32767).astype('<i2').tobytes())
            output=root/f'the-return-of-berin-episodio-0{ep}-final-corrigido.mp4'
-           sp.run(['ffmpeg','-v','error','-y','-i',str(orig),'-i',str(stem),'-map','0:v:0','-map','1:a:0','-map','0:s:0?','-map_metadata','0','-map_chapters','0','-c:v','copy','-c:a','aac','-b:a','176k','-c:s','copy','-t',str(dur),'-metadata:s:a:0','language=por','-movflags','+faststart',str(output)],check=True)
+           sp.run(['ffmpeg','-v','error','-y','-i',str(orig),'-i',str(stem),'-map','0:v:0','-map','1:a:0','-map','0:s:0?','-map_metadata','0','-map_chapters','0','-c:v','copy','-af','asetpts=N/SR/TB','-c:a','aac','-b:a','176k','-c:s','copy','-t',str(dur),'-metadata:s:a:0','language=por','-movflags','+faststart',str(output)],check=True)
            for spec in ('0:v:0','0:s:0'):
             hashes=[run('ffmpeg','-v','error','-i',str(f),'-map',spec,'-c','copy','-f','hash','-hash','sha256','-').strip() for f in (orig,output)]
             if hashes[0]!=hashes[1]: raise ValueError(f'Changed packets: episode {ep}, {spec}')
            end=pcm(output)
-           if len(end)<n-12000: raise ValueError('Rendered audio shorter than expected')
+           audio_dur=float(run('ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=duration','-of','csv=p=0',str(output)))
+           if len(end)<n-3840 or audio_dur<dur-.055: raise ValueError(f'Rendered audio too short: actual {audio_dur}, expected {dur}')
+           print(ep,'corrected_audio',audio_dur,'target',dur,flush=True)
            for probe in (1.5, .75, .3, .13):
             i=n-round(probe*F); j=i+round(.08*F)
             if rms(end[i:j]) < -80: raise ValueError(f'Unexpected silence before the last frame: {probe}s')
