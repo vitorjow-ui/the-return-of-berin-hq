@@ -29,7 +29,9 @@
     />
     <link rel="stylesheet" href="assets/modern-normalize.css" />
     <link rel="stylesheet" href="berin.css" />
-    <script src="berin.js?v=episodio-3" defer></script>
+    <link rel="stylesheet" href="avaliacoes.css">
+    <script src="avaliacoes.js" defer></script>
+    <script src="berin.js?v=avaliacoes-1" defer></script>
   </head>
   <body>
     <div id="library">
@@ -344,6 +346,32 @@
         ><button id="cancel-next">Cancelar</button>
       </div>
       <a class="direct" id="direct">Abrir vídeo direto</a>
+      <section id="reviews" class="reviews" aria-labelledby="reviews-title" hidden>
+        <div class="review-heading">
+          <h3 id="reviews-title">Avaliações do episódio</h3>
+          <p id="review-score"></p>
+        </div>
+        <form id="review-form">
+          <fieldset id="review-fields">
+            <legend>Sua nota</legend>
+            <div class="rating-choices"><label><input type="radio" name="stars" value="0" required aria-label="0 estrelas"><span aria-hidden="true">0</span></label>
+<label><input type="radio" name="stars" value="1" required aria-label="1 estrela"><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="2" required aria-label="2 estrelas"><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="3" required aria-label="3 estrelas"><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="4" required aria-label="4 estrelas"><span aria-hidden="true">★</span></label>
+<label><input type="radio" name="stars" value="5" required aria-label="5 estrelas"><span aria-hidden="true">★</span></label><output id="review-choice" aria-live="polite"></output></div>
+            <label for="review-comment">Comentário <small>(opcional)</small></label>
+            <textarea id="review-comment" maxlength="600" rows="2" placeholder="O que você achou deste episódio?"></textarea>
+            <div class="review-submit"><button class="button primary small" id="review-submit">Publicar avaliação</button><small>Notas e comentários são públicos.</small></div>
+          </fieldset>
+        </form>
+        <p id="review-status" role="status"></p>
+        <button id="review-retry" type="button" hidden>Tentar novamente</button>
+        <h4>Comentários</h4>
+        <ul id="review-list"></ul>
+        <p id="review-empty" hidden>Os comentários aparecerão aqui.</p>
+        <button id="review-more" type="button" hidden>Ver mais comentários</button>
+      </section>
     </dialog>
     <section id="reader" hidden aria-label="Leitor de quadrinhos">
       <h2 id="title"></h2>

@@ -112,6 +112,7 @@ function showMovie(key) {
   clearCountdown();
   resetMedia();
   playingKey = key;
+  episodeReviews.open(key);
   player.replaceChildren();
   player.poster = "assets/" + movie.poster + ".webp";
   if (movie.captions) {
@@ -143,6 +144,7 @@ function hideMovie() {
   clearCountdown();
   resetMedia();
   playingKey = undefined;
+  episodeReviews.close();
   if (screenDialog.open) screenDialog.close();
 }
 function closeMovie() {
@@ -169,7 +171,7 @@ screenDialog.addEventListener("click", (event) => {
 });
 player.addEventListener("ended", () => {
   const next = movies[playingKey]?.next;
-  if (!next || document.hidden) return;
+  if (!next || document.hidden || episodeReviews.isEditing()) return;
   const end = Date.now() + 8000;
   $("next-video").href = "#" + next;
   $("up-next").hidden = false;
@@ -187,6 +189,7 @@ player.addEventListener("ended", () => {
   countdown = setInterval(tick, 250);
 });
 $("cancel-next").onclick = clearCountdown;
+$("review-form").addEventListener("focusin", clearCountdown);
 player.addEventListener("play", clearCountdown);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) clearCountdown();
