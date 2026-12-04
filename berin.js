@@ -8,18 +8,29 @@ const movies = {
     title: "O Despertar",
     label: "Episódio 01",
     poster: "despertar",
+    next: "video-episodio-2",
     path: "video/episodio-1/the-return-of-berin-episodio-01-com-trilha.mp4",
   },
   "video-episodio-2": {
     title: "A Dívida dos Deuses",
     label: "Episódio 02",
     poster: "zaros",
+    next: "video-episodio-3",
     path: "video/episodio-2/the-return-of-berin-episodio-02-com-trilha.mp4",
+  },
+  "video-episodio-3": {
+    title: "O Arqueiro e o Ladrão",
+    label: "Episódio 03",
+    poster: "arqueiro",
+    path: "video/episodio-3/index.m3u8",
+    stream: true,
+    captions: "video/episodio-3/pt-br.vtt",
   },
   trailer: {
     title: "Trailer oficial",
     label: "The Return of Berin",
     poster: "ritual",
+    captions: "assets/trailer.vtt",
     path: "video/trailer/the-return-of-berin-trailer-zaros.mp4",
   },
 };
@@ -48,41 +59,89 @@ const screenDialog = $("screen");
 const player = $("player");
 let playingKey,
   countdown,
+  hls,
+  mediaSession = 0,
   returnHash = "#episodios",
   opener;
 function clearCountdown() {
   clearInterval(countdown);
   $("up-next").hidden = true;
 }
+function resetMedia() {
+  mediaSession += 1;
+  player.pause();
+  hls?.destroy();
+  hls = undefined;
+  player.removeAttribute("src");
+  player.load();
+  $("player-error").hidden = true;
+}
+function tryPlay() {
+  player.play().catch(() => {});
+}
+async function loadStream(url, session) {
+  if (player.canPlayType("application/vnd.apple.mpegurl")) {
+    player.src = url;
+    tryPlay();
+    return;
+  }
+  const showError = () => {
+    if (session !== mediaSession) return;
+    const error = $("player-error");
+    error.textContent = "Não foi possível reproduzir o vídeo neste navegador.";
+    error.hidden = false;
+  };
+  try {
+    const { default: Hls } = await import("./assets/hls-1.6.15.min.js");
+    if (session !== mediaSession) return;
+    if (!Hls.isSupported()) return showError();
+    hls = new Hls();
+    hls.on(Hls.Events.ERROR, (_, event) => {
+      if (event.fatal) showError();
+    });
+    hls.once(Hls.Events.MANIFEST_PARSED, tryPlay);
+    hls.loadSource(url);
+    hls.attachMedia(player);
+  } catch {
+    showError();
+  }
+}
 function showMovie(key) {
   if (screenDialog.open && playingKey === key) return;
   const movie = movies[key];
   clearCountdown();
+  resetMedia();
   playingKey = key;
-  player.pause();
   player.replaceChildren();
   player.poster = "assets/" + movie.poster + ".webp";
-  player.src = mediaRoot + movie.path;
-  if (key === "trailer") {
+  if (movie.captions) {
     const track = document.createElement("track");
     Object.assign(track, {
       kind: "captions",
       label: "Português (Brasil)",
       srclang: "pt-BR",
-      src: "assets/trailer.vtt",
+      src: movie.captions,
     });
     player.append(track);
   }
   $("screen-kind").textContent = movie.label;
   $("screen-title").textContent = movie.title;
   player.setAttribute("aria-label", movie.label + " · " + movie.title);
-  $("direct").href = player.src;
+  const url = mediaRoot + movie.path;
+  const direct = $("direct");
+  direct.hidden = Boolean(movie.stream);
+  direct.href = url;
   if (!screenDialog.open) screenDialog.showModal();
-  player.play().catch(() => {});
+  if (movie.stream) {
+    loadStream(url, mediaSession);
+  } else {
+    player.src = url;
+    tryPlay();
+  }
 }
 function hideMovie() {
   clearCountdown();
-  player.pause();
+  resetMedia();
   playingKey = undefined;
   if (screenDialog.open) screenDialog.close();
 }
@@ -109,18 +168,20 @@ screenDialog.addEventListener("click", (event) => {
     closeMovie();
 });
 player.addEventListener("ended", () => {
-  if (playingKey !== "video-episodio-1" || document.hidden) return;
+  const next = movies[playingKey]?.next;
+  if (!next || document.hidden) return;
   const end = Date.now() + 8000;
+  $("next-video").href = "#" + next;
   $("up-next").hidden = false;
   const tick = () => {
     const seconds = Math.ceil((end - Date.now()) / 1000);
     if (seconds <= 0) {
       clearCountdown();
-      location.hash = "video-episodio-2";
+      location.hash = next;
       return;
     }
     $("countdown").textContent =
-      "A seguir: A Dívida dos Deuses em " + seconds + " s";
+      `A seguir: ${movies[next].title} em ${seconds} s`;
   };
   tick();
   countdown = setInterval(tick, 250);

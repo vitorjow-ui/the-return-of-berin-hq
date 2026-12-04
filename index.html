@@ -29,7 +29,7 @@
     />
     <link rel="stylesheet" href="assets/modern-normalize.css" />
     <link rel="stylesheet" href="berin.css" />
-    <script src="berin.js" defer></script>
+    <script src="berin.js?v=episodio-3" defer></script>
   </head>
   <body>
     <div id="library">
@@ -70,7 +70,7 @@
               </h1>
               <div class="meta">
                 <span>Minissérie animada</span><i></i
-                ><span>Fantasia sombria</span><i></i><span>2 episódios</span
+                ><span>Fantasia sombria</span><i></i><span>3 episódios</span
                 ><b>Full HD</b>
               </div>
               <p class="synopsis">
@@ -175,6 +175,31 @@
                   </p>
                 </div></a
               >
+            </article>
+            <article class="video-card" data-kind="episodio">
+              <a class="card-link" href="#video-episodio-3">
+                <div class="still">
+                  <img src="assets/arqueiro.webp" alt="" loading="lazy" />
+                  <span class="thumb-play">
+                    <svg class="icon i-play" aria-hidden="true">
+                      <use href="assets/icons.svg#play" />
+                    </svg>
+                  </span>
+                  <span class="duration">
+                    <svg class="icon i-clock-3" aria-hidden="true">
+                      <use href="assets/icons.svg#clock-3" />
+                    </svg>
+                    7 min
+                  </span>
+                </div>
+                <div class="card-caption">
+                  <p class="overline">Episódio 03</p>
+                  <h3>O Arqueiro e o Ladrão</h3>
+                  <p class="description">
+                    Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.
+                  </p>
+                </div>
+              </a>
             </article>
             <article class="video-card" data-kind="trailer">
               <a class="card-link" href="#trailer"
@@ -311,9 +336,10 @@
         </button>
       </div>
       <video id="player" controls playsinline preload="none"></video>
+      <p id="player-error" role="status" hidden></p>
       <div id="up-next" hidden>
         <span id="countdown" role="status"></span
-        ><a class="button primary small" href="#video-episodio-2"
+        ><a id="next-video" class="button primary small" href="#video-episodio-2"
           >Assistir agora</a
         ><button id="cancel-next">Cancelar</button>
       </div>
