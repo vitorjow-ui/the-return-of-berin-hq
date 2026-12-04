@@ -9,7 +9,36 @@ const episodeReviews = (() => {
   const number = new Intl.NumberFormat("pt-BR", {maximumFractionDigits:1});
   const date = new Intl.DateTimeFormat("pt-BR", {dateStyle:"short"});
   const storageKey = "berin-review-key-v1";
+  const cardRequests = new Map();
   let active, key;
+
+  function ratingSummary({total, average}) {
+    return total === 0 ? "Sem avaliações" :
+      "★ " + number.format(average) + "/5 · " + total.toLocaleString("pt-BR") +
+      (total === 1 ? " avaliação" : " avaliações");
+  }
+
+  async function loadCard(card) {
+    const episode = card.dataset.ratingEpisode;
+    cardRequests.get(episode)?.abort();
+    const controller = new AbortController();
+    cardRequests.set(episode, controller);
+    try {
+      const data = await api({episode, controller}, {publicRead:true});
+      if (controller.signal.aborted) return;
+      card.textContent = ratingSummary(data);
+      card.toggleAttribute("data-rated", data.total > 0);
+    } catch {
+      if (!controller.signal.aborted) {
+        card.textContent = "Avaliações indisponíveis";
+        card.removeAttribute("data-rated");
+      }
+    } finally {
+      if (cardRequests.get(episode) === controller) cardRequests.delete(episode);
+    }
+  }
+
+  document.querySelectorAll("[data-rating-episode]").forEach(loadCard);
   function voterKey() {
     if (key) return key;
     try { key = localStorage.getItem(storageKey); } catch {}
@@ -38,10 +67,10 @@ const episodeReviews = (() => {
     if (active) drafts.set(active.episode,draft());
     paint();
   });
-  async function api(view,{before,body} = {}) {
+  async function api(view,{before,body,publicRead = false} = {}) {
     const url = new URL("https://berin-avaliacoes.vitor-jow.chatgpt.site/episodios/" + view.episode + "/avaliacoes");
     if (before) url.searchParams.set("antes",before);
-    const headers = {"X-Review-Key":voterKey()};
+    const headers = publicRead ? {} : {"X-Review-Key":voterKey()};
     if (body) headers["Content-Type"] = "application/json";
     const response = await fetch(url, {
       method:body ? "POST" : "GET", headers, body:body ? JSON.stringify(body) : undefined,
@@ -72,9 +101,7 @@ const episodeReviews = (() => {
     try {
       const data = await api(view,{before:more ? view.next : null});
       if (view !== active) return;
-      field("score").textContent = data.total
-        ? "★ " + number.format(data.average) + "/5 · " + data.total + (data.total === 1 ? " avaliação" : " avaliações")
-        : "Ainda sem avaliações";
+      field("score").textContent = ratingSummary(data);
       if (!more) {
         field("list").replaceChildren();
         fill(drafts.get(view.episode) ?? data.own);
@@ -106,6 +133,8 @@ const episodeReviews = (() => {
     try {
       const result = await api(view,{body});
       if (!result.saved) throw Error("Publicação pendente.");
+      const card = document.querySelector(`[data-rating-episode="${view.episode}"]`);
+      if (card) loadCard(card);
       if (drafts.get(view.episode) === body) drafts.delete(view.episode);
       if (active === view) await refresh(view,{message:"Sua avaliação foi publicada."});
       else if (active?.episode === view.episode) await refresh(active);

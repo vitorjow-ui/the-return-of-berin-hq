@@ -25,3 +25,12 @@
 #review-status:not(:empty){margin-top:10px;font-size:.94rem;color:#e4d8ee}
 #review-retry,#review-more{background:transparent;color:var(--lavender);font-weight:700;min-height:40px;padding:4px}
 @media(max-width:480px){.rating-choices label span{width:36px}.review-submit{gap:9px}.review-heading{align-items:flex-start;flex-direction:column}}
+
+.card-rating {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.card-rating[data-rated] {color: var(--lavender);font-weight: 700}
