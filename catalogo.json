@@ -101,11 +101,12 @@
       "title": "Trailer oficial",
       "label": "The Return of Berin",
       "poster": "ritual",
-      "captions": "video/trailer/trailer-cinema-pt-br.vtt",
-      "path": "video/trailer/the-return-of-berin-trailer-cinema.mp4",
+      "captions": "video/trailer/trailer-estendido-pt-br.vtt",
+      "path": "video/trailer/estendido/index.m3u8",
+      "stream": true,
       "id": "trailer",
       "series": "serie-berin",
-      "duration": "1 min",
+      "duration": "1min06s",
       "synopsis": "Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie."
     }
   ]
