@@ -15,7 +15,7 @@
 .site-nav a {font-size:.92rem;height:auto;white-space:nowrap;padding:10px 0;color:#b3b5b4}
 .site-nav a[aria-current]::after {background:var(--accent);bottom:1px;width:14px;left:0}
 .nav-tools {display:flex;align-items:center;gap:14px;margin-left:auto}
-.install-btn,.rail-controls button,#dismiss-guide {color:var(--white);background:#222629;border:1px solid #ffffff24;border-radius:40px}
+.install-btn,.rail-controls button {color:var(--white);background:#222629;border:1px solid #ffffff24;border-radius:40px}
 .install-btn {padding:8px 16px;font-weight:700;min-height:40px}
 .search-link {display:grid;place-items:center;width:40px;height:40px}
 .search-link span {width:17px;height:17px;border:1.8px solid #ebe9ee;border-radius:50%;position:relative}
@@ -49,9 +49,6 @@
 .personal-card progress {display:block;width:100%;height:5px;accent-color:var(--accent);margin-top:10px}
 .empty,#matches{color:var(--muted);margin-top:14px}
 #query{margin:18px 0 0;width:min(100%,520px);padding:13px 18px;border-radius:10px;border:1px solid #56595b;background:#202426;color:white;font:inherit}
-#install-guide {padding:28px;width:min(410px,92vw);border:1px solid #444;border-radius:16px;background:var(--panel);color:var(--white)}
-#install-guide img {width:52px;border-radius:13px;margin-bottom:18px}#install-guide p {margin-top:12px;color:var(--soft)}
-#dismiss-guide {float:right;width:38px;height:38px;font-size:22px}
 footer {margin-top:28px;border-top:1px solid #ffffff17;background:#100e14}
 @media(max-width:850px){
   .app-nav{gap:18px}.site-nav{gap:16px}
@@ -147,8 +144,8 @@ footer {margin-top:28px;border-top:1px solid #ffffff17;background:#100e14}
 .brand-stage::after {background:linear-gradient(0deg,#100e14,transparent 52%),linear-gradient(90deg,#1b102cd4,#23173380 47%,#1b102cd4)}
 .stage-signature {display:flex;align-items:center;gap:clamp(14px,2vw,30px);color:#ece8f1;text-shadow:0 2px 18px #0a0712}
 .stage-signature img {width:clamp(53px,6vw,90px);height:auto}
-#brand-title,#welcome-name {font:700 clamp(3.1rem,5.5vw,6.2rem)/1 Cinzel,Georgia,serif;color:#f2edf8;letter-spacing:-.055em;text-transform:none;background:none}
-.stage-signature p,#welcome-line {color:#d2c8de;font:400 clamp(.82rem,1.3vw,1.08rem)/1.5 "DM Sans",sans-serif;letter-spacing:.055em;margin-top:5px}
+#brand-title {font:700 clamp(3.1rem,5.5vw,6.2rem)/1 Cinzel,Georgia,serif;color:#f2edf8;letter-spacing:-.055em;text-transform:none;background:none}
+.stage-signature p {color:#d2c8de;font:400 clamp(.82rem,1.3vw,1.08rem)/1.5 "DM Sans",sans-serif;letter-spacing:.055em;margin-top:5px}
 .series-wrap {max-width:1450px;margin:0 auto;padding:12px var(--gutter) 35px}
 .series-wrap h2 {font:700 clamp(1.55rem,2.4vw,2.25rem)/1.25 "DM Sans",sans-serif;letter-spacing:-.045em;margin:4px 0 20px}
 .series-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.1vw,32px)}
@@ -165,9 +162,64 @@ footer {margin-top:28px;border-top:1px solid #ffffff17;background:#100e14}
 a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 .search-scope {display:flex;align-items:center;gap:8px;color:var(--soft);font-size:.9rem;margin:10px 0}
 .search-scope input{accent-color:var(--accent)}.search-series:not(:empty) {margin:15px 0}.search-series .series-cover{max-height:330px}
-#welcome[open] {position:fixed;inset:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:radial-gradient(ellipse at 50% 42%,#2f203c 0,#17111c 45%,#0c0b10 83%);display:grid;place-items:center;border:none;border-radius:0;padding:18px}
-.welcome-lockup{text-align:center}.welcome-lockup img{display:block;margin:0 auto 16px;filter:drop-shadow(0 0 26px #ac71ff4d)}
-#enter-catalog{margin-top:32px;border:1px solid #a48aba85;border-radius:28px;background:#251d2e;color:#e6ddf2;padding:9px 18px}
+#welcome, #install-guide {
+  width:min(540px, calc(100% - 24px));
+  max-height:calc(100dvh - 24px);
+  margin:auto;
+  border:1px solid #81639d;
+  border-radius:18px;
+  background:#1c1624;
+  color:#f3eff8;
+  overscroll-behavior:contain;
+}
+.welcome-brand {
+  display:flex;
+  align-items:center;
+  gap:clamp(12px,4vw,23px);
+  padding:clamp(20px,5vw,36px);
+  background:linear-gradient(90deg,#180e26ed,#24113296),url("assets/reino.webp") center 53%/cover;
+  border-bottom:1px solid #bd96e644;
+}
+.welcome-brand img {width:clamp(48px,13vw,70px);height:auto;flex:none;filter:drop-shadow(0 0 17px #ac71ff80)}
+#welcome-name {font:700 clamp(1.75rem,7.8vw,2.95rem)/1.05 Cinzel,Georgia,serif;letter-spacing:-.048em}
+#welcome-line {margin-top:6px;color:#e2d4ee;font-size:.85rem}
+.welcome-content {padding:clamp(16px,5vw,32px)}
+#tour-progress {display:block;width:100%;height:5px;margin:0 0 20px;accent-color:#cba5ff}
+#tour-heading {font-size:clamp(1.35rem,5.5vw,1.85rem);line-height:1.2;scroll-margin:8px}
+#tour-heading:focus {outline:none}
+.welcome-content section {margin-top:13px;color:#ded3e8;line-height:1.5}
+.welcome-content .install-cta {
+  width:100%;
+  min-height:54px;
+  margin-top:20px;
+  border-radius:9px;
+  background:#d6baff;
+  color:#211231;
+  font-size:1.04rem;
+}
+.welcome-content .install-cta:hover {background:#e4d0ff}
+.install-cta span {font-size:1.35rem;line-height:1}
+.tour-tips {display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.tour-tips li {border-left:2px solid #ae82e2;padding-left:12px}
+.tour-tips strong {display:block;color:#f6effa}
+.tour-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 14px;margin-top:18px}
+.tour-actions .button {min-height:44px;padding:9px 16px}
+.tour-link {min-height:44px;background:transparent;color:#e2ccf7;font-size:inherit;text-underline-offset:3px}
+.tour-link:hover {text-decoration:underline}
+.tour-actions .tour-link:first-child {margin-right:auto}
+.credits .tour-link {min-height:auto}
+#install-guide {width:min(420px,calc(100% - 24px));padding:clamp(20px,6vw,30px)}
+#install-guide img {margin-bottom:14px}
+#install-help {margin:12px 0 18px;color:#ded3e8;line-height:1.5}
+.screen-actions {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.screen-actions .install-btn,.nav-tools .install-btn,.reader-install {
+  background:#37274a;color:#f0defe;border:1px solid #b38bd775;white-space:nowrap;
+}
+.screen-actions .install-btn:hover,.nav-tools .install-btn:hover,.reader-install:hover {background:#50346b}
+.reader-install {display:block;margin:0 auto 10px}
+@media(max-width:460px) {
+  .screen-actions .install-btn {font-size:.76rem;gap:4px;padding-inline:7px}
+}
 @media(max-width:680px){
  .series-wrap {padding-top:6px}.brand-stage{min-height:128px}
  .series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

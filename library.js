@@ -210,18 +210,4 @@
   document.querySelector(".skip").onclick = event => { event.preventDefault(); $("main-content").focus(); };
   window.netLibrary = {savePosition,showSection};
   showSection();
-  let welcomed = false;
-  try { welcomed = !!sessionStorage.getItem("netscape-welcomed"); } catch {}
-  if ((!location.hash || location.hash === "#minisserie") && !welcomed) {
-    try { sessionStorage.setItem("netscape-welcomed","1"); } catch {}
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const welcome = $("welcome");
-      welcome.showModal();
-      const close = () => { if (welcome.open) welcome.close(); };
-      $("enter-catalog").onclick = close;
-      const timer = setTimeout(close,850);
-      welcome.addEventListener("close", () => clearTimeout(timer),{once:true});
-      addEventListener("hashchange",close,{once:true});
-    }
-  }
 })();

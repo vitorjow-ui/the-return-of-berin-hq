@@ -1,11 +1,11 @@
 // A waiting release activates after the last tab using the old release closes.
-const cacheName = "netscape-premium-9";
+const cacheName = "netscape-premium-10";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
-const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=capitulos6","push.js?v=2","berin.js?v=capitulos6","avaliacoes.js?v=premium1","library.js?v=premium1","spotlight.js?v=premium1","install.js","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
+const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=primeiro-acesso","push.js?v=2","berin.js?v=capitulos6","avaliacoes.js?v=premium1","library.js?v=primeiro-acesso","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
   ...["berin","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(absolute(path),{cache:path === "index.html" || path.endsWith(".css") || path.endsWith(".js") ? "no-cache" : "force-cache"})))));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(absolute(path),{cache:/\.(html|css|js)(\?|$)/.test(path) ? "no-cache" : "force-cache"})))));
 });
 self.addEventListener("activate",event => {
   event.waitUntil((async () => {
