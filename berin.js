@@ -22,9 +22,18 @@ const movies = {
     title: "O Arqueiro e o Ladrão",
     label: "Episódio 03",
     poster: "arqueiro",
+    next: "video-episodio-4",
     path: "video/episodio-3/index.m3u8",
     stream: true,
     captions: "video/episodio-3/pt-br.vtt",
+  },
+  "video-episodio-4": {
+    title: "O Preço da Honra",
+    label: "Episódio 04",
+    poster: "preco-da-honra",
+    path: "video/episodio-4/the-return-of-berin-episodio-04.mp4",
+    captions: "video/episodio-4/pt-br.vtt",
+    reviews: false,
   },
   trailer: {
     title: "Trailer oficial",
@@ -112,7 +121,8 @@ function showMovie(key) {
   clearCountdown();
   resetMedia();
   playingKey = key;
-  episodeReviews.open(key);
+  if (movie.reviews === false) episodeReviews.close();
+  else episodeReviews.open(key);
   player.replaceChildren();
   player.poster = "assets/" + movie.poster + ".webp";
   if (movie.captions) {
