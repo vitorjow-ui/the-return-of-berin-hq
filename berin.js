@@ -25,15 +25,27 @@ $("video-filter").onchange = (event) => {
 
 const screenDialog = $("screen");
 const player = $("player");
+const upNext = $("up-next");
+const nextVideo = $("next-video");
+const nextProgress = $("up-next-progress");
+const cancelNext = $("cancel-next");
+const nextDelay = Number(nextProgress.max) * 1000;
 let playingKey,
   countdown,
   hls,
   mediaSession = 0,
   returnHash = "#serie-berin",
   opener;
-function clearCountdown() {
+function stopCountdown() {
   clearInterval(countdown);
-  $("up-next").hidden = true;
+  countdown = undefined;
+  $("countdown").hidden = nextProgress.hidden = true;
+  $("up-next-announcement").textContent = "";
+  cancelNext.textContent = "Fechar";
+}
+function hideUpNext() {
+  stopCountdown();
+  upNext.hidden = true;
 }
 function resetMedia() {
   mediaSession += 1;
@@ -42,7 +54,7 @@ function resetMedia() {
   hls = undefined;
   player.removeAttribute("src");
   player.load();
-  $("player-error").hidden = $("retry-video").hidden = $("back-series").hidden = true;
+  $("player-error").hidden = $("retry-video").hidden = $("back-series").hidden = $("next-loading").hidden = true;
 }
 function tryPlay() {
   player.play().catch(() => {});
@@ -72,6 +84,7 @@ async function loadStream(url, session) {
 function showMediaError() {
   if (!playingKey || !screenDialog.open) return;
   $("player-error").textContent = navigator.onLine ? "Não foi possível carregar o vídeo. Sua posição foi guardada." : "Você está offline. Reconecte para continuar de onde parou.";
+  $("next-loading").hidden = true;
   $("player-error").hidden = $("retry-video").hidden = false;
 }
 player.addEventListener("error", () => { if (player.error) showMediaError(); });
@@ -81,7 +94,7 @@ $("auto-next").checked = preferences.autoNext !== false;
 $("auto-next").onchange = event => {
   preferences.autoNext = event.target.checked;
   setLocal(preferencesKey, preferences);
-  if (!preferences.autoNext) clearCountdown();
+  if (!preferences.autoNext) stopCountdown();
 };
 $("caption-choice").checked = !!preferences.captions;
 $("caption-choice").onchange = event => {
@@ -95,13 +108,15 @@ player.textTracks.addEventListener("change", () => {
   $("caption-choice").checked = preferences.captions;
   setLocal(preferencesKey, preferences);
 });
-function showMovie(key, retry = false) {
+function showMovie(key, retry = false, advancing = false) {
   if (!key || (!retry && screenDialog.open && playingKey === key)) return;
   const movie = movies[key];
-  clearCountdown();
+  const focusTitle = advancing && upNext.contains(document.activeElement);
+  hideUpNext();
   window.netLibrary?.savePosition();
   resetMedia();
   playingKey = key;
+  $("next-loading").hidden = !advancing;
   if (movie.reviews === false) episodeReviews.close();
   else episodeReviews.open(key);
   player.replaceChildren();
@@ -121,6 +136,7 @@ function showMovie(key, retry = false) {
   $("rewind-video").textContent = movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
   $("screen-kind").textContent = movie.label;
   $("screen-title").textContent = movie.title;
+  if (focusTitle) $("screen-title").focus({preventScroll:true});
   player.setAttribute("aria-label", movie.label + " · " + movie.title);
   const url = mediaRoot + movie.path;
   const direct = $("direct");
@@ -138,7 +154,7 @@ function showMovie(key, retry = false) {
 }
 function hideMovie() {
   window.netLibrary?.savePosition();
-  clearCountdown();
+  hideUpNext();
   resetMedia();
   playingKey = undefined;
   episodeReviews.close();
@@ -169,31 +185,58 @@ screenDialog.addEventListener("click", (event) => {
     closeMovie();
 });
 player.addEventListener("ended", () => {
+  if (!screenDialog.open) return;
   const next = movies[playingKey]?.next;
-  if (!next) { $("back-series").hidden = false; return; }
-  if (!$("auto-next").checked || document.hidden || episodeReviews.isEditing()) return;
-  const end = Date.now() + 8000;
-  $("next-video").href = "#" + next;
-  $("up-next").hidden = false;
+  if (!next) {
+    $("back-series").hidden = !movies[playingKey]?.number;
+    return;
+  }
+  // A native full-screen video sits above all page overlays.
+  if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {});
+  else if (player.webkitDisplayingFullscreen) {
+    try { player.webkitExitFullscreen?.(); } catch {}
+  }
+  stopCountdown();
+  nextVideo.href = "#" + next;
+  $("up-next-title").textContent = movies[next].title;
+  upNext.hidden = false;
+  const autoplay = $("auto-next").checked && !document.hidden && !episodeReviews.isEditing();
+  $("up-next-announcement").textContent = autoplay
+    ? "Próximo episódio: " + movies[next].title + ". Começa em " + nextProgress.max + " segundos."
+    : "Próximo episódio: " + movies[next].title + ".";
+  if (!autoplay) return;
+  $("countdown").hidden = nextProgress.hidden = false;
+  cancelNext.textContent = "Cancelar";
+  const end = performance.now() + nextDelay;
   const tick = () => {
-    const seconds = Math.ceil((end - Date.now()) / 1000);
-    if (seconds <= 0) {
-      clearCountdown();
+    const remaining = Math.max(0, end - performance.now());
+    if (remaining === 0) {
       history.replaceState(history.state, "", "#" + next);
-      showMovie(next);
+      showMovie(next, false, true);
       return;
     }
-    $("countdown").textContent =
-      `A seguir: ${movies[next].title} em ${seconds} s`;
+    const seconds = Math.ceil(remaining / 1000);
+    $("countdown").textContent = "Começa em " + seconds + " s";
+    nextProgress.value = remaining / 1000;
   };
   tick();
-  countdown = setInterval(tick, 250);
+  countdown = setInterval(tick, 100);
 });
-$("cancel-next").onclick = clearCountdown;
-$("review-form").addEventListener("focusin", clearCountdown);
-player.addEventListener("play", clearCountdown);
+cancelNext.onclick = () => {
+  if (countdown === undefined) {
+    hideUpNext();
+    $("screen-title").focus({preventScroll:true});
+  } else {
+    stopCountdown();
+    $("up-next-announcement").textContent = "Reprodução automática cancelada.";
+  }
+};
+$("review-form").addEventListener("focusin", stopCountdown);
+player.addEventListener("play", hideUpNext);
+player.addEventListener("seeking", () => { if (!player.ended) hideUpNext(); });
+player.addEventListener("canplay", () => { $("next-loading").hidden = true; });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) clearCountdown();
+  if (document.hidden) stopCountdown();
 });
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -217,7 +260,7 @@ document.addEventListener("click", (event) => {
     if (screenDialog.open) history.replaceState(history.state, "", link.hash);
     else history.pushState({player:true}, "", link.hash);
   }
-  showMovie(key);
+  showMovie(key, false, link === nextVideo);
 });
 function updateNav() {
   const hash = location.hash || "#minisserie";

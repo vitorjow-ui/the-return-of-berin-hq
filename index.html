@@ -34,10 +34,10 @@
     <!-- catalog-data -->
 <script type="application/json" id="catalog-data">{"series":[{"id":"serie-berin","title":"The Return of Berin","cover":"assets/serie-berin","available":true,"synopsis":"Um mago e um deus do caos despertam o único ladrão capaz de desafiar os dois.","art":{"wide":"assets/berin-chave.webp","mobile":"assets/berin-chave-mobile.webp"}},{"id":"serie-aninha","title":"A Ascensão de Aninha","cover":"assets/serie-aninha","available":false,"synopsis":"Toda ascensão tem um começo. A de Aninha começa em Guilenor."},{"id":"serie-ranged","title":"O noob de 99 Ranged","cover":"assets/serie-ranged","available":false,"synopsis":"Em Guilenor, até um arqueiro de nível 99 pode ter muito a aprender."}],"videos":[{"title":"O Despertar","label":"Episódio 01","poster":"berin-desperta","path":"video/episodio-1/the-return-of-berin-episodio-01-com-trilha.mp4","id":"video-episodio-1","series":"serie-berin","duration":"4 min","synopsis":"O retorno de Berin mexe com forças que deveriam ter ficado adormecidas.","number":1,"hq":"episodio-1","captions":"video/episodio-1/pt-br.vtt"},{"title":"A Dívida dos Deuses","label":"Episódio 02","poster":"zaros","path":"video/episodio-2/the-return-of-berin-episodio-02-com-trilha.mp4","id":"video-episodio-2","series":"serie-berin","duration":"7 min","synopsis":"Berin e Tyranno descobrem o preço de negociar com os deuses.","number":2,"hq":"episodio-2","captions":"video/episodio-2/pt-br.vtt"},{"title":"O Arqueiro e o Ladrão","label":"Episódio 03","poster":"ha-fronteira","path":"video/episodio-3/index.m3u8","stream":true,"captions":"video/episodio-3/pt-br.vtt","id":"video-episodio-3","series":"serie-berin","duration":"7 min","synopsis":"Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.","number":3,"hq":"episodio-3"},{"title":"O Preço da Honra","label":"Episódio 04","poster":"preco-da-honra","path":"video/episodio-4/the-return-of-berin-episodio-04.mp4?v=voz-berin","captions":"video/episodio-4/pt-br.vtt","reviews":false,"id":"video-episodio-4","series":"serie-berin","duration":"8 min","synopsis":"Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho de Persas Gosth e sua espada lendária.","number":4,"hq":"episodio-4"},{"title":"O Preço de um Deus","label":"Episódio 05","poster":"preco-de-um-deus","path":"video/episodio-5/index.m3u8","stream":true,"captions":"video/episodio-5/pt-br.vtt","download":"https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/episodio-05/the-return-of-berin-episodio-05.mp4","reviews":false,"id":"video-episodio-5","series":"serie-berin","duration":"21min42s","synopsis":"Em Guilenor, Berin aceita a proposta do Magnata e parte em busca do Coração do Juramento.","number":5,"hq":"episodio-5"},{"title":"Trailer oficial","label":"The Return of Berin","poster":"ritual","captions":"video/trailer/trailer-cinema-pt-br.vtt","path":"video/trailer/the-return-of-berin-trailer-cinema.mp4","id":"trailer","series":"serie-berin","duration":"1 min","synopsis":"Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie."}]}</script>
 <!-- /catalog-data -->
-    <script src="berin.js?v=premium1" defer></script>
+    <script src="berin.js?v=upnext1" defer></script>
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/runa-192.png">
-    <link rel="stylesheet" href="netscape.css?v=push2">
+    <link rel="stylesheet" href="netscape.css?v=upnext1">
     <script src="library.js?v=premium1" defer></script>
     <script src="spotlight.js?v=premium1" defer></script>
     <script src="install.js" defer></script>
@@ -260,7 +260,7 @@
       <div class="dialog-header">
         <div>
           <p class="overline" id="screen-kind"></p>
-          <h2 id="screen-title"></h2>
+          <h2 id="screen-title" tabindex="-1"></h2>
         </div>
         <button id="close-screen" aria-label="Fechar player" autofocus>
           <svg class="icon i-x" aria-hidden="true">
@@ -268,17 +268,25 @@
           </svg>
         </button>
       </div>
-      <video id="player" controls playsinline preload="none"></video>
+      <div class="player-frame">
+        <video id="player" controls playsinline preload="none"></video>
+        <p id="next-loading" role="status" hidden>Carregando o próximo episódio…</p>
+        <section id="up-next" aria-labelledby="up-next-label" hidden>
+          <p id="up-next-label">Continua no próximo episódio</p>
+          <h3 id="up-next-title"></h3>
+          <p id="countdown" aria-hidden="true"></p>
+          <span id="up-next-announcement" class="sr" role="status"></span>
+          <progress id="up-next-progress" max="8" value="8" aria-hidden="true"></progress>
+          <div class="next-actions">
+            <a id="next-video" class="button primary small" href="#serie-berin">Assistir agora</a>
+            <button id="cancel-next" type="button">Cancelar</button>
+          </div>
+        </section>
+      </div>
       <p id="player-error" role="status" hidden></p>
       <button id="retry-video" class="button secondary small" hidden>Tentar novamente</button>
       <div class="player-options"><label><input type="checkbox" id="caption-choice"> Legendas em português</label><label><input type="checkbox" id="auto-next" checked> Próximo episódio automático</label><button id="rewind-video">Recomeçar episódio</button></div>
       <a class="direct" hidden id="back-series" href="#serie-berin">Voltar à série</a>
-      <div id="up-next" hidden>
-        <span id="countdown" role="status"></span
-        ><a id="next-video" class="button primary small" href="#video-episodio-2"
-          >Assistir agora</a
-        ><button id="cancel-next">Cancelar</button>
-      </div>
       <a class="direct" id="direct">Abrir vídeo direto</a>
       <section id="reviews" class="reviews" aria-labelledby="reviews-title" hidden>
         <div class="review-heading">
