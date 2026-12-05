@@ -230,7 +230,7 @@ document.addEventListener("click", (event) => {
 function updateNav() {
   const hash = location.hash || "#minisserie";
   document.querySelectorAll(".site-nav a").forEach((link) => {
-    if (link.hash === hash) link.setAttribute("aria-current", "location");
+    if (link.hash === hash || (hash === "#serie-berin" && link.hash === "#minisserie")) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }
@@ -349,7 +349,7 @@ async function render() {
   if (!match) {
     updateResume();
     updateNav();
-    document.title = "NetScape | The Return of Berin";
+    document.title = route === "serie-berin" ? "The Return of Berin | NetScape" : "NetScape · Séries de Guilenor";
     if (Object.hasOwn(movies, route)) {
       showMovie(route);
       return;

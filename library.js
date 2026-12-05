@@ -85,24 +85,33 @@
   function updateSearch() {
     const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     const query = normalize(get("query").value.trim());
-    const keys = [...entries].filter(([,item]) => normalize(item.label+" "+item.title).includes(query)).map(([key]) => key);
+    const keys = [...entries].filter(([key,item]) =>
+      (!key.startsWith("episodio-") || get("include-hqs").checked) &&
+      normalize(item.label+" "+item.title).includes(query)
+    ).map(([key]) => key);
+    const series = [...get("series-grid").children].filter(card =>
+      normalize(card.querySelector("h3").textContent).includes(query)
+    );
+    get("found-series").replaceChildren(...series.map(card => card.cloneNode(true)));
     display(get("busca"), keys);
-    get("matches").textContent = keys.length ? keys.length+" títulos" : "Nenhum título encontrado.";
+    const count = keys.length + series.length;
+    get("matches").textContent = count ? count+" títulos" : "Nenhum título encontrado.";
   }
   function showSection() {
     const route = location.hash.slice(1);
     if (Object.hasOwn(movies,route)) return;
-    const dedicated = ["episodios","hqs","lista","busca"].includes(route);
-    document.body.classList.toggle("home-view", !dedicated);
-    for (const id of ["minisserie","episodios","hqs","lista","busca"]) {
-      get(id).hidden = dedicated ? route !== id : ["lista","busca"].includes(id);
+    const views = ["minisserie","serie-berin","episodios","hqs","lista","busca"];
+    const active = views.includes(route) ? route : "minisserie";
+    document.body.classList.toggle("home-view", active === "serie-berin");
+    for (const id of views) {
+      get(id).hidden = id !== active && !(id === "episodios" && active === "serie-berin");
     }
-    if (!dedicated && get("video-filter").value !== "todos") {
+    if (active === "serie-berin" && get("video-filter").value !== "todos") {
       get("video-filter").value = "todos";
       get("video-filter").dispatchEvent(new Event("change"));
     }
     const recent = validKeys(watched,item => item.updated);
-    get("retomar").hidden = dedicated || !recent.length;
+    get("retomar").hidden = !["minisserie","serie-berin"].includes(active) || !recent.length;
     if (!get("retomar").hidden) display(get("retomar"),recent);
     if (route === "lista") {
       const keys = validKeys(saved,date => date);
@@ -127,9 +136,19 @@
   });
   player.addEventListener("ended",savePosition);
   window.addEventListener("pagehide",savePosition);
+  get("include-hqs").addEventListener("change", updateSearch);
   get("query").addEventListener("input", updateSearch);
   get("rail-next").onclick = () => get("episodios").querySelector(".video-grid").scrollBy({left:get("episodios").querySelector(".video-card").offsetWidth+18,behavior:"smooth"});
   get("rail-prev").onclick = () => get("episodios").querySelector(".video-grid").scrollBy({left:-(get("episodios").querySelector(".video-card").offsetWidth+18),behavior:"smooth"});
   window.netLibrary = {savePosition,showSection};
   showSection();
+  const welcome = get("welcome");
+  if (!location.hash || location.hash === "#minisserie") {
+    welcome.showModal();
+    const close = () => { if (welcome.open) welcome.close(); };
+    get("enter-catalog").onclick = close;
+    const timer = setTimeout(close, matchMedia("(prefers-reduced-motion: reduce)").matches ? 900 : 1800);
+    welcome.addEventListener("close", () => clearTimeout(timer), {once:true});
+    window.addEventListener("hashchange", close, {once:true});
+  }
 })();

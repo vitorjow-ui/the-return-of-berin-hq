@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NetScape | The Return of Berin</title>
+    <title>NetScape · aventuras do universo de Guilenor</title>
     <meta
       name="description"
-      content="Assista aos episódios e ao trailer de The Return of Berin e leia a saga em quadrinhos de Victor Garcia."
+      content="Descubra as séries do universo de Guilenor e assista a The Return of Berin."
     />
-    <meta name="theme-color" content="#111315" />
-    <meta property="og:title" content="The Return of Berin | NetScape" />
+    <meta name="theme-color" content="#100e14" />
+    <meta property="og:title" content="NetScape · Séries de Guilenor" />
     <meta
       property="og:description"
-      content="A minissérie animada e a saga em quadrinhos de Victor Garcia."
+      content="Séries e aventuras do universo de Guilenor."
     />
     <meta
       property="og:image"
       content="https://vitorjow-ui.github.io/the-return-of-berin-hq/assets/berin-chave.webp"
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="assets/netscape-192.png" type="image/png" />
+    <link rel="icon" href="assets/runa-192.png" type="image/png" />
     <link
       rel="preload"
       as="font"
@@ -31,23 +31,45 @@
     <link rel="stylesheet" href="berin.css" />
     <link rel="stylesheet" href="avaliacoes.css?v=cards-1">
     <script src="avaliacoes.js?v=cards-1" defer></script>
-    <script src="berin.js?v=sala" defer></script>
+    <script src="berin.js?v=guilenor" defer></script>
     <link rel="manifest" href="app.webmanifest">
-    <link rel="apple-touch-icon" href="assets/netscape-192.png">
-    <link rel="stylesheet" href="netscape.css?v=sala">
-    <script src="library.js?v=sala" defer></script>
+    <link rel="apple-touch-icon" href="assets/runa-192.png">
+    <link rel="stylesheet" href="netscape.css?v=guilenor">
+    <script src="library.js?v=guilenor" defer></script>
     <script src="spotlight.js" defer></script>
     <script src="install.js" defer></script>
   </head>
   <body>
+    <dialog id="welcome" aria-labelledby="welcome-name" aria-describedby="welcome-line">
+      <div class="welcome-lockup">
+        <img src="assets/netscape-runa.svg" width="96" height="96" alt="">
+        <div id="welcome-name">NetScape</div><p id="welcome-line">aventuras do universo de Guilenor</p>
+        <button type="button" id="enter-catalog">Entrar no catálogo</button>
+      </div>
+    </dialog>
     <div id="library">
-      <a class="skip" href="#episodios">Pular para os vídeos</a>
-      <header class="app-nav"><a class="ns-brand" href="#minisserie" aria-label="NetScape, início"><img class="ns-mark" src="assets/netscape-192.png" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
+      <a class="skip" href="#series-title">Pular para o catálogo</a>
+      <header class="app-nav"><a class="ns-brand" href="#minisserie" aria-label="NetScape, início"><img class="ns-mark" src="assets/netscape-runa.svg" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
         <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#minisserie"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Explorar</a><a href="#episodios"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Episódios</a><a href="#hqs"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Quadrinhos</a><a href="#lista"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minha lista</a></nav>
+        <a href="#minisserie"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Séries</a><a href="#episodios"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Episódios</a><a href="#hqs"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Quadrinhos</a><a href="#lista"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minha lista</a></nav>
         <div class="nav-tools"><a class="search-link" href="#busca" aria-label="Buscar no catálogo"><span aria-hidden="true"></span></a><button class="install-btn" id="install" type="button">↓ <span>Instalar app</span></button></div></header>
       <main>
-        <section class="billboard" id="minisserie" aria-labelledby="hero-title">
+        <section id="minisserie" class="series-home" aria-labelledby="brand-title">
+          <div class="brand-stage"><div class="stage-signature">
+            <img src="assets/netscape-runa.svg" width="78" height="78" alt="">
+            <div><h1 id="brand-title">NetScape</h1><p>aventuras do universo de Guilenor</p></div>
+          </div></div>
+          <div class="series-wrap"><h2 id="series-title" tabindex="-1">Catálogo de séries</h2>
+          <div class="series-grid" id="series-grid">
+            <a class="series-cover" href="#serie-berin"><img src="assets/serie-berin.webp" width="640" height="900" alt="" fetchpriority="high">
+              <div class="cover-copy"><h3>The Return of Berin</h3><span>5 episódios</span><b>Ver episódios <span aria-hidden="true">→</span></b></div></a>
+            <article class="series-cover forthcoming"><img src="assets/serie-aninha.webp" width="640" height="900" alt="">
+              <div class="cover-copy"><span class="release-state">Em breve</span><h3>A Ascensão de Aninha</h3></div></article>
+            <article class="series-cover forthcoming"><img src="assets/serie-ranged.webp" width="640" height="900" alt="">
+              <div class="cover-copy"><span class="release-state">Em breve</span><h3>O noob de 99 Ranged</h3></div></article>
+          </div></div>
+        </section>
+        <section hidden class="billboard" id="serie-berin" aria-labelledby="hero-title">
           <picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)" srcset="assets/berin-chave-mobile.webp"><img id="feature-art" src="assets/berin-chave.webp" alt="" fetchpriority="high" width="1920" height="800"></picture>
           <div class="billboard-copy">
             <p class="billboard-series">The Return of Berin</p>
@@ -62,9 +84,9 @@
         </section>
         <section class="wrap shelf" id="retomar" hidden><h2>Continuar assistindo</h2><div class="personal-grid"></div></section>
         <section class="wrap shelf" id="lista" hidden><h2>Minha lista</h2><p class="empty">Toque em + na capa para guardar episódios e quadrinhos aqui.</p><div class="personal-grid"></div></section>
-        <section class="wrap shelf" id="busca" hidden><h2>Buscar no catálogo</h2><input type="search" id="query" placeholder="Título do episódio ou capítulo" aria-label="Buscar títulos"><p id="matches" role="status"></p><div class="personal-grid"></div></section>
+        <section class="wrap shelf" id="busca" hidden><h2>Buscar no catálogo</h2><input type="search" id="query" placeholder="Buscar série ou episódio" aria-label="Buscar títulos"><label class="search-scope"><input type="checkbox" id="include-hqs"> Incluir quadrinhos</label><p id="matches" role="status"></p><div class="series-grid search-series" id="found-series"></div><div class="personal-grid"></div></section>
         <section
-          class="wrap shelf"
+          hidden class="wrap shelf"
           id="episodios"
           aria-labelledby="episode-title"
         >
@@ -234,7 +256,7 @@
             </article>
           </div>
         </section>
-        <section class="wrap shelf comics" id="hqs" aria-labelledby="hq-title">
+        <section hidden class="wrap shelf comics" id="hqs" aria-labelledby="hq-title">
           <div class="shelf-head">
             <div>
               <p class="section-kicker"><span></span>Quadrinhos</p>
@@ -314,8 +336,8 @@
       <footer id="creditos">
         <div class="wrap footer-inner">
           <div>
-            <a class="ns-brand" href="#minisserie"><img class="ns-mark" src="assets/netscape-192.png" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
-            <p>The Return of Berin · Criado por Victor Garcia</p>
+            <a class="ns-brand" href="#minisserie"><img class="ns-mark" src="assets/netscape-runa.svg" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
+            <p>NetScape · Universo de Guilenor</p>
           </div>
           <div class="credits">
             <a href="https://elevenlabs.io/music/halloween"
@@ -333,7 +355,7 @@
       <div class="info-art"><img id="info-image" alt=""><button id="info-close" aria-label="Fechar detalhes">×</button></div>
       <div class="info-body"><p id="info-meta"></p><h2 id="info-title"></h2><p id="info-synopsis"></p>
       <div class="feature-actions"><a class="button primary" id="info-play">Assistir agora</a><a class="feature-secondary" id="info-hq">Ler este capítulo</a></div></div></dialog>
-    <dialog id="install-guide"><button id="dismiss-guide" type="button" aria-label="Fechar">×</button><img src="assets/netscape-192.png" alt=""><h2>Instalar NetScape</h2><p id="install-help"></p></dialog>
+    <dialog id="install-guide"><button id="dismiss-guide" type="button" aria-label="Fechar">×</button><img src="assets/netscape-runa.svg" alt=""><h2>Instalar NetScape</h2><p id="install-help"></p></dialog>
     <dialog id="screen" aria-labelledby="screen-title">
       <div class="dialog-header">
         <div>
