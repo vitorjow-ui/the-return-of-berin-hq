@@ -27,3 +27,9 @@ GitHub Pages: branch `main`, pasta `/ (root)`. Todos os caminhos de assets são 
 ## Direitos
 
 Nenhuma licença de redistribuição foi adicionada. A publicação autorizada pelo autor não implica licença aberta das imagens ou da história.
+
+## Catálogo do NetScape
+
+Edite as séries e os vídeos em `catalogo.json`. A ordem das séries determina a ordem das capas. O campo `number` identifica episódios e define a sequência de reprodução. Uma série anunciada usa `available: false` e só recebe uma sinopse depois da aprovação editorial.
+
+Execute `python3 tools/catalogo.py` e inclua o `index.html` gerado no mesmo commit. Para conferir o app, use um servidor HTTP na raiz. O aplicativo mantém a lista e o histórico no navegador. Atualize a versão do cache em `sw.js` ao alterar arquivos do aplicativo para entregar a nova versão às instalações existentes.

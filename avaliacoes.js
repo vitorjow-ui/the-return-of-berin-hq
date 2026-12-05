@@ -38,7 +38,13 @@ const episodeReviews = (() => {
     }
   }
 
-  document.querySelectorAll("[data-rating-episode]").forEach(loadCard);
+  const visible = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      visible.unobserve(entry.target);
+      loadCard(entry.target);
+    }
+  });
+  document.querySelectorAll("[data-rating-episode]").forEach(card => visible.observe(card));
   function voterKey() {
     if (key) return key;
     try { key = localStorage.getItem(storageKey); } catch {}

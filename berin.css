@@ -1,18 +1,18 @@
 @font-face {
   font-family: "DM Sans";
-  src: url(assets/dmsans400.ttf) format("truetype");
+  src: url(assets/dmsans400.woff) format("woff");
   font-display: swap;
   font-weight: 400;
 }
 @font-face {
   font-family: "DM Sans";
-  src: url(assets/dmsans700.ttf) format("truetype");
+  src: url(assets/dmsans700.woff) format("woff");
   font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: Cinzel;
-  src: url(assets/cinzel700.ttf) format("truetype");
+  src: url(assets/cinzel700.woff) format("woff");
   font-display: swap;
   font-weight: 700;
 }

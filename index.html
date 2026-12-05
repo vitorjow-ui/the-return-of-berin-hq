@@ -23,20 +23,23 @@
     <link
       rel="preload"
       as="font"
-      type="font/ttf"
-      href="assets/cinzel700.ttf"
+      type="font/woff"
+      href="assets/cinzel700.woff"
       crossorigin
     />
     <link rel="stylesheet" href="assets/modern-normalize.css" />
     <link rel="stylesheet" href="berin.css" />
     <link rel="stylesheet" href="avaliacoes.css?v=cards-1">
-    <script src="avaliacoes.js?v=cards-1" defer></script>
-    <script src="berin.js?v=guilenor" defer></script>
+    <script src="avaliacoes.js?v=premium1" defer></script>
+    <!-- catalog-data -->
+<script type="application/json" id="catalog-data">{"series":[{"id":"serie-berin","title":"The Return of Berin","cover":"assets/serie-berin","available":true,"synopsis":"Um mago e um deus do caos despertam o único ladrão capaz de desafiar os dois.","art":{"wide":"assets/berin-chave.webp","mobile":"assets/berin-chave-mobile.webp"}},{"id":"serie-aninha","title":"A Ascensão de Aninha","cover":"assets/serie-aninha","available":false,"synopsis":"Toda ascensão tem um começo. A de Aninha começa em Guilenor."},{"id":"serie-ranged","title":"O noob de 99 Ranged","cover":"assets/serie-ranged","available":false,"synopsis":"Em Guilenor, até um arqueiro de nível 99 pode ter muito a aprender."}],"videos":[{"title":"O Despertar","label":"Episódio 01","poster":"berin-desperta","path":"video/episodio-1/the-return-of-berin-episodio-01-com-trilha.mp4","id":"video-episodio-1","series":"serie-berin","duration":"4 min","synopsis":"O retorno de Berin mexe com forças que deveriam ter ficado adormecidas.","number":1,"hq":"episodio-1","captions":"video/episodio-1/pt-br.vtt"},{"title":"A Dívida dos Deuses","label":"Episódio 02","poster":"zaros","path":"video/episodio-2/the-return-of-berin-episodio-02-com-trilha.mp4","id":"video-episodio-2","series":"serie-berin","duration":"7 min","synopsis":"Berin e Tyranno descobrem o preço de negociar com os deuses.","number":2,"hq":"episodio-2","captions":"video/episodio-2/pt-br.vtt"},{"title":"O Arqueiro e o Ladrão","label":"Episódio 03","poster":"ha-fronteira","path":"video/episodio-3/index.m3u8","stream":true,"captions":"video/episodio-3/pt-br.vtt","id":"video-episodio-3","series":"serie-berin","duration":"7 min","synopsis":"Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.","number":3,"hq":"episodio-3"},{"title":"O Preço da Honra","label":"Episódio 04","poster":"preco-da-honra","path":"video/episodio-4/the-return-of-berin-episodio-04.mp4?v=voz-berin","captions":"video/episodio-4/pt-br.vtt","reviews":false,"id":"video-episodio-4","series":"serie-berin","duration":"8 min","synopsis":"Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho de Persas Gosth e sua espada lendária.","number":4,"hq":"episodio-4"},{"title":"O Preço de um Deus","label":"Episódio 05","poster":"preco-de-um-deus","path":"video/episodio-5/index.m3u8","stream":true,"captions":"video/episodio-5/pt-br.vtt","download":"https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/episodio-05/the-return-of-berin-episodio-05.mp4","reviews":false,"id":"video-episodio-5","series":"serie-berin","duration":"21min42s","synopsis":"Em Guilenor, Berin aceita a proposta do Magnata e parte em busca do Coração do Juramento.","number":5,"hq":"episodio-5"},{"title":"Trailer oficial","label":"The Return of Berin","poster":"ritual","captions":"video/trailer/trailer-cinema-pt-br.vtt","path":"video/trailer/the-return-of-berin-trailer-cinema.mp4","id":"trailer","series":"serie-berin","duration":"1 min","synopsis":"Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie."}]}</script>
+<!-- /catalog-data -->
+    <script src="berin.js?v=premium1" defer></script>
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/runa-192.png">
-    <link rel="stylesheet" href="netscape.css?v=guilenor">
-    <script src="library.js?v=guilenor" defer></script>
-    <script src="spotlight.js" defer></script>
+    <link rel="stylesheet" href="netscape.css?v=premium1">
+    <script src="library.js?v=premium1" defer></script>
+    <script src="spotlight.js?v=premium1" defer></script>
     <script src="install.js" defer></script>
   </head>
   <body>
@@ -48,43 +51,53 @@
       </div>
     </dialog>
     <div id="library">
-      <a class="skip" href="#series-title">Pular para o catálogo</a>
+      <a class="skip" href="#main-content">Pular para o conteúdo</a>
       <header class="app-nav"><a class="ns-brand" href="#minisserie" aria-label="NetScape, início"><img class="ns-mark" src="assets/netscape-runa.svg" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
         <nav class="site-nav" aria-label="Navegação principal">
         <a href="#minisserie"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Séries</a><a href="#episodios"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Episódios</a><a href="#hqs"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Quadrinhos</a><a href="#lista"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minha lista</a></nav>
         <div class="nav-tools"><a class="search-link" href="#busca" aria-label="Buscar no catálogo"><span aria-hidden="true"></span></a><button class="install-btn" id="install" type="button">↓ <span>Instalar app</span></button></div></header>
-      <main>
+      <main id="main-content" tabindex="-1"><p id="offline-note" role="status" hidden>Você está offline. O catálogo e sua lista estão disponíveis neste aparelho. Reconecte para assistir ou ler quadrinhos.</p>
         <section id="minisserie" class="series-home" aria-labelledby="brand-title">
           <div class="brand-stage"><div class="stage-signature">
             <img src="assets/netscape-runa.svg" width="78" height="78" alt="">
             <div><h1 id="brand-title">NetScape</h1><p>aventuras do universo de Guilenor</p></div>
           </div></div>
+          <section class="series-wrap resume-shelf" id="retomar" hidden><h2>Continuar assistindo</h2><div class="personal-grid"></div></section>
           <div class="series-wrap"><h2 id="series-title" tabindex="-1">Catálogo de séries</h2>
           <div class="series-grid" id="series-grid">
-            <a class="series-cover" href="#serie-berin"><img src="assets/serie-berin.webp" width="640" height="900" alt="" fetchpriority="high">
-              <div class="cover-copy"><h3>The Return of Berin</h3><span>5 episódios</span><b>Ver episódios <span aria-hidden="true">→</span></b></div></a>
-            <article class="series-cover forthcoming"><img src="assets/serie-aninha.webp" width="640" height="900" alt="">
-              <div class="cover-copy"><span class="release-state">Em breve</span><h3>A Ascensão de Aninha</h3></div></article>
-            <article class="series-cover forthcoming"><img src="assets/serie-ranged.webp" width="640" height="900" alt="">
-              <div class="cover-copy"><span class="release-state">Em breve</span><h3>O noob de 99 Ranged</h3></div></article>
+<!-- covers -->
+<a class="series-cover " href="#serie-berin">
+      <img src="assets/serie-berin-520.webp" srcset="assets/serie-berin-320.webp 320w, assets/serie-berin-520.webp 520w, assets/serie-berin-640.webp 640w" sizes="(max-width:680px) 91vw, 31vw" width="640" height="900" alt="">
+      <div class="cover-copy"><h3>The Return of Berin</h3><span>5 episódios</span><b>Ver episódios →</b></div></a>
+<a class="series-cover forthcoming" href="#serie-aninha">
+      <img src="assets/serie-aninha-520.webp" srcset="assets/serie-aninha-320.webp 320w, assets/serie-aninha-520.webp 520w, assets/serie-aninha-640.webp 640w" sizes="(max-width:680px) 44vw, 31vw" width="640" height="900" alt="">
+      <div class="cover-copy"><span class="release-state">Em breve</span><h3>A Ascensão de Aninha</h3><p class="cover-premise">Toda ascensão tem um começo. A de Aninha começa em Guilenor.</p><span>Conhecer a série →</span></div></a>
+<a class="series-cover forthcoming" href="#serie-ranged">
+      <img src="assets/serie-ranged-520.webp" srcset="assets/serie-ranged-320.webp 320w, assets/serie-ranged-520.webp 520w, assets/serie-ranged-640.webp 640w" sizes="(max-width:680px) 44vw, 31vw" width="640" height="900" alt="">
+      <div class="cover-copy"><span class="release-state">Em breve</span><h3>O noob de 99 Ranged</h3><p class="cover-premise">Em Guilenor, até um arqueiro de nível 99 pode ter muito a aprender.</p><span>Conhecer a série →</span></div></a>
+<!-- /covers -->
           </div></div>
         </section>
         <section hidden class="billboard" id="serie-berin" aria-labelledby="hero-title">
-          <picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)" srcset="assets/berin-chave-mobile.webp"><img id="feature-art" src="assets/berin-chave.webp" alt="" fetchpriority="high" width="1920" height="800"></picture>
-          <div class="billboard-copy">
-            <p class="billboard-series">The Return of Berin</p>
-            <h1 id="hero-title"><span>O Preço de</span><strong>um Deus</strong></h1>
-            <p id="feature-meta">Episódio 05 <i>·</i> 21min42s <i>·</i> Fantasia sombria</p>
-            <p id="feature-synopsis">Uma chave negra, sete fechaduras e uma proposta do Magnata levam Berin ao cofre de Varrock.</p>
-            <div class="feature-actions"><a class="button primary" id="feature-play" href="#video-episodio-5"><svg class="icon i-play" aria-hidden="true"><use href="assets/icons.svg#play"/></svg><span>Assistir ao episódio</span></a><a class="feature-secondary" id="feature-extra" href="#episodio-5">Ler a HQ</a></div>
-          </div>
-          <div class="feature-picker" role="group" aria-label="Escolher destaque">
-            <button data-feature="0" aria-pressed="true">Episódio 5</button><button data-feature="1" aria-pressed="false">A série</button><button data-feature="2" aria-pressed="false">Trailer</button>
-          </div>
+          <!-- feature -->
+<picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)"><img id="feature-art" alt="" width="1920" height="800"></picture>
+      <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">Minissérie · Fantasia sombria</p>
+      <h1 id="hero-title">The Return of Berin</h1><p id="feature-meta">5 episódios</p>
+      <p id="feature-synopsis">Um mago e um deus do caos despertam o único ladrão capaz de desafiar os dois.</p><div class="feature-actions">
+      <a class="button primary" id="feature-play" href="#video-episodio-1">Começar pelo episódio 1</a>
+      <a class="feature-secondary" href="#trailer">Ver trailer</a><button class="series-save" data-save="serie-berin">Salvar na minha lista</button></div></div>
+<!-- /feature -->
         </section>
-        <section class="wrap shelf" id="retomar" hidden><h2>Continuar assistindo</h2><div class="personal-grid"></div></section>
-        <section class="wrap shelf" id="lista" hidden><h2>Minha lista</h2><p class="empty">Toque em + na capa para guardar episódios e quadrinhos aqui.</p><div class="personal-grid"></div></section>
-        <section class="wrap shelf" id="busca" hidden><h2>Buscar no catálogo</h2><input type="search" id="query" placeholder="Buscar série ou episódio" aria-label="Buscar títulos"><label class="search-scope"><input type="checkbox" id="include-hqs"> Incluir quadrinhos</label><p id="matches" role="status"></p><div class="series-grid search-series" id="found-series"></div><div class="personal-grid"></div></section>
+        <!-- upcoming -->
+<section id="serie-aninha" class="upcoming-profile" hidden><div class="profile-poster"><img data-poster="assets/serie-aninha" alt="" width="640" height="900"></div>
+      <div class="profile-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="release-state">Em breve</p>
+      <h1>A Ascensão de Aninha</h1><p class="premise">Toda ascensão tem um começo. A de Aninha começa em Guilenor.</p><button class="button primary series-save" data-save="serie-aninha">Salvar na minha lista</button></div></section>
+<section id="serie-ranged" class="upcoming-profile" hidden><div class="profile-poster"><img data-poster="assets/serie-ranged" alt="" width="640" height="900"></div>
+      <div class="profile-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="release-state">Em breve</p>
+      <h1>O noob de 99 Ranged</h1><p class="premise">Em Guilenor, até um arqueiro de nível 99 pode ter muito a aprender.</p><button class="button primary series-save" data-save="serie-ranged">Salvar na minha lista</button></div></section>
+<!-- /upcoming -->
+        <section class="wrap shelf" id="lista" hidden><h2 tabindex="-1">Minha lista</h2><p class="empty">Sua lista está vazia. Abra uma série ou use o botão + de um episódio para salvá-lo aqui.</p><div class="personal-grid"></div></section>
+        <section class="wrap shelf" id="busca" hidden><h2>Buscar no catálogo</h2><input type="search" id="query" placeholder="Buscar série ou episódio" aria-label="Buscar títulos"><label class="search-scope"><input type="checkbox" id="include-hqs"> Incluir quadrinhos</label><p id="matches" role="status"></p><button hidden id="clear-search" class="feature-secondary">Limpar filtros</button><h3 id="series-results">Séries</h3><div class="series-grid search-series" id="found-series"></div><h3 id="video-results">Episódios e trailer</h3><div class="personal-grid"></div><h3 id="comic-results">Quadrinhos</h3><div class="personal-grid" id="found-comics"></div></section>
         <section
           hidden class="wrap shelf"
           id="episodios"
@@ -107,153 +120,32 @@
             ></label>
           </div>
           <div class="video-grid">
-            <article class="video-card" data-kind="episodio">
-              <a class="card-link" href="#video-episodio-1"
-                ><div class="still">
-                  <img src="assets/berin-desperta.webp" alt="" loading="lazy" /><span
-                    class="thumb-play"
-                    ><svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" /></svg></span
-                  ><span class="duration"
-                    ><svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" /></svg
-                    >4 min</span
-                  >
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Episódio 01</p>
-                  <h3>O Despertar</h3>
-                  <p class="card-rating" data-rating-episode="1">Carregando avaliações…</p>
-                  <p class="description">
-                    O retorno de Berin mexe com forças que deveriam ter ficado
-                    adormecidas.
-                  </p>
-                </div></a
-              >
-            </article>
-            <article class="video-card" data-kind="episodio">
-              <a class="card-link" href="#video-episodio-2"
-                ><div class="still">
-                  <img src="assets/zaros.webp" alt="" loading="lazy" /><span
-                    class="thumb-play"
-                    ><svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" /></svg></span
-                  ><span class="duration"
-                    ><svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" /></svg
-                    >7 min</span
-                  >
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Episódio 02</p>
-                  <h3>A Dívida dos Deuses</h3>
-                  <p class="card-rating" data-rating-episode="2">Carregando avaliações…</p>
-                  <p class="description">
-                    Berin e Tyranno descobrem o preço de negociar com os deuses.
-                  </p>
-                </div></a
-              >
-            </article>
-            <article class="video-card" data-kind="episodio">
-              <a class="card-link" href="#video-episodio-3">
-                <div class="still">
-                  <img src="assets/ha-fronteira.webp" alt="" loading="lazy" />
-                  <span class="thumb-play">
-                    <svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" />
-                    </svg>
-                  </span>
-                  <span class="duration">
-                    <svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" />
-                    </svg>
-                    7 min
-                  </span>
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Episódio 03</p>
-                  <h3>O Arqueiro e o Ladrão</h3>
-                  <p class="card-rating" data-rating-episode="3">Carregando avaliações…</p>
-                  <p class="description">
-                    Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.
-                  </p>
-                </div>
-              </a>
-            </article>
-            <article class="video-card" data-kind="episodio">
-              <a class="card-link" href="#video-episodio-4">
-                <div class="still">
-                  <img src="assets/preco-da-honra.webp" alt="" loading="lazy" />
-                  <span class="thumb-play">
-                    <svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" />
-                    </svg>
-                  </span>
-                  <span class="duration">
-                    <svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" />
-                    </svg>
-                    8 min
-                  </span>
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Episódio 04</p>
-                  <h3>O Preço da Honra</h3>
-                  <p class="description">
-                    Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho
-                    de Persas Gosth e sua espada lendária.
-                  </p>
-                </div>
-              </a>
-            </article>
-            <article class="video-card" data-kind="episodio">
-              <a class="card-link" href="#video-episodio-5">
-                <div class="still">
-                  <img src="assets/preco-de-um-deus.webp" alt="" loading="lazy" />
-                  <span class="thumb-play">
-                    <svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" />
-                    </svg>
-                  </span>
-                  <span class="duration">
-                    <svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" />
-                    </svg>
-                    21min42s
-                  </span>
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Episódio 05</p>
-                  <h3>O Preço de um Deus</h3>
-                  <p class="description">
-                    Em Guilenor, Berin aceita a proposta do Magnata e parte em busca
-                    do Coração do Juramento.
-                  </p>
-                </div>
-              </a>
-            </article>
-            <article class="video-card" data-kind="trailer">
-              <a class="card-link" href="#trailer"
-                ><div class="still">
-                  <img src="assets/ritual.webp" alt="" loading="lazy" /><span
-                    class="thumb-play"
-                    ><svg class="icon i-play" aria-hidden="true">
-                      <use href="assets/icons.svg#play" /></svg></span
-                  ><span class="duration"
-                    ><svg class="icon i-clock-3" aria-hidden="true">
-                      <use href="assets/icons.svg#clock-3" /></svg
-                    >1 min</span
-                  >
-                </div>
-                <div class="card-caption">
-                  <p class="overline">Trailer</p>
-                  <h3>Trailer oficial</h3>
-                  <p class="description">
-                    Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie.
-                  </p>
-                </div></a
-              >
-            </article>
+<!-- episodes -->
+<article class="video-card" data-kind="episodio"><a class="card-link" href="#video-episodio-1">
+      <div class="still"><img data-src="assets/berin-desperta.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">4 min</span></div>
+      <div class="card-caption"><p class="overline">Episódio 01</p><h3>O Despertar</h3>
+      <p class="watch-state"></p><p class="description">O retorno de Berin mexe com forças que deveriam ter ficado adormecidas.</p><p class="card-rating" data-rating-episode="1"></p></div></a></article>
+<article class="video-card" data-kind="episodio"><a class="card-link" href="#video-episodio-2">
+      <div class="still"><img data-src="assets/zaros.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">7 min</span></div>
+      <div class="card-caption"><p class="overline">Episódio 02</p><h3>A Dívida dos Deuses</h3>
+      <p class="watch-state"></p><p class="description">Berin e Tyranno descobrem o preço de negociar com os deuses.</p><p class="card-rating" data-rating-episode="2"></p></div></a></article>
+<article class="video-card" data-kind="episodio"><a class="card-link" href="#video-episodio-3">
+      <div class="still"><img data-src="assets/ha-fronteira.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">7 min</span></div>
+      <div class="card-caption"><p class="overline">Episódio 03</p><h3>O Arqueiro e o Ladrão</h3>
+      <p class="watch-state"></p><p class="description">Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.</p><p class="card-rating" data-rating-episode="3"></p></div></a></article>
+<article class="video-card" data-kind="episodio"><a class="card-link" href="#video-episodio-4">
+      <div class="still"><img data-src="assets/preco-da-honra.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">8 min</span></div>
+      <div class="card-caption"><p class="overline">Episódio 04</p><h3>O Preço da Honra</h3>
+      <p class="watch-state"></p><p class="description">Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho de Persas Gosth e sua espada lendária.</p></div></a></article>
+<article class="video-card" data-kind="episodio"><a class="card-link" href="#video-episodio-5">
+      <div class="still"><img data-src="assets/preco-de-um-deus.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">21min42s</span></div>
+      <div class="card-caption"><p class="overline">Episódio 05</p><h3>O Preço de um Deus</h3>
+      <p class="watch-state"></p><p class="description">Em Guilenor, Berin aceita a proposta do Magnata e parte em busca do Coração do Juramento.</p></div></a></article>
+<article class="video-card" data-kind="trailer"><a class="card-link" href="#trailer">
+      <div class="still"><img data-src="assets/ritual.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">1 min</span></div>
+      <div class="card-caption"><p class="overline">Trailer</p><h3>Trailer oficial</h3>
+      <p class="watch-state"></p><p class="description">Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie.</p></div></a></article>
+<!-- /episodes -->
           </div>
         </section>
         <section hidden class="wrap shelf comics" id="hqs" aria-labelledby="hq-title">
@@ -370,10 +262,13 @@
       </div>
       <video id="player" controls playsinline preload="none"></video>
       <p id="player-error" role="status" hidden></p>
+      <button id="retry-video" class="button secondary small" hidden>Tentar novamente</button>
+      <div class="player-options"><label><input type="checkbox" id="caption-choice"> Legendas em português</label><label><input type="checkbox" id="auto-next" checked> Próximo episódio automático</label><button id="rewind-video">Recomeçar episódio</button></div>
+      <a class="direct" hidden id="back-series" href="#serie-berin">Voltar à série</a>
       <div id="up-next" hidden>
         <span id="countdown" role="status"></span
         ><a id="next-video" class="button primary small" href="#video-episodio-2"
-          >Assistir à série</a
+          >Assistir agora</a
         ><button id="cancel-next">Cancelar</button>
       </div>
       <a class="direct" id="direct">Abrir vídeo direto</a>
