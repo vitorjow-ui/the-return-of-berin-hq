@@ -140,15 +140,15 @@
       "title": "Depois da Cena com Lana Thinker",
       "label": "Especial 01",
       "kind": "especial",
-      "poster": "thumb-especial-lana-1",
-      "path": "video/especial-lana-01/index.m3u8",
+      "poster": "thumb-especial-lana-revisado",
+      "path": "video/especial-lana-01-revisado/index.m3u8",
       "stream": true,
-      "captions": "video/especial-lana-01/pt-br.vtt",
-      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/especial-lana-01/depois-da-cena-lana-thinker-especial-01.mp4",
+      "captions": "video/especial-lana-01-revisado/pt-br.vtt",
+      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/especial-lana-01-revisado/depois-da-cena-lana-thinker-especial-01-revisado.mp4",
       "reviews": false,
       "id": "especial-lana-01",
       "series": "serie-berin",
-      "duration": "10min13s",
+      "duration": "10min39s",
       "synopsis": "Lana entrevista Berin, Tyranno e Zaros sobre cenas marcantes da série, com os Black Power Dinos no palco.",
       "chapters": [
         {
@@ -168,8 +168,8 @@
           "start": 564.382
         },
         {
-          "title": "Créditos",
-          "start": 604.009
+          "title": "Foto do elenco",
+          "start": 606.625
         }
       ]
     },
