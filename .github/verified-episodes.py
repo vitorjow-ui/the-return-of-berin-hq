@@ -1,0 +1,31 @@
+"""List catalog episodes whose video sources are reachable on GitHub Pages."""
+import concurrent.futures
+import json
+import posixpath
+import re
+import urllib.error
+import urllib.request
+
+site = "https://vitorjow-ui.github.io/the-return-of-berin-hq/"
+
+
+def check(video):
+    if not video.get("number") or not re.fullmatch(r"video-episodio-[1-9][0-9]*", video["id"]):
+        return
+    path = video["path"]
+    if not re.fullmatch(r"video/[a-zA-Z0-9_./-]+\.(mp4|m3u8)(\?[a-zA-Z0-9_=-]+)?", path) or not posixpath.normpath(path).startswith("video/"):
+        raise ValueError("Invalid media path")
+    request = urllib.request.Request(site + path, method="HEAD")
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            if response.status == 200:
+                return {"id": video["id"], "title": video["title"]}
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+
+
+with urllib.request.urlopen(site + "catalogo.json", timeout=15) as response:
+    catalog = json.load(response)
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    print(json.dumps([video for video in pool.map(check, catalog["videos"]) if video]))

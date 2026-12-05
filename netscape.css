@@ -243,3 +243,18 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
  .shelf-head {flex-wrap:wrap;row-gap:12px}
  .filter,.filter select {max-width:100%}
 }
+
+.push-bell {display:grid;place-items:center;width:42px;height:42px;padding:0;background:transparent;border-radius:50%;color:#e2d3f1}
+.push-bell:hover {background:#2d2038}
+.push-bell svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#push-settings {position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 32px));padding:26px;color:#f4eef8;background:#221a2a;border:1px solid #695279;border-radius:12px}
+#push-settings::backdrop {background:#0c0811b5}
+#push-title {padding-right:34px}
+#push-status {margin:10px 0 18px;color:#ded0e9}
+#close-push {position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#382741;font-size:21px;color:#f4eef8}
+@media(max-width:460px) {
+  .app-nav .nav-tools {gap:2px}
+  .app-nav {gap:7px}
+  .nav-tools .install-btn {padding-inline:8px}
+  .push-bell,.nav-tools .search-link {width:36px}
+}

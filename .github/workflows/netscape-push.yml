@@ -11,6 +11,7 @@ on:
 
 permissions:
   id-token: write
+  contents: read
 
 concurrency:
   group: netscape-episode-notifications
@@ -22,6 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - name: Verificar catálogo público e entregar avisos
         run: |
           set -euo pipefail
@@ -29,10 +34,13 @@ jobs:
             --header "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=netscape-episode-push" | jq -er .value)
           echo "::add-mask::$token"
+          python3 .github/verified-episodes.py > "$RUNNER_TEMP/netscape-episodes.json"
           for batch in $(seq 1 30); do
             result=$(curl --fail --silent --show-error --max-time 40 --retry 2 \
               --request POST \
               --header "Authorization: Bearer $token" \
+              --header "Content-Type: application/json" \
+              --data-binary "@$RUNNER_TEMP/netscape-episodes.json" \
               https://berin-avaliacoes.vitor-jow.chatgpt.site/push/dispatch)
             echo "$result"
             if [ "$(jq -er '.pending | tostring' <<< "$result")" = false ]; then
