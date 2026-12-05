@@ -1,5 +1,5 @@
 // A waiting release activates after the last tab using the old release closes.
-const cacheName = "netscape-premium-11";
+const cacheName = "netscape-premium-12";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=primeiro-acesso","push.js?v=2","berin.js?v=capitulos6","avaliacoes.js?v=todos-os-videos","library.js?v=primeiro-acesso","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",

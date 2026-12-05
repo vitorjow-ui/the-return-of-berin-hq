@@ -143,8 +143,14 @@
   close.onclick = () => dialog.close();
   button.onclick = async () => {
     if (busy) return;
+    const fromInstall = inviting && !enabled;
     busy = true;
     button.disabled = later.disabled = true;
+    if (fromInstall) {
+      // Close our invitation, but keep the browser prompt inside this click.
+      inviting = false;
+      dialog.close();
+    }
     try {
       const token = deviceToken();
       if (enabled) {
@@ -160,6 +166,7 @@
       }
       // Ask from this click when the browser has not granted permission yet.
       if (Notification.permission !== "granted" && await Notification.requestPermission() !== "granted") {
+        if (fromInstall) localStorage.setItem(preferenceKey,"later");
         paint(guidance() || "Você pode ativar os avisos quando quiser.");
         return;
       }
