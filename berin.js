@@ -98,15 +98,10 @@ $("auto-next").onchange = event => {
 };
 const speedControl = $("playback-speed");
 const speeds = new Set(Array.from(speedControl.options, option => Number(option.value)));
-const savedSpeed = speeds.has(preferences.speed) ? preferences.speed : 1;
-speedControl.value = savedSpeed;
-player.defaultPlaybackRate = savedSpeed;
 speedControl.onchange = () => {
   const requested = Number(speedControl.value);
   if (!speeds.has(requested)) return;
   player.defaultPlaybackRate = player.playbackRate = requested;
-  preferences.speed = requested;
-  setLocal(preferencesKey, preferences);
 };
 player.addEventListener("loadedmetadata", () => {
   player.playbackRate = player.defaultPlaybackRate;
@@ -142,6 +137,10 @@ function showMovie(key, retry = false, advancing = false) {
   hideUpNext();
   window.netLibrary?.savePosition();
   resetMedia();
+  if (!retry || playingKey !== key) {
+    player.defaultPlaybackRate = player.playbackRate = 1;
+    speedControl.value = "1";
+  }
   playingKey = key;
   $("next-loading").hidden = !advancing;
   if (movie.reviews === false) episodeReviews.close();
