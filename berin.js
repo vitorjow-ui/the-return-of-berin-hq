@@ -55,20 +55,6 @@ const movies = {
     path: "video/trailer/the-return-of-berin-trailer-cinema.mp4",
   },
 };
-const scenes = [
-  ["ritual", "O ritual"],
-  ["zaros", "O deus do caos"],
-  ["preco-de-um-deus", "Guilenor"],
-];
-let scene = 0;
-function changeScene(offset) {
-  scene = (scene + offset + scenes.length) % scenes.length;
-  $("scene").src = "assets/" + scenes[scene][0] + ".webp";
-  $("scene-name").textContent = scenes[scene][1];
-  $("scene-index").textContent = String(scene + 1).padStart(2, "0");
-}
-$("scene-prev").onclick = () => changeScene(-1);
-$("scene-next").onclick = () => changeScene(1);
 $("video-filter").onchange = (event) => {
   const filter = event.target.value;
   document.querySelectorAll(".video-card").forEach((card) => {

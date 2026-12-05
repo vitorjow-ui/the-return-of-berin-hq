@@ -16,7 +16,7 @@
     />
     <meta
       property="og:image"
-      content="https://vitorjow-ui.github.io/the-return-of-berin-hq/art/berin-capa-streaming.jpg"
+      content="https://vitorjow-ui.github.io/the-return-of-berin-hq/assets/berin-chave.webp"
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/netscape-192.png" type="image/png" />
@@ -31,11 +31,12 @@
     <link rel="stylesheet" href="berin.css" />
     <link rel="stylesheet" href="avaliacoes.css?v=cards-1">
     <script src="avaliacoes.js?v=cards-1" defer></script>
-    <script src="berin.js?v=netscape" defer></script>
+    <script src="berin.js?v=sala" defer></script>
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/netscape-192.png">
-    <link rel="stylesheet" href="netscape.css">
-    <script src="library.js" defer></script>
+    <link rel="stylesheet" href="netscape.css?v=sala">
+    <script src="library.js?v=sala" defer></script>
+    <script src="spotlight.js" defer></script>
     <script src="install.js" defer></script>
   </head>
   <body>
@@ -43,64 +44,20 @@
       <a class="skip" href="#episodios">Pular para os vídeos</a>
       <header class="app-nav"><a class="ns-brand" href="#minisserie" aria-label="NetScape, início"><img class="ns-mark" src="assets/netscape-192.png" alt=""><span>Net<span class="brand-light">Scape</span></span></a>
         <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#minisserie">Explorar</a><a href="#episodios">Episódios</a><a href="#hqs">Quadrinhos</a><a href="#lista">Minha lista</a></nav>
+        <a href="#minisserie"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/></svg>Explorar</a><a href="#episodios"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Episódios</a><a href="#hqs"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Quadrinhos</a><a href="#lista"><svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Minha lista</a></nav>
         <div class="nav-tools"><a class="search-link" href="#busca" aria-label="Buscar no catálogo"><span aria-hidden="true"></span></a><button class="install-btn" id="install" type="button">↓ <span>Instalar app</span></button></div></header>
       <main>
-        <section class="hero" id="minisserie" aria-labelledby="hero-title">
-          <div class="hero-art" aria-hidden="true">
-            <img
-              id="scene"
-              src="assets/ritual.webp"
-              alt=""
-              fetchpriority="high"
-            />
+        <section class="billboard" id="minisserie" aria-labelledby="hero-title">
+          <picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)" srcset="assets/berin-chave-mobile.webp"><img id="feature-art" src="assets/berin-chave.webp" alt="" fetchpriority="high" width="1920" height="800"></picture>
+          <div class="billboard-copy">
+            <p class="billboard-series">The Return of Berin</p>
+            <h1 id="hero-title"><span>O Preço de</span><strong>um Deus</strong></h1>
+            <p id="feature-meta">Episódio 05 <i>·</i> 21min42s <i>·</i> Fantasia sombria</p>
+            <p id="feature-synopsis">Uma chave negra, sete fechaduras e uma proposta do Magnata levam Berin ao cofre de Varrock.</p>
+            <div class="feature-actions"><a class="button primary" id="feature-play" href="#video-episodio-5"><svg class="icon i-play" aria-hidden="true"><use href="assets/icons.svg#play"/></svg><span>Assistir ao episódio</span></a><a class="feature-secondary" id="feature-extra" href="#episodio-5">Ler a HQ</a></div>
           </div>
-          <div class="wrap hero-layout">
-            <div class="hero-copy">
-              <p class="original">Série em destaque</p>
-              <h1 id="hero-title">
-                <span>The Return</span><strong>of Berin</strong>
-              </h1>
-              <div class="meta">
-                <span>Minissérie animada</span><i></i
-                ><span>Fantasia sombria</span><i></i><span>5 episódios</span
-                ><b>Full HD</b>
-              </div>
-              <p class="synopsis">
-                Berin voltou dos mortos. Agora, um mago amaldiçoado e um deus do
-                caos precisam da ajuda do ladrão que jamais deveriam ter
-                despertado.
-              </p>
-              <div class="hero-actions">
-                <a class="button primary" href="#video-episodio-1"
-                  ><svg class="icon i-play" aria-hidden="true">
-                    <use href="assets/icons.svg#play" /></svg
-                  >Assistir à série</a
-                ><a class="button secondary" href="#trailer"
-                  ><svg class="icon i-clapperboard" aria-hidden="true">
-                    <use href="assets/icons.svg#clapperboard" /></svg
-                  >Ver trailer</a
-                >
-              </div>
-            </div>
-            <div class="scene-control" aria-label="Galeria de cenas">
-              <div class="scene-label">
-                <span></span
-                ><span id="scene-name" aria-live="polite">O ritual</span>
-              </div>
-              <div class="scene-controls">
-                <span class="scene-index"><b id="scene-index">01</b> / 03</span
-                ><button id="scene-prev" aria-label="Cena anterior">
-                  <svg class="icon i-chevron-left" aria-hidden="true">
-                    <use href="assets/icons.svg#chevron-left" />
-                  </svg></button
-                ><button id="scene-next" aria-label="Próxima cena">
-                  <svg class="icon i-chevron-right" aria-hidden="true">
-                    <use href="assets/icons.svg#chevron-right" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+          <div class="feature-picker" role="group" aria-label="Escolher destaque">
+            <button data-feature="0" aria-pressed="true">Episódio 5</button><button data-feature="1" aria-pressed="false">A série</button><button data-feature="2" aria-pressed="false">Trailer</button>
           </div>
         </section>
         <section class="wrap shelf" id="retomar" hidden><h2>Continuar assistindo</h2><div class="personal-grid"></div></section>
@@ -113,8 +70,8 @@
         >
           <div class="shelf-head">
             <div>
-              <p class="section-kicker">The Return of Berin</p>
-              <h2 id="episode-title">Episódios e trailer</h2>
+
+              <h2 id="episode-title">Guia de episódios</h2>
             </div>
             <div class="rail-controls"><a href="#episodios">Ver todos</a><button id="rail-prev" aria-label="Episódios anteriores">‹</button><button id="rail-next" aria-label="Mais episódios">›</button></div>
             <label class="filter"
@@ -372,6 +329,10 @@
         </div>
       </footer>
     </div>
+    <dialog id="episode-info" aria-labelledby="info-title">
+      <div class="info-art"><img id="info-image" alt=""><button id="info-close" aria-label="Fechar detalhes">×</button></div>
+      <div class="info-body"><p id="info-meta"></p><h2 id="info-title"></h2><p id="info-synopsis"></p>
+      <div class="feature-actions"><a class="button primary" id="info-play">Assistir agora</a><a class="feature-secondary" id="info-hq">Ler este capítulo</a></div></div></dialog>
     <dialog id="install-guide"><button id="dismiss-guide" type="button" aria-label="Fechar">×</button><img src="assets/netscape-192.png" alt=""><h2>Instalar NetScape</h2><p id="install-help"></p></dialog>
     <dialog id="screen" aria-labelledby="screen-title">
       <div class="dialog-header">

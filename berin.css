@@ -129,11 +129,7 @@ img {
 .brand,
 .site-nav,
 .author-link,
-.meta,
-.hero-actions,
 .button,
-.scene-label,
-.scene-controls,
 .shelf-head,
 .section-kicker,
 .duration,
@@ -228,75 +224,10 @@ img {
   font-weight: 700;
   color: #f0e3ff;
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.hero-art {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--black);
-}
-.hero-art img {
-  height: 100%;
-  width: 77%;
-  object-fit: cover;
-  object-position: 50% 47%;
-  margin-left: auto;
-}
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  background:
-    linear-gradient(
-      0deg,
-      var(--black) 0%,
-      rgba(8, 8, 11, 0.7) 5%,
-      transparent 37%
-    ),
-    linear-gradient(
-      90deg,
-      var(--black) 5%,
-      rgba(8, 8, 11, 0.98) 23%,
-      rgba(8, 8, 11, 0.78) 36%,
-      rgba(8, 8, 11, 0.24) 56%,
-      transparent 77%
-    ),
-    linear-gradient(180deg, rgba(5, 3, 10, 0.24), transparent 32%);
-}
-.hero-layout {
-  min-height: clamp(476px, 37.8vw, 670px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(44px, 4vw, 75px) clamp(42px, 5vw, 92px);
-}
-.hero-copy {
-  max-width: min(48%, 660px);
-}
-.original,
 .overline,
-.section-kicker,
-.scene-label,
-.scene-index {
+.section-kicker {
   text-transform: uppercase;
   font-weight: 700;
-}
-.original {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.77rem;
-  letter-spacing: 0.24em;
-  color: #d2afff;
-  margin-bottom: 16px;
-}
-.mini-mark {
-  font-size: 19px;
-  line-height: 1;
 }
 h1 {
   width: fit-content;
@@ -320,38 +251,6 @@ h1 span {
 h1 strong {
   font-size: clamp(4.65rem, 6.57vw, 8.8rem);
   margin-top: 0.035em;
-}
-.meta {
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 21px 0 13px;
-  color: #dad6e0;
-  font-size: 0.885rem;
-}
-.meta i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #9d89b2;
-}
-.meta b {
-  font-size: 0.68rem;
-  letter-spacing: 0.045em;
-  line-height: 1.18;
-  padding: 1px 4px;
-  border: 1px solid #aaa2b4;
-  border-radius: 3px;
-}
-.synopsis {
-  color: #cecbd4;
-  max-width: 475px;
-  line-height: 1.55;
-  font-size: 1.025rem;
-  text-wrap: pretty;
-}
-.hero-actions {
-  gap: 12px;
-  margin-top: 25px;
 }
 .button {
   justify-content: center;
@@ -383,52 +282,6 @@ h1 strong {
 }
 .button:active {
   transform: translateY(1px);
-}
-.scene-control {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 37px;
-  text-align: right;
-  color: #faf5ff;
-}
-.scene-label {
-  justify-content: flex-end;
-  gap: 9px;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-shadow: 0 1px 6px #090611;
-}
-.scene-label > span:first-child {
-  width: 22px;
-  height: 1px;
-  background: #c19ae8;
-}
-.scene-controls {
-  justify-content: flex-end;
-  gap: 4px;
-  margin-top: 3px;
-}
-.scene-index {
-  font-size: 0.7rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.13em;
-  color: #c2b7ca;
-  margin-right: 5px;
-}
-.scene-index b {
-  color: white;
-}
-.scene-controls button {
-  background: transparent;
-  color: #fff;
-  height: 36px;
-  width: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-.scene-controls button:hover {
-  background: #ffffff25;
 }
 .shelf {
   padding-top: 24px;
@@ -741,18 +594,7 @@ body:has(dialog[open]) {
   gap: 16px;
   padding: 20px;
 }
-@media (min-width: 1800px) {
-  .hero-art img {
-    width: 72%;
-  }
-}
 @media (max-width: 950px) {
-  .hero-copy {
-    max-width: 60%;
-  }
-  .meta {
-    gap: 7px;
-  }
   .comic-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 24px;
@@ -792,76 +634,8 @@ body:has(dialog[open]) {
   .author-link {
     display: none;
   }
-  .hero-art img {
-    width: 100%;
-    height: 64%;
-    object-position: center 40%;
-  }
-  .hero-art::after {
-    background:
-      linear-gradient(
-        0deg,
-        var(--black) 21%,
-        rgba(8, 8, 11, 0.95) 38%,
-        rgba(8, 8, 11, 0.65) 52%,
-        transparent 75%
-      ),
-      linear-gradient(90deg, #08080b44, transparent 72%);
-  }
-  .hero-layout {
-    display: block;
-    min-height: 0;
-    padding-top: clamp(150px, 42vw, 255px);
-    padding-bottom: 22px;
-  }
-  .hero-copy {
-    max-width: 100%;
-  }
-  .original {
-    font-size: 0.7rem;
-    margin-bottom: 12px;
-  }
-  .hero h1 span {
-    font-size: clamp(3.1rem, 11vw, 4.9rem);
-  }
-  .hero h1 strong {
-    font-size: clamp(3.7rem, 13vw, 5.9rem);
-  }
-  .meta {
-    font-size: 0.81rem;
-    gap: 7px;
-    margin: 16px 0 10px;
-  }
-  .synopsis {
-    font-size: 1rem;
-    line-height: 1.5;
-    max-width: 42ch;
-  }
-  .hero-actions {
-    gap: 10px;
-    margin-top: 19px;
-  }
   .button {
     padding: 0 17px;
-  }
-  .scene-control {
-    top: 16px;
-    bottom: auto;
-    right: 12px;
-    padding: 3px 5px 3px 10px;
-    background: #09070c88;
-    backdrop-filter: blur(6px);
-    border-radius: 4px;
-  }
-  .scene-label {
-    display: none;
-  }
-  .scene-controls {
-    margin: 0;
-  }
-  .scene-controls button {
-    width: 32px;
-    height: 34px;
   }
   .shelf {
     padding-top: 25px;
@@ -924,12 +698,6 @@ body:has(dialog[open]) {
   }
   .wordmark {
     font-size: 0.9rem;
-  }
-  .meta {
-    font-size: 0.75rem;
-  }
-  .hero-actions .button {
-    padding: 0 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
