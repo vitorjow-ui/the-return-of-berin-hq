@@ -7,7 +7,7 @@ const movies = {
   "video-episodio-1": {
     title: "O Despertar",
     label: "Episódio 01",
-    poster: "despertar",
+    poster: "berin-desperta",
     next: "video-episodio-2",
     path: "video/episodio-1/the-return-of-berin-episodio-01-com-trilha.mp4",
   },
@@ -21,7 +21,7 @@ const movies = {
   "video-episodio-3": {
     title: "O Arqueiro e o Ladrão",
     label: "Episódio 03",
-    poster: "arqueiro",
+    poster: "ha-fronteira",
     next: "video-episodio-4",
     path: "video/episodio-3/index.m3u8",
     stream: true,
@@ -58,7 +58,7 @@ const movies = {
 const scenes = [
   ["ritual", "O ritual"],
   ["zaros", "O deus do caos"],
-  ["reino", "O reino"],
+  ["preco-de-um-deus", "Guilenor"],
 ];
 let scene = 0;
 function changeScene(offset) {
@@ -131,6 +131,7 @@ function showMovie(key) {
   if (screenDialog.open && playingKey === key) return;
   const movie = movies[key];
   clearCountdown();
+  window.netLibrary?.savePosition();
   resetMedia();
   playingKey = key;
   if (movie.reviews === false) episodeReviews.close();
@@ -164,6 +165,7 @@ function showMovie(key) {
   }
 }
 function hideMovie() {
+  window.netLibrary?.savePosition();
   clearCountdown();
   resetMedia();
   playingKey = undefined;
@@ -173,6 +175,7 @@ function hideMovie() {
 function closeMovie() {
   hideMovie();
   history.replaceState(null, "", returnHash || "#minisserie");
+  window.netLibrary?.showSection();
   updateNav();
   opener?.focus({ preventScroll: true });
 }
@@ -245,22 +248,6 @@ function updateNav() {
     else link.removeAttribute("aria-current");
   });
 }
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    const visible = entries.find((entry) => entry.isIntersecting);
-    if (!visible || screenDialog.open || $("library").hidden) return;
-    document.querySelectorAll(".site-nav a").forEach((link) => {
-      if (link.hash === "#" + visible.target.id)
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  },
-  { rootMargin: "0px 0px -65% 0px", threshold: 0 },
-);
-["minisserie", "episodios", "hqs"].forEach((id) =>
-  sectionObserver.observe($(id)),
-);
-
 const titles = [
   "O despertar",
   "A dívida dos deuses",
@@ -376,12 +363,13 @@ async function render() {
   if (!match) {
     updateResume();
     updateNav();
-    document.title = "The Return of Berin | Minissérie animada";
+    document.title = "NetScape | The Return of Berin";
     if (Object.hasOwn(movies, route)) {
       showMovie(route);
       return;
     }
     if (screenDialog.open) hideMovie();
+    window.netLibrary?.showSection();
     if (["minisserie", "episodios", "hqs", "creditos"].includes(route)) {
       if (route === "minisserie") window.scrollTo(0, 0);
       else $(route).scrollIntoView();
