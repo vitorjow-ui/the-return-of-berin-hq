@@ -31,8 +31,20 @@ const movies = {
     title: "O Preço da Honra",
     label: "Episódio 04",
     poster: "preco-da-honra",
+    next: "video-episodio-5",
     path: "video/episodio-4/the-return-of-berin-episodio-04.mp4?v=voz-berin",
     captions: "video/episodio-4/pt-br.vtt",
+    reviews: false,
+  },
+  "video-episodio-5": {
+    title: "O Preço de um Deus",
+    label: "Episódio 05",
+    poster: "preco-de-um-deus",
+    path: "video/episodio-5/index.m3u8",
+    stream: true,
+    captions: "video/episodio-5/pt-br.vtt",
+    download:
+      "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/episodio-05/the-return-of-berin-episodio-05.mp4",
     reviews: false,
   },
   trailer: {
@@ -140,8 +152,9 @@ function showMovie(key) {
   player.setAttribute("aria-label", movie.label + " · " + movie.title);
   const url = mediaRoot + movie.path;
   const direct = $("direct");
-  direct.hidden = Boolean(movie.stream);
-  direct.href = url;
+  direct.hidden = Boolean(movie.stream && !movie.download);
+  direct.href = movie.download || url;
+  direct.textContent = movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
   if (!screenDialog.open) screenDialog.showModal();
   if (movie.stream) {
     loadStream(url, mediaSession);
