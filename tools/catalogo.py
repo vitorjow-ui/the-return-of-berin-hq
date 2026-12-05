@@ -46,7 +46,8 @@ def upcoming(s):
 def episode(v):
     image = esc(v["poster"])
     n = v.get("number")
-    rating = f'<p class="card-rating" data-rating-episode="{n}"></p>' if n and v.get("reviews", True) else ""
+    rating_key = n if n else "trailer" if v["id"] == "trailer" else None
+    rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""
     return f'''<article class="video-card" data-kind="{"episodio" if n else "trailer"}"><a class="card-link" href="#{esc(v["id"])}">
       <div class="still"><img data-src="assets/{image}.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">{esc(v["duration"])}</span></div>
       <div class="card-caption"><p class="overline">{esc(v["label"] if n else "Trailer")}</p><h3>{esc(v["title"])}</h3>

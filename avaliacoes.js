@@ -160,9 +160,10 @@ const episodeReviews = (() => {
   }
   function open(movie) {
     close();
-    const match = /^video-episodio-(\d+)$/.exec(movie);
-    if (!match) return;
-    active = {episode:match[1],controller:new AbortController(),next:null,saving:false};
+    const episode = movie === "trailer" ? movie : /^video-episodio-(\d+)$/.exec(movie)?.[1];
+    if (!episode) return;
+    document.getElementById("reviews-title").textContent = episode === "trailer" ? "Avaliações do trailer" : "Avaliações do episódio";
+    active = {episode,controller:new AbortController(),next:null,saving:false};
     fill(drafts.get(active.episode));
     field("score").textContent = "";
     field("list").replaceChildren();
