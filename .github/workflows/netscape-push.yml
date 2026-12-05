@@ -1,0 +1,41 @@
+name: Avisos de episódios do NetScape
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+concurrency:
+  group: netscape-episode-notifications
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verificar catálogo público e entregar avisos
+        run: |
+          set -euo pipefail
+          token=$(curl --fail --silent --show-error \
+            --header "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=netscape-episode-push" | jq -er .value)
+          echo "::add-mask::$token"
+          for batch in $(seq 1 30); do
+            result=$(curl --fail --silent --show-error --max-time 40 --retry 2 \
+              --request POST \
+              --header "Authorization: Bearer $token" \
+              https://berin-avaliacoes.vitor-jow.chatgpt.site/push/dispatch)
+            echo "$result"
+            if [ "$(jq -er '.pending | tostring' <<< "$result")" = false ]; then
+              exit 0
+            fi
+          done
