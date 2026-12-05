@@ -51,8 +51,8 @@ const movies = {
     title: "Trailer oficial",
     label: "The Return of Berin",
     poster: "ritual",
-    captions: "assets/trailer.vtt",
-    path: "video/trailer/the-return-of-berin-trailer-zaros.mp4",
+    captions: "video/trailer/trailer-cinema-pt-br.vtt",
+    path: "video/trailer/the-return-of-berin-trailer-cinema.mp4",
   },
 };
 const scenes = [
