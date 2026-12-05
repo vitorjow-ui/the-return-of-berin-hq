@@ -298,3 +298,14 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 #cancel-next {background:#41334e}
 #cancel-next:hover {background:#59456a}
 #next-loading {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;width:max-content;margin:0;padding:8px 12px;border-radius:6px;background:#21182a;color:#fff;pointer-events:none}
+
+.playback-speed-control {display:flex;align-items:center;gap:7px}
+#playback-speed {
+  min-height:40px;
+  padding:5px 8px;
+  border:1px solid #675775;
+  border-radius:6px;
+  background:#292034;
+  color:#f0e5ff;
+  color-scheme:dark;
+}

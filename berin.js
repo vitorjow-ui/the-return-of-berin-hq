@@ -96,6 +96,33 @@ $("auto-next").onchange = event => {
   setLocal(preferencesKey, preferences);
   if (!preferences.autoNext) stopCountdown();
 };
+const speedControl = $("playback-speed");
+const speeds = new Set(Array.from(speedControl.options, option => Number(option.value)));
+const savedSpeed = speeds.has(preferences.speed) ? preferences.speed : 1;
+speedControl.value = savedSpeed;
+player.defaultPlaybackRate = savedSpeed;
+speedControl.onchange = () => {
+  const requested = Number(speedControl.value);
+  if (!speeds.has(requested)) return;
+  player.defaultPlaybackRate = player.playbackRate = requested;
+  preferences.speed = requested;
+  setLocal(preferencesKey, preferences);
+};
+player.addEventListener("loadedmetadata", () => {
+  player.playbackRate = player.defaultPlaybackRate;
+});
+player.addEventListener("ratechange", () => {
+  // Reflect changes made in the browser's own video controls.
+  const actual = player.playbackRate;
+  speedControl.querySelector("[data-native-speed]")?.remove();
+  if (!speeds.has(actual)) {
+    const option = new Option(actual.toLocaleString("pt-BR") + "×", actual);
+    option.dataset.nativeSpeed = "";
+    option.disabled = true;
+    speedControl.append(option);
+  }
+  speedControl.value = actual;
+});
 $("caption-choice").checked = !!preferences.captions;
 $("caption-choice").onchange = event => {
   preferences.captions = event.target.checked;
