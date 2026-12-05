@@ -73,7 +73,7 @@
       "poster": "preco-da-honra",
       "path": "video/episodio-4/the-return-of-berin-episodio-04.mp4?v=voz-berin",
       "captions": "video/episodio-4/pt-br.vtt",
-        "id": "video-episodio-4",
+      "id": "video-episodio-4",
       "series": "serie-berin",
       "duration": "8 min",
       "synopsis": "Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho de Persas Gosth e sua espada lendária.",
@@ -88,7 +88,7 @@
       "stream": true,
       "captions": "video/episodio-5/pt-br.vtt",
       "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/episodio-05/the-return-of-berin-episodio-05.mp4",
-        "id": "video-episodio-5",
+      "id": "video-episodio-5",
       "series": "serie-berin",
       "duration": "21min42s",
       "synopsis": "Em Guilenor, Berin aceita a proposta do Magnata e parte em busca do Coração do Juramento.",
@@ -103,7 +103,7 @@
       "stream": true,
       "captions": "video/episodio-6/pt-br.vtt",
       "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/episodio-06/the-return-of-berin-episodio-06.mp4",
-        "id": "video-episodio-6",
+      "id": "video-episodio-6",
       "series": "serie-berin",
       "duration": "10min50s",
       "synopsis": "Uma notícia chega à taverna de Varrock. Para descobrir se Berin está vivo, Lana Thinker terá de encarar o passado que os dois enterraram.",
@@ -133,6 +133,43 @@
         {
           "title": "A voz na maldição",
           "start": 549.625
+        }
+      ]
+    },
+    {
+      "title": "Depois da Cena com Lana Thinker",
+      "label": "Especial 01",
+      "kind": "especial",
+      "poster": "thumb-especial-lana-1",
+      "path": "video/especial-lana-01/index.m3u8",
+      "stream": true,
+      "captions": "video/especial-lana-01/pt-br.vtt",
+      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/especial-lana-01/depois-da-cena-lana-thinker-especial-01.mp4",
+      "reviews": false,
+      "id": "especial-lana-01",
+      "series": "serie-berin",
+      "duration": "10min13s",
+      "synopsis": "Lana entrevista Berin, Tyranno e Zaros sobre cenas marcantes da série, com os Black Power Dinos no palco.",
+      "chapters": [
+        {
+          "title": "Lana e Berin",
+          "start": 0.0
+        },
+        {
+          "title": "Tyranno",
+          "start": 209.072
+        },
+        {
+          "title": "Zaros",
+          "start": 392.744
+        },
+        {
+          "title": "Lana e Berin trocam de lugar",
+          "start": 564.382
+        },
+        {
+          "title": "Créditos",
+          "start": 604.009
         }
       ]
     },

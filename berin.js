@@ -59,17 +59,22 @@ function resetMedia() {
 function tryPlay() {
   player.play().catch(() => {});
 }
-async function loadStream(url, session) {
-  if (player.canPlayType("application/vnd.apple.mpegurl")) {
+async function loadStream(url, session, preferMse) {
+  const playNative = () => {
+    if (!player.canPlayType("application/vnd.apple.mpegurl")) return false;
     player.src = url;
     tryPlay();
-    return;
-  }
+    return true;
+  };
+  if (!preferMse && playNative()) return;
   const showError = () => { if (session === mediaSession) showMediaError(); };
+  const fallbackToNative = () => {
+    if (session === mediaSession && !playNative()) showError();
+  };
   try {
     const { default: Hls } = await import("./assets/hls-1.6.15.min.js");
     if (session !== mediaSession) return;
-    if (!Hls.isSupported()) return showError();
+    if (!Hls.isSupported()) return fallbackToNative();
     hls = new Hls();
     hls.on(Hls.Events.ERROR, (_, event) => {
       if (event.fatal) showError();
@@ -78,7 +83,7 @@ async function loadStream(url, session) {
     hls.loadSource(url);
     hls.attachMedia(player);
   } catch {
-    showError();
+    fallbackToNative();
   }
 }
 function showMediaError() {
@@ -183,7 +188,9 @@ function showMovie(key, retry = false, advancing = false) {
     player.append(track);
     track.track.mode = preferences.captions ? "showing" : "disabled";
   }
-  $("rewind-video").textContent = movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
+  const special = movie.kind === "especial";
+  $("rewind-video").textContent = special ? "Recomeçar especial" : movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
+  $("auto-next").closest("label").hidden = special;
   $("screen-kind").textContent = movie.label;
   $("screen-title").textContent = movie.title;
   if (focusTitle) $("screen-title").focus({preventScroll:true});
@@ -196,7 +203,7 @@ function showMovie(key, retry = false, advancing = false) {
   if (!screenDialog.open) screenDialog.showModal();
   if (!navigator.onLine) { showMediaError(); return; }
   if (movie.stream) {
-    loadStream(url, mediaSession);
+    loadStream(url, mediaSession, special);
   } else {
     player.src = url;
     tryPlay();
@@ -236,9 +243,10 @@ screenDialog.addEventListener("click", (event) => {
 });
 player.addEventListener("ended", () => {
   if (!screenDialog.open) return;
-  const next = movies[playingKey]?.next;
+  const movie = movies[playingKey];
+  const next = movie?.next;
   if (!next) {
-    $("back-series").hidden = !movies[playingKey]?.number;
+    $("back-series").hidden = !(movie?.number || movie?.kind === "especial");
     return;
   }
   // A native full-screen video sits above all page overlays.

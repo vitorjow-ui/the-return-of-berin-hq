@@ -27,12 +27,14 @@ def cover(s):
 
 def feature(s):
     synopsis = esc(s["synopsis"])
+    special = next((v for v in videos if v["series"] == s["id"] and v.get("kind") == "especial"), None)
+    bonus = f'<a class="button secondary" href="#{esc(special["id"])}">Assistir ao especial</a>' if special else ""
     return f'''<picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)"><img id="feature-art" alt="" width="1920" height="800"></picture>
       <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">Minissérie · Fantasia sombria</p>
       <h1 id="hero-title">{esc(s["title"])}</h1><p id="feature-meta">{count(s["id"])} episódios</p>
       <p id="feature-synopsis">{synopsis}</p><div class="feature-actions">
       <a class="button primary" id="feature-play" href="#{videos[0]["id"]}">Começar pelo episódio 1</a>
-      <a class="feature-secondary" href="#trailer">Ver trailer</a><button class="series-save" data-save="{s["id"]}">Salvar na minha lista</button></div></div>'''
+      {bonus}<a class="feature-secondary" href="#trailer">Ver trailer</a><button class="series-save" data-save="{s["id"]}">Salvar na minha lista</button></div></div>'''
 
 
 def upcoming(s):
@@ -46,11 +48,13 @@ def upcoming(s):
 def episode(v):
     image = esc(v["poster"])
     n = v.get("number")
+    kind = "episodio" if n else v.get("kind", "trailer")
+    label = "Trailer" if kind == "trailer" else v["label"]
     rating_key = n if n else "trailer" if v["id"] == "trailer" else None
     rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""
-    return f'''<article class="video-card" data-kind="{"episodio" if n else "trailer"}"><a class="card-link" href="#{esc(v["id"])}">
+    return f'''<article class="video-card" data-kind="{esc(kind)}"><a class="card-link" href="#{esc(v["id"])}">
       <div class="still"><img data-src="assets/{image}.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">{esc(v["duration"])}</span></div>
-      <div class="card-caption"><p class="overline">{esc(v["label"] if n else "Trailer")}</p><h3>{esc(v["title"])}</h3>
+      <div class="card-caption"><p class="overline">{esc(label)}</p><h3>{esc(v["title"])}</h3>
       <p class="watch-state"></p><p class="description">{esc(v["synopsis"])}</p>{rating}</div></a></article>'''
 
 
