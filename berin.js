@@ -31,7 +31,7 @@ const movies = {
     title: "O Preço da Honra",
     label: "Episódio 04",
     poster: "preco-da-honra",
-    path: "video/episodio-4/the-return-of-berin-episodio-04.mp4?v=sem-vento",
+    path: "video/episodio-4/the-return-of-berin-episodio-04.mp4?v=aventura",
     captions: "video/episodio-4/pt-br.vtt",
     reviews: false,
   },
