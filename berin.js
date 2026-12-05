@@ -96,6 +96,22 @@ $("auto-next").onchange = event => {
   setLocal(preferencesKey, preferences);
   if (!preferences.autoNext) stopCountdown();
 };
+const chapterControl = $("chapter-select");
+function updateChapter() {
+  const chapters = movies[playingKey]?.chapters;
+  if (!chapters?.length) return;
+  chapterControl.disabled = player.readyState < 1;
+  let active = 0;
+  for (let i = 1; i < chapters.length && chapters[i].start <= player.currentTime + 0.02; i++) active = i;
+  chapterControl.selectedIndex = active;
+}
+chapterControl.addEventListener("change", () => {
+  if (player.readyState < 1) return;
+  const chapter = movies[playingKey]?.chapters?.[chapterControl.selectedIndex];
+  if (chapter) player.currentTime = chapter.start;
+});
+player.addEventListener("timeupdate", updateChapter);
+player.addEventListener("loadedmetadata", updateChapter);
 const speedControl = $("playback-speed");
 const speeds = new Set(Array.from(speedControl.options, option => Number(option.value)));
 speedControl.onchange = () => {
@@ -142,6 +158,14 @@ function showMovie(key, retry = false, advancing = false) {
     speedControl.value = "1";
   }
   playingKey = key;
+  const chapters = movie.chapters || [];
+  $("chapter-control").hidden = !chapters.length;
+  chapterControl.replaceChildren(...chapters.map((chapter,index) => {
+    const seconds = Math.floor(chapter.start);
+    const clock = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2,"0");
+    return new Option(clock + " · " + chapter.title,index);
+  }));
+  chapterControl.disabled = true;
   $("next-loading").hidden = !advancing;
   if (movie.reviews === false) episodeReviews.close();
   else episodeReviews.open(key);

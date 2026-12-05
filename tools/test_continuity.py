@@ -27,5 +27,10 @@ with sync_playwright() as playwright:
     page.evaluate("""localStorage.setItem('netscape-finished-v1',
         JSON.stringify(Object.fromEntries([1,2,3,4,5].map(i=>['video-episodio-'+i,i]))))""")
     page.reload()
+    expect(primary).to_have_text("Assistir ao episódio 6")
+    expect(primary).to_have_attribute("href", "#video-episodio-6")
+    page.evaluate("""localStorage.setItem('netscape-finished-v1',
+        JSON.stringify(Object.fromEntries([1,2,3,4,5,6].map(i=>['video-episodio-'+i,i]))))""")
+    page.reload()
     expect(primary).to_have_text("Rever desde o início")
     browser.close()
