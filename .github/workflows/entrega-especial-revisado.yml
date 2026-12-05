@@ -1,0 +1,25 @@
+name: Entregar versão revisada do especial da Lana
+on:
+  push:
+    branches: [preparo-do-especial-lana-01-revisado]
+    paths: [.github/workflows/entrega-especial-revisado.yml]
+permissions:
+  contents: write
+jobs:
+  arquivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pacote-especial-revisado
+      - name: Montar, conferir e enviar o master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: pacote-especial-revisado
+        run: |
+          set -eu
+          cat parte-* > depois-da-cena-lana-thinker-especial-01-revisado.mp4
+          sha256sum -c sha256.txt
+          gh release upload especial-lana-01-revisado depois-da-cena-lana-thinker-especial-01-revisado.mp4 depois-da-cena-lana-thinker-especial-01-revisado.srt depois-da-cena-lana-thinker-especial-01-revisado.vtt --clobber
