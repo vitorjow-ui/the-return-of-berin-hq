@@ -37,11 +37,11 @@
     <script src="berin.js?v=premium1" defer></script>
     <link rel="manifest" href="app.webmanifest">
     <link rel="apple-touch-icon" href="assets/runa-192.png">
-    <link rel="stylesheet" href="netscape.css?v=push1">
+    <link rel="stylesheet" href="netscape.css?v=push2">
     <script src="library.js?v=premium1" defer></script>
     <script src="spotlight.js?v=premium1" defer></script>
     <script src="install.js" defer></script>
-    <script src="push.js" defer></script>
+    <script src="push.js?v=2" defer></script>
   </head>
   <body>
     <dialog id="welcome" aria-labelledby="welcome-name" aria-describedby="welcome-line">
@@ -253,6 +253,7 @@
       <h2 id="push-title">Avisos de estreia</h2>
       <p id="push-status" role="status">Receba um aviso quando sair um episódio novo.</p>
       <button id="push-toggle" class="button primary" type="button" disabled>Ativar avisos</button>
+      <button id="push-later" class="button secondary" type="button" hidden>Agora não</button>
     </dialog>
     <dialog id="install-guide"><button id="dismiss-guide" type="button" aria-label="Fechar">×</button><img src="assets/netscape-runa.svg" alt=""><h2>Instalar NetScape</h2><p id="install-help"></p></dialog>
     <dialog id="screen" aria-labelledby="screen-title">

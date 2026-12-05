@@ -258,3 +258,5 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
   .nav-tools .install-btn {padding-inline:8px}
   .push-bell,.nav-tools .search-link {width:36px}
 }
+
+#push-later {margin:6px 0 0 5px}
