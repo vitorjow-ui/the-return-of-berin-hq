@@ -622,3 +622,8 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
   #series-grid .series-cover:not(.forthcoming) {aspect-ratio:.91}
   #series-grid .series-cover.forthcoming .cover-copy span:last-child {display:none}
 }
+
+/* Keep Aninha's face in the short preview tile on mobile. */
+@media(max-width:680px) {
+  #series-grid .series-cover.forthcoming[href="#serie-aninha"] > img {object-position:50% 0%}
+}
