@@ -22,6 +22,8 @@ def cover(s):
     action = "Ver episódio" if total == 1 else "Ver episódios"
     foot = f'<span>{label}</span><b>{action} →</b>' if s["available"] else '<span>Conhecer a série →</span>'
     premise = f'<p class="cover-premise">{esc(s["synopsis"])}</p>' if not s["available"] and s["synopsis"] else ""
+    if comic := s.get("comic"):
+        foot += f'<span>HQ · {int(comic["episodes"])} episódios</span>'
     sizes = "(max-width:680px) 91vw, 31vw" if s["available"] else "(max-width:680px) 44vw, 31vw"
     return f'''<a class="series-cover {"" if s["available"] else "forthcoming"}" href="#{key}">
       <img src="{image}-520.webp" srcset="{image}-320.webp 320w, {image}-520.webp 520w, {image}-640.webp 640w" sizes="{sizes}" width="640" height="900" alt="">
@@ -48,6 +50,8 @@ def profile(s):
     if s["available"]:
         entries = sorted((v for v in videos if v["series"] == s["id"] and v.get("number")), key=lambda v: v["number"])
         links = "".join(f'<a class="button primary" href="#{esc(v["id"])}">Assistir ao episódio {v["number"]}</a>' for v in entries)
+    if comic := s.get("comic"):
+        links += f'<a class="button secondary" href="{esc(comic["path"], quote=True)}">Ler HQ · {int(comic["episodes"])} episódios</a>'
     save = f'<button class="button {"secondary" if links else "primary"} series-save" data-save="{key}">Salvar na minha lista</button>'
     actions = f'<div class="feature-actions">{links}{save}</div>' if links else save
     return f'''<section id="{key}" class="upcoming-profile" hidden><div class="profile-poster"><img data-poster="{esc(s["cover"])}" alt="" width="640" height="900"></div>

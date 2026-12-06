@@ -16,7 +16,11 @@
       "title": "The Berin Origens",
       "cover": "assets/serie-berin-origens",
       "available": true,
-      "synopsis": "Antes de se tornar o ladrão que desafiou os deuses, Berin viu sua vida mudar quando Lumbridge pegou fogo."
+      "synopsis": "Antes de se tornar o ladrão que desafiou os deuses, Berin viu sua vida mudar quando Lumbridge pegou fogo.",
+      "comic": {
+        "path": "hq-origens/",
+        "episodes": 40
+      }
     },
     {
       "id": "serie-aninha",
