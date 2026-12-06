@@ -563,10 +563,10 @@
     {
       "title": "O Mago e o Arqueiro",
       "label": "Episódio 03",
-      "poster": "berin-origens-episodio-03",
-      "path": "video/berin-origens-episodio-03/index.m3u8",
+      "poster": "berin-origens-episodio-03-revisado",
+      "path": "video/berin-origens-episodio-03-revisado/index.m3u8",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/6882d423da1ee01416f7589cc360f8528d53d93d/video/berin-origens-episodio-03/berin-origens-episodio-03.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/b672d8c6e3ad438184e2888973eff4e4d520bce6/video/berin-origens-episodio-03-revisado/berin-origens-episodio-03-revisado.mp4",
       "id": "video-berin-origens-episodio-03",
       "series": "serie-berin-origens",
       "duration": "6min33s",
