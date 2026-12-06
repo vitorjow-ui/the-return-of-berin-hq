@@ -6,6 +6,7 @@ from playwright.sync_api import expect, sync_playwright
 
 base = os.environ.get("NS_URL", "http://127.0.0.1:4179/")
 origins = "video-berin-origens-episodio-01"
+second = "video-berin-origens-episodio-02"
 series = "serie-berin-origens"
 reviews = {}
 requests = []
@@ -35,12 +36,12 @@ with sync_playwright() as p:
     page.route("**/*.mp4*", lambda route: route.abort())
     page.goto(base + "#episodios")
     expect(page.locator(".episode-group:visible")).to_have_count(2)
-    expect(page.locator(".video-card:visible")).to_have_count(7)
+    expect(page.locator(".video-card:visible")).to_have_count(8)
     expect(page.locator(".series-extras:visible")).to_have_count(0)
     assert page.locator('.episode-group[data-series="serie-berin"] [data-kind="episodio"] .card-link').evaluate_all("links => links.map(a => a.hash)") == [f"#video-episodio-{n}" for n in range(1,7)]
     page.locator("#series-filter").select_option(series)
     expect(page).to_have_url(base + "#episodios/" + series)
-    expect(page.locator(".video-card:visible")).to_have_count(1)
+    expect(page.locator(".video-card:visible")).to_have_count(2)
     page.locator("#video-filter").select_option("trailer")
     expect(page.locator("#episode-empty")).to_be_visible()
     expect(page.locator(".video-card:visible")).to_have_count(0)
@@ -49,15 +50,15 @@ with sync_playwright() as p:
     page.locator("#video-filter").select_option("todos")
     expect(page.locator(".video-card:visible")).to_have_count(8)
     page.locator("#series-filter").select_option("todos")
-    expect(page.locator(".video-card:visible")).to_have_count(9)
+    expect(page.locator(".video-card:visible")).to_have_count(10)
 
     page.goto(base + "#" + series)
     expect(page.locator("#" + series)).to_have_class("billboard")
-    expect(page.locator(".video-card:visible")).to_have_count(1)
-    expect(page.locator("#" + series + " .feature-meta")).to_contain_text("1 episódio em vídeo")
+    expect(page.locator(".video-card:visible")).to_have_count(2)
+    expect(page.locator("#" + series + " .feature-meta")).to_contain_text("2 episódios em vídeo")
     expect(page.locator("#" + series + ' a[href="#trailer"]')).to_have_count(0)
     expect(page.locator("#all-series-episodes")).to_have_attribute("href", "#episodios/" + series)
-    page.locator(".video-card:visible .episode-details").click()
+    page.get_by_role("button", name="Detalhes de O Incêndio de Lumbridge").click()
     expect(page.locator("#info-meta")).to_contain_text("The Berin Origens")
     expect(page.locator("#info-hq")).to_have_attribute("href", "hq-origens/#ep-01")
     page.locator("#info-play").click()
@@ -71,11 +72,21 @@ with sync_playwright() as p:
     expect(page.locator("#review-status")).to_have_text("Sua avaliação foi publicada.")
     assert ("POST", "berin-origens-episodio-01") in requests
     assert "1" not in reviews
+    page.locator("#auto-next").uncheck()
+    page.locator("#player").dispatch_event("ended")
+    expect(page.locator("#next-video")).to_have_attribute("href", "#" + second)
+    page.locator("#next-video").click()
+    expect(page.locator("#screen-title")).to_have_text("O Duque das Sombras")
+    expect(page.locator("#review-comment")).to_have_value("")
+    expect(page.locator("#embedded-captions")).to_be_visible()
     page.locator("#player").dispatch_event("ended")
     expect(page.locator("#up-next")).to_be_hidden()
     expect(page.locator("#back-series")).to_be_visible()
     page.locator("#back-series").click()
     expect(page).to_have_url(base + "#" + series)
+    page.get_by_role("button", name="Detalhes de O Duque das Sombras").click()
+    expect(page.locator("#info-hq")).to_have_attribute("href", "hq-origens/#ep-04")
+    page.locator("#info-close").click()
 
     page.goto(base + "#video-episodio-1")
     expect(page.locator("#review-fields")).to_be_enabled()
@@ -105,7 +116,7 @@ with sync_playwright() as p:
     page.evaluate("key => localStorage.setItem('netscape-finished-v1', JSON.stringify({[key]:100}))", origins)
     page.goto(base + "#" + series)
     page.reload()
-    expect(page.locator("#" + series + " .feature-play")).to_have_text("Rever episódio 1")
+    expect(page.locator("#" + series + " .feature-play")).to_have_text("Assistir ao episódio 2")
     page.goto(base + "#serie-berin")
     expect(page.locator("#feature-play")).to_contain_text("Continuar episódio 2")
 
@@ -117,7 +128,7 @@ with sync_playwright() as p:
     assert any("The Berin Origens" in label for label in labels)
     page.locator("#query").fill("Berin Origens")
     expect(page.locator('#found-series a[href="#serie-berin-origens"]')).to_be_visible()
-    expect(page.locator("#busca > .personal-grid > article")).to_have_count(1)
+    expect(page.locator("#busca > .personal-grid > article")).to_have_count(2)
     page.locator("#include-hqs").check()
     expect(page.locator('#found-comics a[href="#hqs/serie-berin-origens"]')).to_be_visible()
     page.locator(f'#busca .save-item[data-save="{origins}"]').click()
