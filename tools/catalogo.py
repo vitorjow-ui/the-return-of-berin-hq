@@ -17,7 +17,10 @@ def count(series_id):
 def cover(s):
     name, image, key = map(esc, [s["title"], s["cover"], s["id"]])
     state = "" if s["available"] else '<span class="release-state">Em breve</span>'
-    foot = f'<span>{count(key)} episódios</span><b>Ver episódios →</b>' if s["available"] else '<span>Conhecer a série →</span>'
+    total = count(s["id"])
+    label = "1 episódio" if total == 1 else f"{total} episódios"
+    action = "Ver episódio" if total == 1 else "Ver episódios"
+    foot = f'<span>{label}</span><b>{action} →</b>' if s["available"] else '<span>Conhecer a série →</span>'
     premise = f'<p class="cover-premise">{esc(s["synopsis"])}</p>' if not s["available"] and s["synopsis"] else ""
     sizes = "(max-width:680px) 91vw, 31vw" if s["available"] else "(max-width:680px) 44vw, 31vw"
     return f'''<a class="series-cover {"" if s["available"] else "forthcoming"}" href="#{key}">
@@ -37,12 +40,19 @@ def feature(s):
       {bonus}<a class="feature-secondary" href="#trailer">Ver trailer</a><button class="series-save" data-save="{s["id"]}">Salvar na minha lista</button></div></div>'''
 
 
-def upcoming(s):
+def profile(s):
     key = esc(s["id"])
     text = f'<p class="premise">{esc(s["synopsis"])}</p>' if s["synopsis"] else ""
+    state = "" if s["available"] else '<p class="release-state">Em breve</p>'
+    links = ""
+    if s["available"]:
+        entries = sorted((v for v in videos if v["series"] == s["id"] and v.get("number")), key=lambda v: v["number"])
+        links = "".join(f'<a class="button primary" href="#{esc(v["id"])}">Assistir ao episódio {v["number"]}</a>' for v in entries)
+    save = f'<button class="button {"secondary" if links else "primary"} series-save" data-save="{key}">Salvar na minha lista</button>'
+    actions = f'<div class="feature-actions">{links}{save}</div>' if links else save
     return f'''<section id="{key}" class="upcoming-profile" hidden><div class="profile-poster"><img data-poster="{esc(s["cover"])}" alt="" width="640" height="900"></div>
-      <div class="profile-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="release-state">Em breve</p>
-      <h1>{esc(s["title"])}</h1>{text}<button class="button primary series-save" data-save="{key}">Salvar na minha lista</button></div></section>'''
+      <div class="profile-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a>{state}
+      <h1>{esc(s["title"])}</h1>{text}{actions}</div></section>'''
 
 
 def episode(v):
@@ -52,7 +62,7 @@ def episode(v):
     label = "Trailer" if kind == "trailer" else v["label"]
     rating_key = n if n else "trailer" if v["id"] == "trailer" else None
     rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""
-    return f'''<article class="video-card" data-kind="{esc(kind)}"><a class="card-link" href="#{esc(v["id"])}">
+    return f'''<article class="video-card" data-kind="{esc(kind)}" data-series="{esc(v["series"])}"><a class="card-link" href="#{esc(v["id"])}">
       <div class="still"><img data-src="assets/{image}.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">{esc(v["duration"])}</span></div>
       <div class="card-caption"><p class="overline">{esc(label)}</p><h3>{esc(v["title"])}</h3>
       <p class="watch-state"></p><p class="description">{esc(v["synopsis"])}</p>{rating}</div></a></article>'''
@@ -65,7 +75,7 @@ for marker, body in {
     "catalog-data": f'<script type="application/json" id="catalog-data">{serialized}</script>',
     "covers": "\n".join(map(cover, series)),
     "feature": feature(series[0]),
-    "upcoming": "\n".join(upcoming(s) for s in series if not s["available"]),
+    "upcoming": "\n".join(map(profile, series[1:])),
     "episodes": "\n".join(map(episode, videos)),
 }.items():
     pattern = rf"(<!-- {marker} -->).*?(<!-- /{marker} -->)"

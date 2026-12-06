@@ -6,7 +6,10 @@ const mediaRoot = location.href.startsWith(original) ? "./" : original;
 const catalog = JSON.parse($("catalog-data").textContent);
 const movies = Object.fromEntries(catalog.videos.map(video => [video.id, video]));
 const episodes = catalog.videos.filter(video => video.number).sort((a,b) => a.number-b.number);
-for (const [index, video] of episodes.entries()) video.next = episodes[index+1]?.id;
+for (const series of catalog.series) {
+  const ordered = episodes.filter(video => video.series === series.id);
+  for (const [index, video] of ordered.entries()) video.next = ordered[index + 1]?.id;
+}
 function readObject(key) {
   try { const value = JSON.parse(localStorage.getItem(key)); return value && typeof value === "object" && !Array.isArray(value) ? value : {}; }
   catch { return {}; }
@@ -18,8 +21,9 @@ const preferencesKey = "netscape-player-v1";
 const preferences = readObject(preferencesKey);
 $("video-filter").onchange = (event) => {
   const filter = event.target.value;
-  document.querySelectorAll(".video-card").forEach((card) => {
-    card.hidden = filter !== "todos" && card.dataset.kind !== filter;
+  const series = location.hash === "#serie-berin" ? "serie-berin" : null;
+  document.querySelectorAll("#episodios .video-card").forEach((card) => {
+    card.hidden = (series && card.dataset.series !== series) || (filter !== "todos" && card.dataset.kind !== filter);
   });
 };
 
@@ -154,6 +158,7 @@ player.textTracks.addEventListener("change", () => {
 function showMovie(key, retry = false, advancing = false) {
   if (!key || (!retry && screenDialog.open && playingKey === key)) return;
   const movie = movies[key];
+  if (!screenDialog.open && !history.state?.player) returnHash = "#" + movie.series;
   const focusTitle = advancing && upNext.contains(document.activeElement);
   hideUpNext();
   window.netLibrary?.savePosition();
@@ -176,6 +181,7 @@ function showMovie(key, retry = false, advancing = false) {
   else episodeReviews.open(key);
   player.replaceChildren();
   player.poster = "assets/" + movie.poster + ".webp";
+  $("caption-choice").closest("label").hidden = !movie.captions;
   if (movie.captions) {
     const track = document.createElement("track");
     Object.assign(track, {
@@ -203,7 +209,7 @@ function showMovie(key, retry = false, advancing = false) {
   if (!screenDialog.open) screenDialog.showModal();
   if (!navigator.onLine) { showMediaError(); return; }
   if (movie.stream) {
-    loadStream(url, mediaSession, special);
+    loadStream(url, mediaSession, special || movie.preferMse);
   } else {
     player.src = url;
     tryPlay();
@@ -387,6 +393,11 @@ async function render() {
     target?.focus({preventScroll:true});
   } else window.scrollTo(0,0);
 }
-$("back-series").onclick = event => { event.preventDefault(); hideMovie(); location.replace("#serie-berin"); };
+$("back-series").onclick = event => {
+  event.preventDefault();
+  const series = movies[playingKey]?.series || "serie-berin";
+  hideMovie();
+  location.replace("#" + series);
+};
 addEventListener("hashchange", render);
 render();

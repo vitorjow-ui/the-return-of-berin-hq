@@ -14,6 +14,7 @@
     ...item, image:item.cover + "-320.webp", label:item.available ? "Série disponível" : "Série · Em breve",
   }]));
   const entries = new Map(series);
+  const featuredEpisodes = episodes.filter(video => video.series === catalog.series[0].id);
   for (const video of catalog.videos) entries.set(video.id, {...video, image:"assets/thumb-" + video.poster + ".webp"});
   document.querySelectorAll("a.comic").forEach(link => {
     const key = link.hash.slice(1);
@@ -56,11 +57,11 @@
   const valid = key => Number.isFinite(watched[key]?.time) && watched[key].time >= 2 && watched[key].duration > watched[key].time;
   function remaining(key) { return Math.max(1, Math.ceil((watched[key].duration - watched[key].time) / 60)) + " min restantes"; }
   function currentEpisode() {
-    const paused = episodes.filter(v => valid(v.id)).sort((a,b) => watched[b.id].updated - watched[a.id].updated)[0];
+    const paused = featuredEpisodes.filter(v => valid(v.id)).sort((a,b) => watched[b.id].updated - watched[a.id].updated)[0];
     if (paused) return {video:paused, action:"Continuar episódio " + paused.number, remaining:remaining(paused.id)};
-    const latest = episodes.filter(video => completed[video.id]).sort((a,b) => completed[b.id]-completed[a.id])[0];
-    const next = episodes.find(video => latest && video.number > latest.number && !completed[video.id]) || episodes.find(video => !completed[video.id]);
-    if (!next) return {video:episodes[0], action:"Rever desde o início"};
+    const latest = featuredEpisodes.filter(video => completed[video.id]).sort((a,b) => completed[b.id]-completed[a.id])[0];
+    const next = featuredEpisodes.find(video => latest && video.number > latest.number && !completed[video.id]) || featuredEpisodes.find(video => !completed[video.id]);
+    if (!next) return {video:featuredEpisodes[0], action:"Rever desde o início"};
     return {video:next, action:next.number === 1 ? "Começar pelo episódio 1" : "Assistir ao episódio " + next.number};
   }
   function personalGrid(grid, keys, resume = false) {
@@ -148,9 +149,9 @@
       $("feature-play").href = "#" + video.id;
       $("feature-play").textContent = action + (remaining ? " · " + remaining : "");
       $("video-filter").value = "todos";
-      $("video-filter").dispatchEvent(new Event("change"));
     }
     if (active === "serie-berin" || active === "episodios") {
+      $("video-filter").dispatchEvent(new Event("change"));
       for (const link of document.querySelectorAll(".video-card .card-link")) {
         const key = link.hash.slice(1);
         const image = link.querySelector("img");

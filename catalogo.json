@@ -15,7 +15,7 @@
       "id": "serie-berin-origens",
       "title": "The Berin Origens",
       "cover": "assets/serie-berin-origens",
-      "available": false,
+      "available": true,
       "synopsis": "Antes de se tornar o ladrão que desafiou os deuses, Berin viu sua vida mudar quando Lumbridge pegou fogo."
     },
     {
@@ -190,6 +190,47 @@
       "series": "serie-berin",
       "duration": "1min06s",
       "synopsis": "Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie."
+    },
+    {
+      "title": "O Incêndio de Lumbridge",
+      "label": "Episódio 01",
+      "poster": "berin-origens-episodio-01",
+      "path": "video/berin-origens-episodio-01/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/aa095191648ad6712a21c9628991ccb266d430f8/video/berin-origens-episodio-01/berin-origens-episodio-01.mp4",
+      "reviews": false,
+      "id": "video-berin-origens-episodio-01",
+      "series": "serie-berin-origens",
+      "duration": "3min24s",
+      "synopsis": "Quando noventa ladrões invadem Lumbridge, Berin tenta defender o vilarejo e enfrenta Demaisberoh.",
+      "number": 1,
+      "chapters": [
+        {
+          "title": "Lumbridge",
+          "start": 0.0
+        },
+        {
+          "title": "A vigília",
+          "start": 50.75
+        },
+        {
+          "title": "A invasão",
+          "start": 72.5
+        },
+        {
+          "title": "O desarme de Berin",
+          "start": 93.0
+        },
+        {
+          "title": "A oferta de Demaisberoh",
+          "start": 151.958
+        },
+        {
+          "title": "Depois do saque",
+          "start": 196.042
+        }
+      ],
+      "preferMse": true
     }
   ]
 }
