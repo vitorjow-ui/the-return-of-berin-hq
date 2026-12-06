@@ -51,6 +51,45 @@ def cover(s):
       <div class="cover-copy">{state}<h3>{name}</h3>{premise}{foot}</div></a>'''
 
 
+def main_slider():
+    editorial = [
+        ("serie-berin-origens", "Nova série", "O início da lenda",
+         "O incêndio de Lumbridge muda a vida de Berin. Em busca de respostas, ele descobre que as promessas de reconstrução escondem uma disputa pelo poder."),
+        ("serie-berin", "Fantasia sombria", "A lenda desperta", None),
+    ]
+    featured = {s["id"]: s for s in series if s["available"]}
+    slides, dots = [], []
+    for key, label, tagline, teaser in editorial:
+        if key not in featured:
+            continue
+        s = featured[key]
+        n = len(slides)
+        title = esc(s["title"])
+        art = s.get("art", {"wide": s["cover"] + "-640.webp", "mobile": s["cover"] + "-640.webp"})
+        source = f'<source media="(max-width:680px)" srcset="{esc(art["mobile"])}">' if art["mobile"] != art["wide"] else ""
+        priority = 'fetchpriority="high"' if n == 0 else 'fetchpriority="low"'
+        episodes = sorted((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"])
+        if not episodes:
+            continue
+        slides.append(f'''<article class="main-slide" data-main-slide data-feature="{key}" id="main-slide-{n}"{' inert' if n else ' data-active'} aria-labelledby="main-slide-title-{n}">
+          <picture class="main-slide-art">{source}<img src="{esc(art["wide"])}" alt="" {priority} decoding="async"></picture>
+          <div class="main-slide-copy">
+            <p class="main-slide-kicker"><span>{esc(label)}</span> {esc(tagline)}</p>
+            <h2 id="main-slide-title-{n}">{title}</h2>
+            <p class="main-slide-teaser">{esc(teaser or s["synopsis"])}</p>
+            <div class="main-slide-actions">
+              <a class="button primary" href="#{esc(episodes[0]["id"])}">Assistir ao episódio 1</a>
+              <a class="button secondary" href="#{key}">Sobre a série</a>
+            </div>
+          </div>
+        </article>''')
+        dots.append(f'<button class="main-slide-dot" type="button" data-main-index="{n}" aria-label="{title}" aria-controls="main-slide-{n}"{" aria-current=true" if n == 0 else ""}><span></span></button>')
+    if not slides:
+        return ""
+    controls = '<div class="main-slide-controls" data-main-controls hidden><div class="main-slide-dots">' + "".join(dots) + '</div><button class="main-slide-rotation" type="button" data-main-rotation>Pausar rotação</button></div>' if len(slides) > 1 else ""
+    return '<section class="main-slider" aria-label="Séries em destaque" data-main-slider>' + "".join(slides) + controls + '</section>'
+
+
 def feature(s):
     synopsis = esc(s["synopsis"])
     key = esc(s["id"])
@@ -160,6 +199,7 @@ html = target.read_text()
 serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 for marker, body in {
     "catalog-data": f'<script type="application/json" id="catalog-data">{serialized}</script>',
+    "main-slider": main_slider(),
     "covers": "\n".join(map(cover, series)),
     "feature": "\n".join(feature(s) for s in series if s["available"]),
     "upcoming": "\n".join(profile(s) for s in series if not s["available"]),

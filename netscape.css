@@ -469,3 +469,47 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
  .chapter-link h3{font-size:.95rem}.chapter-number{font-size:1.4rem}.chapter-ranges{gap:8px}
  .chapter-ranges a{flex:1;min-width:58px}.comic-extras{padding:18px}
 }
+
+/* The home feature shares the catalog's series and player routes. */
+.feature-visually-hidden {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.main-slider {position:relative;display:grid;isolation:isolate;background:#120e19;border-bottom:1px solid #ffffff14}
+.main-slide {grid-area:1/1;display:grid;align-items:center;min-height:clamp(400px,40vw,590px);position:relative;isolation:isolate;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .46s ease,visibility .46s;--slide-base:#150f1b}
+.main-slide[data-active] {visibility:visible;opacity:1}
+.main-slide[data-feature="serie-berin-origens"] {--slide-base:#1c1113}
+.main-slide-art,.main-slide::after {position:absolute;inset:0;z-index:-1;pointer-events:none}
+.main-slide-art {background:var(--slide-base)}
+.main-slide-art img {width:100%;height:100%;object-fit:cover;object-position:center}
+.main-slide::after {content:"";background:linear-gradient(0deg,#100e14 0%,#100e1400 28%),linear-gradient(90deg,var(--slide-base) 0%,var(--slide-base) 17%,color-mix(in srgb,var(--slide-base) 93%,transparent) 35%,transparent 84%)}
+.main-slide[data-feature="serie-berin-origens"] .main-slide-art {background:radial-gradient(ellipse at 72% 26%,#682b1b,var(--slide-base) 64%)}
+.main-slide[data-feature="serie-berin-origens"] .main-slide-art img {position:absolute;left:36%;width:64%;object-position:50% 42%}
+.main-slide-copy {padding:44px var(--gutter) 88px;max-width:min(67%,830px);text-shadow:0 2px 18px #100e14}
+.main-slide-kicker {display:flex;gap:9px 13px;align-items:center;flex-wrap:wrap;color:#e1d1ee;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.main-slide-kicker span {padding:5px 9px;border-radius:5px;color:#201522;background:#e8cef8}
+[data-feature="serie-berin-origens"] .main-slide-kicker span {background:#f0c180;color:#251507}
+.main-slide h2 {font:700 clamp(2.7rem,5.6vw,6rem)/.99 Cinzel,Georgia,serif;color:#faf1f2;letter-spacing:-.055em;text-wrap:balance;max-width:14ch}
+.main-slide-teaser {color:#f2e4ec;font-size:clamp(.95rem,1.6vw,1.16rem);line-height:1.58;max-width:43ch;margin-top:16px}
+.main-slide-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;text-shadow:none}
+.main-slide-actions .button {min-height:44px}
+.main-slide-controls {position:absolute;bottom:15px;left:var(--gutter);right:var(--gutter);display:flex;align-items:center;gap:16px;z-index:1}
+.main-slide-controls[hidden] {display:none}
+.main-slide-dots {display:flex;gap:4px}
+.main-slide-dot,.main-slide-rotation {border:0;background:none;color:#e5d8ee;min-height:44px;min-width:44px;cursor:pointer}
+.main-slide-dot span {display:block;width:14px;height:5px;border-radius:10px;background:#b7a7bd;margin:auto}
+.main-slide-dot[aria-current] span {width:32px;background:#f4cb90}
+.main-slide-rotation {font:700 .76rem "DM Sans",sans-serif;padding:0 8px}
+.main-slider :is(a,button):focus-visible {outline:2px solid #f4cb90;outline-offset:2px}
+@media(max-width:680px) {
+  .main-slide {align-items:end;min-height:0}
+  .main-slide-art {height:clamp(260px,72vw,410px)}
+  .main-slide-art img {object-position:50% 39%}
+  .main-slide[data-feature="serie-berin-origens"] .main-slide-art img {left:0;width:100%;object-position:50% 40%}
+  .main-slide::after {background:linear-gradient(180deg,transparent 7%,#100e1425 24%,#100e14 62%)}
+  .main-slide-copy {max-width:100%;padding:clamp(132px,41vw,256px) var(--gutter) 72px}
+  .main-slide h2 {font-size:clamp(2.25rem,9.5vw,3.5rem)}
+  .main-slide-kicker {margin-bottom:10px}
+  .main-slide-teaser {margin-top:12px}
+  .main-slide-actions {margin-top:15px;gap:8px}
+  .main-slide-actions .button {padding-inline:13px;font-size:.83rem}
+  .main-slide-controls {bottom:8px}
+}
+@media(prefers-reduced-motion:reduce) {.main-slide {transition:none}}
