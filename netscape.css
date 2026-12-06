@@ -565,3 +565,60 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
   .app-nav .ns-brand {gap:5px;font-size:1.13rem}
   .app-nav .ns-mark {width:28px;height:28px}
 }
+
+/* Editorial home: lead with the episode art, not repeated metadata. */
+.series-home {--home-surface:#17131c;--home-border:#e3ccf225;background:linear-gradient(180deg,#100e14 0%,#120f17 100%)}
+.home-releases {padding-top:24px;padding-bottom:28px}
+.home-shelf-head {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.home-shelf-head h2 {margin:0}
+.home-shelf-head>a {display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:2px;color:#e3cef8;font-weight:700;font-size:.86rem;white-space:nowrap}
+.home-shelf-head>a:hover {color:#fff}
+.home-release-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
+.home-release {min-width:0;display:flex;flex-direction:column;border:1px solid var(--home-border);border-radius:12px;overflow:hidden;background:var(--home-surface);color:#f6effa}
+.home-release-art {position:relative;overflow:hidden;aspect-ratio:2.25;background:#2b1a2d}
+.home-release-art::after {content:"";position:absolute;inset:50% 0 0;background:linear-gradient(0deg,#110c16d9,transparent);pointer-events:none}
+.home-release-art img {width:100%;height:100%;object-fit:cover;object-position:50% 27%;transition:transform .3s ease}
+.home-release[href="#video-berin-origens-episodio-02"] img {object-position:50% 0%}
+.home-release:hover img {transform:scale(1.035)}
+.home-release:hover {border-color:#bc93e3}
+.home-release-play,.home-release-duration {position:absolute;z-index:1;bottom:9px;color:#fff;background:#110d17df;border:1px solid #ffeff12f;border-radius:20px;font:700 .73rem/1 "DM Sans",sans-serif}
+.home-release-play {left:10px;width:33px;height:33px;display:grid;place-items:center;font-size:.65rem}
+.home-release-duration {right:10px;padding:5px 7px}
+.home-release-copy {padding:clamp(9px,2vw,20px)}
+.home-release-copy p {margin:0 0 5px;color:#d0b7e2;font-size:clamp(.67rem,1.25vw,.91rem);line-height:1.28;font-weight:700}
+.home-release-copy h3 {font:700 clamp(.98rem,2.2vw,1.7rem)/1.17 "DM Sans",sans-serif;letter-spacing:-.025em}
+.home-catalog {padding-top:8px}
+.home-catalog .catalog-group>h3 {color:#d6c6e5}
+#series-grid .series-cover:not(.forthcoming) {aspect-ratio:1.92}
+#series-grid .series-cover:not(.forthcoming) .cover-copy {display:grid;gap:4px}
+#series-grid .series-cover:not(.forthcoming) .cover-copy>b {display:none}
+#series-grid .series-cover:not(.forthcoming) .cover-copy>span {margin-top:0}
+#series-grid .series-cover:not(.forthcoming) .cover-copy>span:last-child {display:none}
+#series-grid .series-cover:not(.forthcoming)::after {background:linear-gradient(0deg,#100d15fa 2%,#100d1585 39%,transparent 72%)}
+.series-home .resume-shelf .personal-card {position:relative;background:#1e1629;border-color:#c194ec55}
+.series-home .resume-shelf .personal-card a {padding-right:36px}
+.series-home .resume-shelf .personal-card h3 {line-height:1.15}
+.series-home .resume-shelf .remove-resume {position:absolute;right:2px;top:1px;margin:0;width:44px;min-height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#ead9f7;font-size:1.2rem;cursor:pointer}
+.series-home .resume-shelf .remove-resume:hover {background:#362640}
+.series-home .resume-shelf progress {margin-top:6px}
+@media(min-width:960px) {
+  .home-catalog #series-grid.catalog-groups {grid-template-columns:1.35fr 1fr;gap:25px}
+  #series-grid .series-cover.forthcoming {grid-template-columns:minmax(65px,36%) 1fr}
+  #series-grid .series-cover.forthcoming .cover-premise {display:none}
+  #series-grid .series-cover.forthcoming h4 {font-size:clamp(1.0rem,1.45vw,1.45rem)}
+  .home-release-art {aspect-ratio:2.45}
+}
+@media(max-width:680px) {
+  .series-home .home-releases {padding-top:15px;padding-bottom:17px}
+  .home-shelf-head {margin-bottom:5px}
+  .series-home .home-shelf-head h2 {font-size:clamp(1.22rem,5.8vw,1.55rem);margin:0}
+  .home-shelf-head>a {font-size:.76rem}
+  .home-release {border-radius:9px}
+  .home-release-art {aspect-ratio:1.76}
+  .home-release[href="#video-berin-origens-episodio-02"] img {height:128%;object-position:50% 0}
+  .home-release-play {width:25px;height:25px;left:6px;bottom:6px}
+  .home-release-duration {font-size:.61rem;right:6px;bottom:6px;padding:4px 5px}
+  .home-release-copy h3 {font-size:clamp(.91rem,3.9vw,1.07rem)}
+  #series-grid .series-cover:not(.forthcoming) {aspect-ratio:.91}
+  #series-grid .series-cover.forthcoming .cover-copy span:last-child {display:none}
+}

@@ -90,6 +90,26 @@ def main_slider():
     return '<section class="main-slider" aria-label="Séries em destaque" data-main-slider>' + "".join(slides) + controls + '</section>'
 
 
+def home_releases():
+    cards = []
+    for key in ("serie-berin-origens", "serie-berin"):
+        show = next((s for s in series if s["id"] == key and s["available"]), None)
+        latest = max((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"], default=None)
+        if not show or not latest:
+            continue
+        title, route = esc(latest["title"]), esc(latest["id"])
+        poster = esc(latest["poster"])
+        cards.append(f"""<a class="home-release" href="#{route}">
+          <div class="home-release-art"><img src="assets/thumb-{poster}.webp" width="480" height="270" loading="lazy" decoding="async" alt="">
+            <span class="home-release-play" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M5 3v10l8-5z"></path></svg></span><span class="home-release-duration">{esc(latest["duration"])}</span>
+          </div>
+          <div class="home-release-copy"><p>{esc(show["title"])} · EP {int(latest["number"]):02}</p><h3>{title}</h3></div>
+        </a>""")
+    if not cards:
+        return ""
+    return '<section class="series-wrap home-releases" aria-labelledby="home-release-title"><div class="home-shelf-head"><h2 id="home-release-title">Últimos lançamentos</h2><a href="#episodios">Ver todos <span aria-hidden="true">→</span></a></div><div class="home-release-grid">' + "".join(cards) + '</div></section>'
+
+
 def feature(s):
     synopsis = esc(s["synopsis"])
     key = esc(s["id"])
@@ -200,6 +220,7 @@ serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace
 for marker, body in {
     "catalog-data": f'<script type="application/json" id="catalog-data">{serialized}</script>',
     "main-slider": main_slider(),
+    "home-releases": home_releases(),
     "covers": "\n".join(
         f'<section class="catalog-group" aria-labelledby="catalog-{slug}"><h3 id="catalog-{slug}">{title}</h3>'
         + '<div class="catalog-cards">' + "\n".join(cover(s) for s in series if s["available"] == available)

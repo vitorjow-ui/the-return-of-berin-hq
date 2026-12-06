@@ -88,6 +88,8 @@
       link.href = item.href || "#" + key;
       const image = new Image();
       image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
       image.src = item.image;
       const title = document.createElement("h3");
       title.textContent = item.title;
@@ -105,7 +107,9 @@
       if (resume) {
         const remove = document.createElement("button");
         remove.className = "remove-resume";
-        remove.textContent = "Remover de continuar assistindo";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Remover de continuar assistindo: " + item.title);
+        remove.title = "Remover de continuar assistindo";
         remove.onclick = () => {
           delete watched[key];
           dismissed[key] = lastCompletion(item.series);
