@@ -513,3 +513,55 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
   .main-slide-controls {bottom:8px}
 }
 @media(prefers-reduced-motion:reduce) {.main-slide {transition:none}}
+
+/* Compact mobile home, independent of series and episode routes. */
+.main-slider {touch-action:pan-y pinch-zoom}
+.main-slide-rotation {border:1px solid #ffffff46;border-radius:50%;background:#17111cd9;font-size:1rem}
+.main-slide-rotation:hover {background:#33243d}
+.main-slide-controls {gap:10px}
+.main-slide-dot span {height:6px}
+#series-grid.catalog-groups {display:grid;grid-template-columns:1fr;gap:24px}
+.catalog-group>h3 {margin:0 0 10px;color:#ddd1e7;font:700 .83rem/1.3 "DM Sans",sans-serif}
+.catalog-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,20px)}
+.cover-copy :is(h3,h4) {font:700 clamp(1.04rem,2.2vw,2.2rem)/1.08 Cinzel,Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+#series-grid .series-cover:not(.forthcoming) {aspect-ratio:1.8}
+#series-grid .series-cover>img {object-position:center 33%}
+#series-grid .series-cover::after {background:linear-gradient(0deg,#100d15 1%,#100d15ae 37%,transparent 76%)}
+#series-grid .series-cover.forthcoming {display:grid;grid-template-columns:minmax(85px,34%) 1fr;aspect-ratio:auto;background:#201a29;align-items:stretch}
+#series-grid .series-cover.forthcoming>img {position:static;width:100%;height:100%;object-fit:cover;z-index:auto}
+#series-grid .series-cover.forthcoming .cover-copy {display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#series-grid .series-cover.forthcoming .cover-premise {color:#d5c9e0;font-size:.84rem;line-height:1.36}
+#series-grid .series-cover.forthcoming .release-state {display:none}
+@media(max-width:680px) {
+  .app-nav {padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:5px}
+  .nav-tools {gap:3px}
+  .nav-tools :is(.push-bell,.search-link,.install-btn) {min-width:44px;min-height:44px}
+  .nav-tools .install-btn {padding:5px 8px;font-size:.75rem}
+  .nav-tools .install-app-word {display:none}
+  .site-nav a {min-height:44px;justify-content:center}
+  .site-nav a[aria-current] .tab-icon {filter:drop-shadow(0 0 6px #b88cf280)}
+  #library {padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .main-slide-copy {padding-top:clamp(100px,32vw,211px);padding-bottom:65px}
+  .main-slide-kicker {font-size:.65rem;letter-spacing:.08em}
+  .main-slide-teaser {line-height:1.42}
+  .main-slide-actions {margin-top:13px}
+  .main-slide-controls {bottom:9px}
+  .series-home .series-wrap {padding-top:15px}
+  .series-home .series-wrap h2 {margin-bottom:11px}
+  #series-grid .series-cover:first-child {grid-column:auto}
+  #series-grid .series-cover:not(.forthcoming) {aspect-ratio:.85}
+  #series-grid .series-cover:not(.forthcoming) .cover-copy {padding:9px}
+  #series-grid .cover-copy h4 {font-size:clamp(1.02rem,4.4vw,1.47rem)}
+  #series-grid .cover-copy>b {background:transparent;color:#eee0ff;padding:0;margin-top:7px;font-size:.75rem}
+  #series-grid .cover-copy>span:not(.release-state) {font-size:.69rem;margin-top:4px}
+  #series-grid .series-cover.forthcoming {grid-template-columns:1fr}
+  #series-grid .series-cover.forthcoming>img {aspect-ratio:1.48;height:auto}
+  #series-grid .series-cover.forthcoming .cover-premise {display:none}
+  #series-grid .series-cover.forthcoming .cover-copy {gap:3px;padding:9px}
+  .resume-shelf .remove-resume {min-height:44px;margin-top:3px}
+}
+@media(max-width:360px) {
+  .app-nav {flex-wrap:nowrap;gap:4px;padding-inline:12px}
+  .app-nav .ns-brand {gap:5px;font-size:1.13rem}
+  .app-nav .ns-mark {width:28px;height:28px}
+}

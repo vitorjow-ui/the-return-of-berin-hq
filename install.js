@@ -8,7 +8,6 @@
   const standalone = matchMedia("(display-mode: standalone)");
   const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const firstVisitKey = "netscape-tour-seen";
   let promptEvent;
   let prompting = false;
   let installed = false;
@@ -103,13 +102,6 @@
     if (currentStep === steps.length - 1) welcome.close();
     else selectStep(currentStep + 1);
   };
-  welcome.addEventListener("close", () => {
-    try { localStorage.setItem(firstVisitKey, "1"); } catch {}
-  });
-
-  let seen = false;
-  try { seen = Boolean(localStorage.getItem(firstVisitKey)); } catch {}
-  if (!seen && (!location.hash || location.hash === "#minisserie")) openTour(appIsOpen() ? 1 : 0);
   updateInstallButtons();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 })();

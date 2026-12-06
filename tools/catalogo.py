@@ -45,16 +45,16 @@ def cover(s):
     premise = f'<p class="cover-premise">{esc(s["synopsis"])}</p>' if not s["available"] and s["synopsis"] else ""
     if comic := s.get("comic"):
         foot += f'<span>HQ · {int(comic["episodes"])} capítulos</span>'
-    sizes = "(max-width:680px) 91vw, 31vw" if s["available"] else "(max-width:680px) 44vw, 31vw"
+    sizes = "(max-width:680px) 44vw, 32vw"
     return f'''<a class="series-cover {"" if s["available"] else "forthcoming"}" href="#{key}">
-      <img src="{image}-520.webp" srcset="{image}-320.webp 320w, {image}-520.webp 520w, {image}-640.webp 640w" sizes="{sizes}" width="640" height="900" alt="">
-      <div class="cover-copy">{state}<h3>{name}</h3>{premise}{foot}</div></a>'''
+      <img src="{image}-520.webp" srcset="{image}-320.webp 320w, {image}-520.webp 520w, {image}-640.webp 640w" sizes="{sizes}" width="640" height="900" {"fetchpriority=low" if s["available"] else "loading=lazy"} decoding="async" alt="">
+      <div class="cover-copy">{state}<h4>{name}</h4>{premise}{foot}</div></a>'''
 
 
 def main_slider():
     editorial = [
         ("serie-berin-origens", "Nova série", "O início da lenda",
-         "O incêndio de Lumbridge muda a vida de Berin. Em busca de respostas, ele descobre que as promessas de reconstrução escondem uma disputa pelo poder."),
+         "Após o incêndio de Lumbridge, Berin descobre o que se esconde por trás das promessas de reconstrução."),
         ("serie-berin", "Fantasia sombria", "A lenda desperta", None),
     ]
     featured = {s["id"]: s for s in series if s["available"]}
@@ -86,7 +86,7 @@ def main_slider():
         dots.append(f'<button class="main-slide-dot" type="button" data-main-index="{n}" aria-label="{title}" aria-controls="main-slide-{n}"{" aria-current=true" if n == 0 else ""}><span></span></button>')
     if not slides:
         return ""
-    controls = '<div class="main-slide-controls" data-main-controls hidden><div class="main-slide-dots">' + "".join(dots) + '</div><button class="main-slide-rotation" type="button" data-main-rotation>Pausar rotação</button></div>' if len(slides) > 1 else ""
+    controls = '<div class="main-slide-controls" data-main-controls hidden><div class="main-slide-dots">' + "".join(dots) + '</div><button class="main-slide-rotation" type="button" data-main-rotation aria-label="Pausar rotação" title="Pausar rotação"><span data-rotation-icon aria-hidden="true">Ⅱ</span></button></div>' if len(slides) > 1 else ""
     return '<section class="main-slider" aria-label="Séries em destaque" data-main-slider>' + "".join(slides) + controls + '</section>'
 
 
@@ -200,7 +200,13 @@ serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace
 for marker, body in {
     "catalog-data": f'<script type="application/json" id="catalog-data">{serialized}</script>',
     "main-slider": main_slider(),
-    "covers": "\n".join(map(cover, series)),
+    "covers": "\n".join(
+        f'<section class="catalog-group" aria-labelledby="catalog-{slug}"><h3 id="catalog-{slug}">{title}</h3>'
+        + '<div class="catalog-cards">' + "\n".join(cover(s) for s in series if s["available"] == available)
+        + '</div></section>'
+        for available, slug, title in [(True, "now", "Disponíveis agora"), (False, "soon", "Em breve")]
+        if any(s["available"] == available for s in series)
+    ),
     "feature": "\n".join(feature(s) for s in series if s["available"]),
     "upcoming": "\n".join(profile(s) for s in series if not s["available"]),
     "series-options": '<option value="todos">Todas as séries</option>' + "\n".join(f'<option value="{esc(s["id"])}">{esc(s["title"])}</option>' for s in series if s["available"]),
