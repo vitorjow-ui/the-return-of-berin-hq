@@ -1,11 +1,16 @@
-// A waiting release activates after the last tab using the old release closes.
-const cacheName = "netscape-premium-16";
+const cacheName = "netscape-premium-17";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
+const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
 const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=berin-origens","push.js?v=2","berin.js?v=berin-origens-01","avaliacoes.js?v=todos-os-videos","library.js?v=berin-origens-01","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
   ...["berin","berin-origens","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell.map(path => new Request(absolute(path),{cache:/\.(html|css|js)(\?|$)/.test(path) ? "no-cache" : "force-cache"})))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(shell.map(path => new Request(absolute(path),{cache:/\.(html|css|js)(\?|$)/.test(path) ? "no-cache" : "force-cache"})));
+    // This release only updates the push worker and uses the same site assets.
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate",event => {
   event.waitUntil((async () => {
@@ -50,7 +55,7 @@ self.addEventListener("push", event => {
   if (!event.data) return;
   let episode;
   try { episode = event.data.json(); } catch { return; }
-  if (!/^video-episodio-[1-9][0-9]*$/.test(episode.id) || typeof episode.title !== "string") return;
+  if (!episodeId.test(episode?.id) || typeof episode.title !== "string") return;
   event.waitUntil(self.registration.showNotification("Novo episódio no NetScape", {
     body: episode.title + " já está disponível. Toque para assistir.",
     icon: absolute("assets/runa-192.png"),
@@ -62,7 +67,7 @@ self.addEventListener("push", event => {
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   const id = event.notification.data;
-  if (!/^video-episodio-[1-9][0-9]*$/.test(id)) return;
+  if (!episodeId.test(id)) return;
   const url = absolute("?estreia="+id+"#"+id);
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({type:"window",includeUncontrolled:true});
