@@ -364,3 +364,11 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 
 .chapter-control {max-width:100%;min-width:0}
 #chapter-select {max-width:100%;min-width:0;text-overflow:ellipsis}
+/* The four-title main catalog stays balanced without changing search results. */
+@media (min-width:681px) and (max-width:1000px) {
+  #series-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1001px) {
+  #series-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #series-grid .cover-copy h3 {font-size:clamp(1.34rem,2.1vw,2.25rem)}
+}

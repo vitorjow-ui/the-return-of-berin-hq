@@ -12,6 +12,13 @@
       }
     },
     {
+      "id": "serie-berin-origens",
+      "title": "The Berin Origens",
+      "cover": "assets/serie-berin-origens",
+      "available": false,
+      "synopsis": "Antes de se tornar o ladrão que desafiou os deuses, Berin viu sua vida mudar quando Lumbridge pegou fogo."
+    },
+    {
       "id": "serie-aninha",
       "title": "A Ascensão de Aninha",
       "cover": "assets/serie-aninha",
