@@ -10,7 +10,15 @@ site = "https://vitorjow-ui.github.io/the-return-of-berin-hq/"
 
 
 def check(video):
-    if not video.get("number") or not re.fullmatch(r"video-episodio-[1-9][0-9]*", video["id"]):
+    number = video.get("number")
+    if type(number) is not int or number < 1:
+        return
+    identifiers = {
+        "serie-berin": f"video-episodio-{number}",
+        "serie-berin-origens": f"video-berin-origens-episodio-{number:02d}",
+    }
+    identifier = identifiers.get(video.get("series"))
+    if not identifier or len(identifier) > 32 or identifier != video.get("id"):
         return
     path = video["path"]
     if not re.fullmatch(r"video/[a-zA-Z0-9_./-]+\.(mp4|m3u8)(\?[a-zA-Z0-9_=-]+)?", path) or not posixpath.normpath(path).startswith("video/"):
