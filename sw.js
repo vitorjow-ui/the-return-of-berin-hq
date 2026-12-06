@@ -1,14 +1,13 @@
-const cacheName = "netscape-premium-18";
+const cacheName = "netscape-premium-19";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
-const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=berin-origens","push.js?v=2","berin.js?v=berin-origens-01","avaliacoes.js?v=todos-os-videos","library.js?v=berin-origens-01","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
+const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=berin-origens","push.js?v=renovar-avisos","berin.js?v=berin-origens-01","avaliacoes.js?v=todos-os-videos","library.js?v=berin-origens-01","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
   ...["berin","berin-origens","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
     await cache.addAll(shell.map(path => new Request(absolute(path),{cache:/\.(html|css|js)(\?|$)/.test(path) ? "no-cache" : "force-cache"})));
-    // This release only updates the push worker and uses the same site assets.
     await self.skipWaiting();
   })());
 });
@@ -17,6 +16,15 @@ self.addEventListener("activate",event => {
     const old = (await caches.keys()).filter(name => name !== cacheName && /^netscape-(premium-|berin-offline-)/.test(name));
     await Promise.all(old.map(name => caches.delete(name)));
     await self.clients.claim();
+    if (cacheName === "netscape-premium-19" && old.length) {
+      // Refresh the catalog for the renewal prompt without interrupting a player or reader.
+      const home = new URL(base);
+      for (const client of await self.clients.matchAll({type:"window"})) {
+        const url = new URL(client.url);
+        if (url.origin === home.origin && [home.pathname,home.pathname+"index.html"].includes(url.pathname) &&
+          (!url.hash || url.hash === "#minisserie")) client.navigate(client.url).catch(() => {});
+      }
+    }
   })());
 });
 self.addEventListener("fetch", event => {

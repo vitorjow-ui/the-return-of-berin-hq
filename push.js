@@ -16,17 +16,21 @@
   const preferenceKey = "netscape-push-preference";
   const invitationText = "Receba um aviso quando sair um episódio novo, mesmo com o NetScape fechado.";
   const activeText = "Os avisos estão ativos neste aparelho.";
+  const renewalText = "A inscrição deste aparelho expirou. Reative os avisos para receber as próximas estreias.";
   const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let config;
   let current;
   let enabled = false;
+  let needsRenewal = false;
+  let subscriptionCheck;
+  let waitingForDialog = false;
   let inviting = false;
   let busy = false;
 
   function paint(text) {
     message.textContent = text;
-    button.textContent = enabled ? "Desativar avisos" : "Ativar avisos";
+    button.textContent = enabled ? "Desativar avisos" : needsRenewal ? "Reativar avisos" : "Ativar avisos";
     bell.setAttribute("aria-label", enabled ? "Avisos de estreia ativos" : "Avisos de estreia");
   }
   function guidance() {
@@ -53,32 +57,59 @@
     }
     return token;
   }
-  async function update(method, subscription, token) {
-    const response = await fetch(api+"subscription",{
+  async function requestSubscription(method, subscription, token, path = "subscription") {
+    const response = await fetch(api+path,{
       method, headers:{"Content-Type":"application/json"}, body:JSON.stringify({subscription,token}),
     });
     if (!response.ok) throw Error("subscription");
+    return response.json();
   }
   async function registration() {
     return await navigator.serviceWorker.getRegistration() || await navigator.serviceWorker.register("./sw.js");
   }
-  async function readSubscription() {
+  function wantsAlerts() {
+    const choice = localStorage.getItem(preferenceKey);
+    return choice !== "off" && choice !== "later" && (choice === "on" || Boolean(localStorage.getItem(activeKey)));
+  }
+  async function checkSubscription() {
     const worker = await registration();
     current = await worker.pushManager.getSubscription();
-    enabled = Boolean(current && localStorage.getItem(activeKey) === current.endpoint);
+    const optedIn = wantsAlerts();
+    enabled = Boolean(optedIn && current && localStorage.getItem(activeKey) === current.endpoint);
+    needsRenewal = false;
+    if (!optedIn) return;
+    const token = localStorage.getItem(tokenKey);
+    if (!current || !token) {
+      enabled = false;
+      needsRenewal = true;
+      return;
+    }
+    const status = await requestSubscription("POST",{endpoint:current.endpoint},token,"subscription/status");
+    enabled = status.active === true;
+    needsRenewal = !enabled;
+  }
+  function readSubscription() {
+    if (!subscriptionCheck) subscriptionCheck = checkSubscription().finally(() => { subscriptionCheck = null; });
+    return subscriptionCheck;
   }
   async function enable(token) {
     const {publicKey} = await getConfig();
     const worker = await navigator.serviceWorker.ready;
     current = await worker.pushManager.getSubscription();
+    if (needsRenewal && current) {
+      await current.unsubscribe();
+      current = await worker.pushManager.getSubscription();
+      if (current) throw Error("renewal");
+    }
     if (!current) {
       const bytes = Uint8Array.from(atob(publicKey.replace(/-/g,"+").replace(/_/g,"/")+"="), c => c.charCodeAt(0));
       current = await worker.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
     }
-    await update("POST",current,token);
+    await requestSubscription("POST",current,token);
     localStorage.setItem(activeKey,current.endpoint);
     localStorage.setItem(preferenceKey,"on");
     enabled = true;
+    needsRenewal = false;
   }
   async function refresh() {
     const note = guidance();
@@ -87,7 +118,7 @@
     button.disabled = true;
     try {
       await readSubscription();
-      paint(enabled ? activeText : invitationText);
+      paint(enabled ? activeText : needsRenewal ? renewalText : invitationText);
       if (!enabled) await getConfig();
     } catch {
       paint("Os avisos estão indisponíveis agora. Tente novamente em instantes.");
@@ -107,8 +138,41 @@
     later.disabled = false;
   });
 
+  function waitForOpenDialog() {
+    const open = document.querySelector("dialog[open]");
+    if (!open) return false;
+    if (open !== dialog && !waitingForDialog) {
+      waitingForDialog = true;
+      open.addEventListener("close",() => {
+        waitingForDialog = false;
+        offerRenewal();
+      },{once:true});
+    }
+    return true;
+  }
+  async function offerRenewal() {
+    if (document.hidden || busy || !navigator.onLine || !wantsAlerts() || waitForOpenDialog()) return;
+    const note = guidance();
+    if (note && window.Notification?.permission !== "denied") return;
+    try {
+      if (!note) await readSubscription();
+    } catch { return; }
+    if ((!note && !needsRenewal) || document.hidden || busy || !wantsAlerts() || waitForOpenDialog()) return;
+    inviting = false;
+    later.hidden = false;
+    button.hidden = Boolean(note);
+    button.disabled = false;
+    paint(note || renewalText);
+    dialog.showModal();
+    if (!note) getConfig().catch(() => {});
+  }
+  addEventListener("pageshow",offerRenewal);
+  addEventListener("online",offerRenewal);
+  document.addEventListener("visibilitychange",offerRenewal);
+
   async function offerAfterInstall() {
     if (!isAndroid || busy || guidance() || !navigator.onLine || (location.hash && location.hash !== "#minisserie")) return;
+    if (wantsAlerts()) return offerRenewal();
     if (welcome.open) {
       welcome.addEventListener("close",offerAfterInstall,{once:true});
       return;
@@ -155,10 +219,11 @@
       const token = deviceToken();
       if (enabled) {
         const endpoint = current.endpoint;
-        await update("DELETE",{endpoint},token);
+        await requestSubscription("DELETE",{endpoint},token);
         localStorage.removeItem(activeKey);
         localStorage.setItem(preferenceKey,"off");
         enabled = false;
+        needsRenewal = false;
         await current.unsubscribe();
         current = null;
         paint("Avisos desativados neste aparelho.");
