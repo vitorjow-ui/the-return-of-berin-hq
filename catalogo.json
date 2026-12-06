@@ -559,6 +559,61 @@
         "seconds": 62.875,
         "previousDuration": 455.833
       }
+    },
+    {
+      "title": "O Mago e o Arqueiro",
+      "label": "Episódio 03",
+      "poster": "berin-origens-episodio-03",
+      "path": "video/berin-origens-episodio-03/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/6882d423da1ee01416f7589cc360f8528d53d93d/video/berin-origens-episodio-03/berin-origens-episodio-03.mp4",
+      "id": "video-berin-origens-episodio-03",
+      "series": "serie-berin-origens",
+      "duration": "6min33s",
+      "synopsis": "Anos antes de Berin, um arqueiro enfrenta um mago que prega o caos em Taverley. Quando a vila começa a mudar, Inktay decide procurar o mago por conta própria.",
+      "number": 3,
+      "chapters": [
+        {
+          "title": "Taverley, anos antes",
+          "start": 0.0
+        },
+        {
+          "title": "O sermão de Agrith",
+          "start": 24.042
+        },
+        {
+          "title": "O desafio na praça",
+          "start": 53.958
+        },
+        {
+          "title": "O plano de Agrith e Persas",
+          "start": 126.292
+        },
+        {
+          "title": "Os três presságios",
+          "start": 190.625
+        },
+        {
+          "title": "A resposta a Inktay",
+          "start": 240.583
+        },
+        {
+          "title": "A escolha de Inktay",
+          "start": 255.625
+        },
+        {
+          "title": "O caminho até o covil",
+          "start": 294.0
+        },
+        {
+          "title": "O frasco",
+          "start": 309.292
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-03",
+      "hqUrl": "hq-origens/#ep-10",
+      "captionsEmbedded": true
     }
   ]
 }
