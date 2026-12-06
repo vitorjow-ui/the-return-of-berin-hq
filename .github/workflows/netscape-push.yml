@@ -8,6 +8,13 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      replay_episode:
+        description: Episódio publicado a reenviar
+        type: string
+      activated_at:
+        description: Instante de ativação da inscrição, em milissegundos Unix
+        type: string
 
 permissions:
   id-token: write
@@ -27,7 +34,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          sparse-checkout: /.github/verified-episodes.py
+          sparse-checkout-cone-mode: false
       - name: Verificar catálogo público e entregar avisos
+        env:
+          REPLAY_EPISODE: ${{ inputs.replay_episode }}
+          ACTIVATED_AT: ${{ inputs.activated_at }}
         run: |
           set -euo pipefail
           token=$(curl --fail --silent --show-error \
@@ -35,13 +47,18 @@ jobs:
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=netscape-episode-push" | jq -er .value)
           echo "::add-mask::$token"
           python3 .github/verified-episodes.py > "$RUNNER_TEMP/netscape-episodes.json"
+          dispatch_url='https://berin-avaliacoes.vitor-jow.chatgpt.site/push/dispatch'
+          if [[ -n "$REPLAY_EPISODE" || -n "$ACTIVATED_AT" ]]; then
+            [[ "$REPLAY_EPISODE" =~ ^video-[a-z0-9-]+$ && "$ACTIVATED_AT" =~ ^[0-9]{13}$ ]] || exit 1
+            dispatch_url+="?episode=$REPLAY_EPISODE&activated_at=$ACTIVATED_AT"
+          fi
           for batch in $(seq 1 30); do
             result=$(curl --fail --silent --show-error --max-time 40 --retry 2 \
               --request POST \
               --header "Authorization: Bearer $token" \
               --header "Content-Type: application/json" \
               --data-binary "@$RUNNER_TEMP/netscape-episodes.json" \
-              https://berin-avaliacoes.vitor-jow.chatgpt.site/push/dispatch)
+              "$dispatch_url")
             echo "$result"
             if [ "$(jq -er '.pending | tostring' <<< "$result")" = false ]; then
               exit 0
