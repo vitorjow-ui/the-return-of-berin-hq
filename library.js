@@ -4,7 +4,7 @@
   const watchKey = "netscape-watch-v1";
   const listKey = "netscape-list-v1";
   const completedKey = "netscape-finished-v1";
-  let watched = readObject(watchKey);
+  let watched = readWatchHistory();
   let completed = readObject(completedKey);
   let saved = readObject(listKey);
   const dismissedKey = "netscape-hidden-next-v1";
@@ -14,6 +14,18 @@
     ...item, image:item.cover + "-320.webp", label:item.available ? "Série disponível" : "Série · Em breve",
   }]));
   const entries = new Map(series);
+
+  function readWatchHistory() {
+    const history = readObject(watchKey);
+    for (const [id, position] of Object.entries(history)) {
+      const revision = movies[id]?.prependedIntro;
+      if (!revision || !Number.isFinite(position?.time) || !Number.isFinite(position.duration)) continue;
+      if (Math.abs(position.duration - revision.previousDuration) > 0.35 || position.time < 2 || position.time >= position.duration) continue;
+      // A position saved against the earlier cut still points to the same scene.
+      history[id] = {...position, time:position.time + revision.seconds, duration:position.duration + revision.seconds};
+    }
+    return history;
+  }
   for (const video of catalog.videos) entries.set(video.id, {...video, image:"assets/" + (video.poster.startsWith("thumb-") ? "" : "thumb-") + video.poster + ".webp"});
   for (const show of catalog.series.filter(s => s.comic)) {
     entries.set("hq-" + show.id, {title:show.title, series:show.id, isComic:true, href:show.comic.path, label:"HQ · " + show.comic.episodes + " capítulos", image:show.cover + "-320.webp"});
@@ -254,7 +266,7 @@
   };
   addEventListener("storage", e => {
     if ([watchKey,listKey,completedKey,dismissedKey,null,...catalog.series.filter(s => s.comic).map(s => s.comic.progressKey)].includes(e.key)) {
-      watched = readObject(watchKey); saved = readObject(listKey); completed = readObject(completedKey); dismissed = readObject(dismissedKey); showSection();
+      watched = readWatchHistory(); saved = readObject(listKey); completed = readObject(completedKey); dismissed = readObject(dismissedKey); showSection();
     }
   });
   $("query").oninput = $("include-hqs").onchange = updateSearch;

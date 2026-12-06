@@ -509,48 +509,56 @@
       "title": "O Duque das Sombras",
       "label": "Episódio 02",
       "poster": "berin-origens-episodio-02",
-      "path": "video/berin-origens-episodio-02/index.m3u8",
+      "path": "video/berin-origens-episodio-02-revisado/index.m3u8",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/75753ba89dfbe60383e557ef4589ca9fce8690d8/video/berin-origens-episodio-02/berin-origens-episodio-02.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/15d3f1de007c497f7697dc7be2902d6892a4c455/video/berin-origens-episodio-02-revisado/berin-origens-episodio-02-revisado.mp4",
       "id": "video-berin-origens-episodio-02",
       "series": "serie-berin-origens",
-      "duration": "7min36s",
+      "duration": "8min39s",
       "synopsis": "Quando Horácio ganha a confiança de Lumbridge, Berin desconfia das promessas da Guilda dos Comerciantes. Sua busca por provas o leva a Varrock.",
       "number": 2,
       "chapters": [
         {
-          "title": "Lumbridge se reergue",
+          "title": "O Dia Seguinte",
           "start": 0.0
         },
         {
+          "title": "Lumbridge se reergue",
+          "start": 62.875
+        },
+        {
           "title": "O novo mercado",
-          "start": 74.75
+          "start": 137.625
         },
         {
           "title": "Guardas e conselho",
-          "start": 173.833
+          "start": 236.708
         },
         {
           "title": "Os registros",
-          "start": 248.292
+          "start": 311.167
         },
         {
           "title": "O mercado de Varrock",
-          "start": 318.625
+          "start": 381.5
         },
         {
           "title": "O arquivo real",
-          "start": 365.583
+          "start": 428.458
         },
         {
           "title": "A prisão",
-          "start": 430.583
+          "start": 493.458
         }
       ],
       "preferMse": true,
       "reviewKey": "berin-origens-episodio-02",
       "hqUrl": "hq-origens/#ep-04",
-      "captionsEmbedded": true
+      "captionsEmbedded": true,
+      "prependedIntro": {
+        "seconds": 62.875,
+        "previousDuration": 455.833
+      }
     }
   ]
 }
