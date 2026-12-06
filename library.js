@@ -15,17 +15,15 @@
   }]));
   const entries = new Map(series);
   for (const video of catalog.videos) entries.set(video.id, {...video, image:"assets/" + (video.poster.startsWith("thumb-") ? "" : "thumb-") + video.poster + ".webp"});
-  document.querySelectorAll("a.comic").forEach(link => {
-    const key = link.hash.slice(1);
-    entries.set(key, {title:link.querySelector("h3").textContent, label:link.querySelector(".overline").textContent, series:"serie-berin", isComic:true, image:link.querySelector("img").getAttribute("src")});
-    const wrapper = document.createElement("article");
-    wrapper.className = "comic-card";
-    link.replaceWith(wrapper);
-    wrapper.append(link, saveButton(key));
-  });
-  for (const show of catalog.series.filter(s => s.comic && !s.comic.path.startsWith("#"))) {
+  for (const show of catalog.series.filter(s => s.comic)) {
     entries.set("hq-" + show.id, {title:show.title, series:show.id, isComic:true, href:show.comic.path, label:"HQ · " + show.comic.episodes + " capítulos", image:show.cover + "-320.webp"});
+    for (const chapter of show.comic.chapters) entries.set(chapter.id, {
+      title:chapter.title || "Capítulo " + String(chapter.number).padStart(2,"0"),
+      label:"HQ · Capítulo " + String(chapter.number).padStart(2,"0"), series:show.id,
+      isComic:true, href:chapter.href, image:chapter.image || show.cover + "-320.webp"
+    });
   }
+  document.querySelectorAll(".comic-card[data-comic-key]").forEach(card => card.append(saveButton(card.dataset.comicKey)));
   document.querySelectorAll(".video-card").forEach(card => card.append(saveButton(card.querySelector("a").hash.slice(1))));
 
   function saveButton(key) {
@@ -131,10 +129,51 @@
     updateButtons();
   }
   const views = ["minisserie","episodios","hqs","lista","busca",...series.keys()];
+  function lastChapter(show) {
+    try {
+      const value = localStorage.getItem(show.comic.progressKey);
+      const number = Number(value) + show.comic.progressOffset;
+      return value !== null && Number.isInteger(number) && number >= 1 && number <= show.comic.chapters.length ? number : null;
+    } catch { return null; }
+  }
+  function showComics(route) {
+    const [,seriesId,requestedPage] = route.split("/");
+    const selected = series.get(seriesId)?.comic ? seriesId : null;
+    $("comic-catalog").hidden = !!selected;
+    document.querySelectorAll(".comic-collection").forEach(collection => {
+      const show = series.get(collection.dataset.comicSeries);
+      const last = lastChapter(show);
+      const chapter = show.comic.chapters.find(c => c.number === last) || show.comic.chapters[0];
+      const primary = collection.querySelector(".comic-resume");
+      primary.href = chapter.href;
+      primary.querySelector("span").textContent = last ? "Continuar capítulo " + last : "Começar pelo capítulo 1";
+      const progress = document.querySelector(`[data-comic-progress="${show.id}"]`);
+      progress.hidden = !last;
+      progress.textContent = last ? "Último aberto · Capítulo " + last : "";
+      collection.hidden = show.id !== selected;
+      if (collection.hidden) return;
+      document.title = show.title + " · Quadrinhos | NetScape";
+      const total = show.comic.chapters.length;
+      const pages = Math.ceil(total / 10);
+      const requested = requestedPage === undefined ? Math.ceil((last || 1)/10) : Number(requestedPage);
+      const page = Number.isInteger(requested) && requested >= 1 && requested <= pages ? requested : 1;
+      collection.querySelectorAll("[data-comic-page]").forEach(link => {
+        if (Number(link.dataset.comicPage) === page) link.setAttribute("aria-current","page");
+        else link.removeAttribute("aria-current");
+      });
+      collection.querySelector(".chapter-range-status").textContent = `Capítulos ${(page-1)*10+1}–${Math.min(page*10,total)} de ${total}`;
+      collection.querySelectorAll(".comic-card").forEach(card => {
+        card.hidden = Number(card.dataset.page) !== page;
+        const current = Number(card.dataset.chapter) === last;
+        card.classList.toggle("last-read", current);
+        card.querySelector(".chapter-status").textContent = current ? "Último capítulo aberto" : "";
+      });
+    });
+  }
   function showSection() {
     const route = location.hash.slice(1);
     if (movies[route]) return;
-    const active = route.startsWith("episodios/") ? "episodios" : views.includes(route) ? route : "minisserie";
+    const active = route.startsWith("episodios/") ? "episodios" : route.startsWith("hqs/") ? "hqs" : views.includes(route) ? route : "minisserie";
     const show = series.get(active);
     const availableSeries = show?.available;
     const back = $(active).querySelector(".catalog-back");
@@ -171,6 +210,7 @@
     }
     const poster = $(active).querySelector("img[data-poster]");
     if (poster && !poster.hasAttribute("src")) poster.src = poster.dataset.poster + "-520.webp";
+    if (active === "hqs") showComics(route);
     const recent = episodes.filter(v => valid(v.id)).map(v => v.id).sort((a,b) => watched[b].updated - watched[a].updated);
     const onward = catalog.series.flatMap(show => {
       if (recent.some(key => movies[key].series === show.id)) return [];
@@ -213,7 +253,7 @@
     tryPlay();
   };
   addEventListener("storage", e => {
-    if ([watchKey,listKey,completedKey,dismissedKey,null].includes(e.key)) {
+    if ([watchKey,listKey,completedKey,dismissedKey,null,...catalog.series.filter(s => s.comic).map(s => s.comic.progressKey)].includes(e.key)) {
       watched = readObject(watchKey); saved = readObject(listKey); completed = readObject(completedKey); dismissed = readObject(dismissedKey); showSection();
     }
   });

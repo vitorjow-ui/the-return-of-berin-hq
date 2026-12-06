@@ -11,8 +11,54 @@
         "mobile": "assets/berin-chave-mobile.webp"
       },
       "comic": {
-        "path": "#hqs",
-        "episodes": 6
+        "path": "#hqs/serie-berin",
+        "episodes": 6,
+        "chapters": [
+          {
+            "id": "episodio-1",
+            "number": 1,
+            "title": "O Despertar",
+            "href": "#episodio-1",
+            "image": "assets/hq-1.webp"
+          },
+          {
+            "id": "episodio-2",
+            "number": 2,
+            "title": "A Dívida dos Deuses",
+            "href": "#episodio-2",
+            "image": "assets/hq-2.webp"
+          },
+          {
+            "id": "episodio-3",
+            "number": 3,
+            "title": "O Arqueiro e o Ladrão",
+            "href": "#episodio-3",
+            "image": "assets/hq-3.webp"
+          },
+          {
+            "id": "episodio-4",
+            "number": 4,
+            "title": "O Preço da Honra",
+            "href": "#episodio-4",
+            "image": "assets/hq-4.webp"
+          },
+          {
+            "id": "episodio-5",
+            "number": 5,
+            "title": "O Preço de um Deus",
+            "href": "#episodio-5",
+            "image": "assets/hq-5.webp"
+          },
+          {
+            "id": "episodio-6",
+            "number": 6,
+            "title": "O Retorno de Lana Thinker",
+            "href": "#episodio-6",
+            "image": "assets/hq-6.webp"
+          }
+        ],
+        "progressKey": "berin-episode",
+        "progressOffset": 1
       }
     },
     {
@@ -22,8 +68,218 @@
       "available": true,
       "synopsis": "Antes de se tornar o ladrão que desafiou os deuses, Berin viu sua vida mudar quando Lumbridge pegou fogo.",
       "comic": {
-        "path": "hq-origens/",
-        "episodes": 40
+        "path": "#hqs/serie-berin-origens",
+        "episodes": 40,
+        "chapters": [
+          {
+            "id": "hq-origens-capitulo-01",
+            "number": 1,
+            "href": "hq-origens/#ep-01",
+            "title": "O Incêndio de Lumbridge"
+          },
+          {
+            "id": "hq-origens-capitulo-02",
+            "number": 2,
+            "href": "hq-origens/#ep-02"
+          },
+          {
+            "id": "hq-origens-capitulo-03",
+            "number": 3,
+            "href": "hq-origens/#ep-03"
+          },
+          {
+            "id": "hq-origens-capitulo-04",
+            "number": 4,
+            "href": "hq-origens/#ep-04"
+          },
+          {
+            "id": "hq-origens-capitulo-05",
+            "number": 5,
+            "href": "hq-origens/#ep-05"
+          },
+          {
+            "id": "hq-origens-capitulo-06",
+            "number": 6,
+            "href": "hq-origens/#ep-06"
+          },
+          {
+            "id": "hq-origens-capitulo-07",
+            "number": 7,
+            "href": "hq-origens/#ep-07"
+          },
+          {
+            "id": "hq-origens-capitulo-08",
+            "number": 8,
+            "href": "hq-origens/#ep-08"
+          },
+          {
+            "id": "hq-origens-capitulo-09",
+            "number": 9,
+            "href": "hq-origens/#ep-09"
+          },
+          {
+            "id": "hq-origens-capitulo-10",
+            "number": 10,
+            "href": "hq-origens/#ep-10"
+          },
+          {
+            "id": "hq-origens-capitulo-11",
+            "number": 11,
+            "href": "hq-origens/#ep-11"
+          },
+          {
+            "id": "hq-origens-capitulo-12",
+            "number": 12,
+            "href": "hq-origens/#ep-12"
+          },
+          {
+            "id": "hq-origens-capitulo-13",
+            "number": 13,
+            "href": "hq-origens/#ep-13"
+          },
+          {
+            "id": "hq-origens-capitulo-14",
+            "number": 14,
+            "href": "hq-origens/#ep-14"
+          },
+          {
+            "id": "hq-origens-capitulo-15",
+            "number": 15,
+            "href": "hq-origens/#ep-15"
+          },
+          {
+            "id": "hq-origens-capitulo-16",
+            "number": 16,
+            "href": "hq-origens/#ep-16"
+          },
+          {
+            "id": "hq-origens-capitulo-17",
+            "number": 17,
+            "href": "hq-origens/#ep-17"
+          },
+          {
+            "id": "hq-origens-capitulo-18",
+            "number": 18,
+            "href": "hq-origens/#ep-18"
+          },
+          {
+            "id": "hq-origens-capitulo-19",
+            "number": 19,
+            "href": "hq-origens/#ep-19"
+          },
+          {
+            "id": "hq-origens-capitulo-20",
+            "number": 20,
+            "href": "hq-origens/#ep-20"
+          },
+          {
+            "id": "hq-origens-capitulo-21",
+            "number": 21,
+            "href": "hq-origens/#ep-21"
+          },
+          {
+            "id": "hq-origens-capitulo-22",
+            "number": 22,
+            "href": "hq-origens/#ep-22"
+          },
+          {
+            "id": "hq-origens-capitulo-23",
+            "number": 23,
+            "href": "hq-origens/#ep-23"
+          },
+          {
+            "id": "hq-origens-capitulo-24",
+            "number": 24,
+            "href": "hq-origens/#ep-24"
+          },
+          {
+            "id": "hq-origens-capitulo-25",
+            "number": 25,
+            "href": "hq-origens/#ep-25"
+          },
+          {
+            "id": "hq-origens-capitulo-26",
+            "number": 26,
+            "href": "hq-origens/#ep-26"
+          },
+          {
+            "id": "hq-origens-capitulo-27",
+            "number": 27,
+            "href": "hq-origens/#ep-27"
+          },
+          {
+            "id": "hq-origens-capitulo-28",
+            "number": 28,
+            "href": "hq-origens/#ep-28"
+          },
+          {
+            "id": "hq-origens-capitulo-29",
+            "number": 29,
+            "href": "hq-origens/#ep-29"
+          },
+          {
+            "id": "hq-origens-capitulo-30",
+            "number": 30,
+            "href": "hq-origens/#ep-30"
+          },
+          {
+            "id": "hq-origens-capitulo-31",
+            "number": 31,
+            "href": "hq-origens/#ep-31"
+          },
+          {
+            "id": "hq-origens-capitulo-32",
+            "number": 32,
+            "href": "hq-origens/#ep-32"
+          },
+          {
+            "id": "hq-origens-capitulo-33",
+            "number": 33,
+            "href": "hq-origens/#ep-33"
+          },
+          {
+            "id": "hq-origens-capitulo-34",
+            "number": 34,
+            "href": "hq-origens/#ep-34"
+          },
+          {
+            "id": "hq-origens-capitulo-35",
+            "number": 35,
+            "href": "hq-origens/#ep-35"
+          },
+          {
+            "id": "hq-origens-capitulo-36",
+            "number": 36,
+            "href": "hq-origens/#ep-36"
+          },
+          {
+            "id": "hq-origens-capitulo-37",
+            "number": 37,
+            "href": "hq-origens/#ep-37"
+          },
+          {
+            "id": "hq-origens-capitulo-38",
+            "number": 38,
+            "href": "hq-origens/#ep-38"
+          },
+          {
+            "id": "hq-origens-capitulo-39",
+            "number": 39,
+            "href": "hq-origens/#ep-39"
+          },
+          {
+            "id": "hq-origens-capitulo-40",
+            "number": 40,
+            "href": "hq-origens/#ep-40"
+          }
+        ],
+        "progressKey": "berin-origens-chapter",
+        "progressOffset": 0,
+        "extras": {
+          "title": "Guia de personagens",
+          "description": "5 artes extras da HQ",
+          "href": "hq-origens/#extras"
+        }
       }
     },
     {

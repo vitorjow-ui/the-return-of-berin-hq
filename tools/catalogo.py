@@ -17,6 +17,14 @@ numbered = [(v["series"], v["number"]) for v in videos if v.get("number")]
 assert len(set(numbered)) == len(numbered), "Número de episódio repetido na mesma série"
 review_keys = [v["reviewKey"] for v in videos if v.get("reviewKey")]
 assert len(set(review_keys)) == len(review_keys), "Chave de avaliação compartilhada entre vídeos"
+comic_ids = []
+for show in series:
+    if comic := show.get("comic"):
+        chapters = comic["chapters"]
+        assert len(chapters) == comic["episodes"], "Contagem de capítulos divergente"
+        assert [c["number"] for c in chapters] == list(range(1,len(chapters)+1)), "Ordem de capítulos inválida"
+        comic_ids.extend(c["id"] for c in chapters)
+assert len(set(comic_ids)) == len(comic_ids), "ID de capítulo duplicado"
 
 
 def episode_count(total):
@@ -108,6 +116,45 @@ def episode_group(s):
       {body}</section>'''
 
 
+def comic_cover(s):
+    key, title, cover = map(esc, [s["id"], s["title"], s["cover"]])
+    total = len(s["comic"]["chapters"])
+    return f'''<a class="comic-cover" href="#hqs/{key}">
+      <img src="{cover}-520.webp" width="640" height="900" loading="lazy" alt="">
+      <div><p class="overline">HQ · {total} capítulos</p><h2>{title}</h2><p class="comic-cover-action">Ver capítulos</p><p class="comic-cover-progress" data-comic-progress="{key}" hidden></p></div></a>'''
+
+
+def comic_collection(s):
+    key, title = esc(s["id"]), esc(s["title"])
+    comic = s["comic"]
+    chapters = comic["chapters"]
+    count = len(chapters)
+    pages = (count + 9) // 10
+    controls = ""
+    if pages > 1:
+        controls = '<nav class="chapter-ranges" aria-label="Grupos de capítulos">' + "".join(
+            f'<a href="#hqs/{key}/{p}" data-comic-page="{p}" aria-label="Capítulos {(p-1)*10+1} a {min(p*10,count)}">{(p-1)*10+1:02}–{min(p*10,count):02}</a>'
+            for p in range(1,pages+1)) + '</nav>'
+    links = ""
+    for ch in chapters:
+        n = ch["number"]
+        heading = esc(ch.get("title", f"Capítulo {n:02}"))
+        label = f'Capítulo {n:02}' if ch.get("title") else 'Ler capítulo'
+        links += f'''<article class="comic-card" data-comic-key="{esc(ch["id"])}" data-chapter="{n}" data-page="{(n-1)//10+1}">
+          <a class="comic chapter-link" href="{esc(ch["href"])}"><span class="chapter-number" aria-hidden="true">{n:02}</span><div><p class="overline">{label}</p><h3>{heading}</h3><p class="chapter-status"></p></div></a></article>'''
+    extra = ""
+    if item := comic.get("extras"):
+        extra = f'<aside class="comic-extras"><div><p class="overline">Extras da HQ</p><h3>{esc(item["title"])}</h3><p>{esc(item["description"])}</p></div><a class="button secondary" href="{esc(item["href"])}">Ver guia</a></aside>'
+    resume_id = ' id="resume"' if key == "serie-berin" else ""
+    return f'''<section class="comic-collection" data-comic-series="{key}" hidden aria-labelledby="comic-title-{key}">
+      <a class="comic-back" href="#hqs">← Catálogo de quadrinhos</a>
+      <header class="comic-collection-header"><img src="{esc(s["cover"])}-320.webp" width="160" height="225" loading="lazy" alt="">
+      <div><p class="overline">HQ · {count} capítulos</p><h1 id="comic-title-{key}">{title}</h1><p class="comic-intro">{esc(s["synopsis"])}</p>
+      <div class="feature-actions"><a class="button primary comic-resume"{resume_id} href="{esc(chapters[0]["href"])}"><span>Começar pelo capítulo 1</span></a><a class="feature-secondary" href="#{key}">Ver série em vídeo</a></div></div></header>
+      <div class="chapter-list-head"><h2>Capítulos</h2><p class="chapter-range-status" role="status"></p></div>{controls}
+      <div class="chapter-grid">{links}</div>{extra}</section>'''
+
+
 target = root / "index.html"
 html = target.read_text()
 serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -118,6 +165,8 @@ for marker, body in {
     "upcoming": "\n".join(profile(s) for s in series if not s["available"]),
     "series-options": '<option value="todos">Todas as séries</option>' + "\n".join(f'<option value="{esc(s["id"])}">{esc(s["title"])}</option>' for s in series if s["available"]),
     "episodes": "\n".join(map(episode_group, series)),
+    "comic-covers": "\n".join(comic_cover(s) for s in series if s.get("comic")),
+    "comic-collections": "\n".join(comic_collection(s) for s in series if s.get("comic")),
 }.items():
     pattern = rf"(<!-- {marker} -->).*?(<!-- /{marker} -->)"
     html, matches = re.subn(pattern, lambda m: m[1] + "\n" + body + "\n" + m[2], html, flags=re.S)

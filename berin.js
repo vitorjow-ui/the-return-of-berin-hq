@@ -349,7 +349,7 @@ document.addEventListener("click", (event) => {
 function updateNav() {
   const hash = location.hash || "#minisserie";
   document.querySelectorAll(".site-nav a").forEach((link) => {
-    if (link.hash === hash || (hash.startsWith("#serie-") && link.hash === "#minisserie") || (hash.startsWith("#episodios/") && link.hash === "#episodios")) link.setAttribute("aria-current", "location");
+    if (link.hash === hash || (hash.startsWith("#serie-") && link.hash === "#minisserie") || (hash.startsWith("#episodios/") && link.hash === "#episodios") || (hash.startsWith("#hqs/") && link.hash === "#hqs")) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }
@@ -384,8 +384,8 @@ async function render() {
   if (!match) readerModule?.leaveReader();
   $("library").hidden = !!match;
   $("reader").hidden = !match;
-  if (match || route === "hqs") {
-    try { readerModule = await import("./reader.js"); }
+  if (match) {
+    try { readerModule = await import("./reader.js?v=hq-catalogo-1"); }
     catch {
       if (version !== routeVersion) return;
       $("reader").hidden = true; $("library").hidden = false;
@@ -406,7 +406,7 @@ async function render() {
   if (screenDialog.open) hideMovie();
   window.netLibrary?.showSection();
   const savedPoint = returnPoints.get(location.hash);
-  if (savedPoint && (movies[previous.slice(1)] || previous.startsWith("#serie-") || previous.startsWith("#episodio-"))) {
+  if (savedPoint && (movies[previous.slice(1)] || previous.startsWith("#serie-") || previous.startsWith("#episodio-") || previous.startsWith("#hqs/"))) {
     window.scrollTo(0,savedPoint.offset);
     const link = savedPoint.link;
     const target = link.isConnected ? link : Array.from(document.links).find(a => a.hash === link.hash && a.offsetWidth);

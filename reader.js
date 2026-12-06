@@ -216,7 +216,7 @@ $("zoom").onclick = () => {
 new ResizeObserver(() => {
   if (!$("reader").hidden) updateZoom();
 }).observe($("pages"));
-$("back").onclick = () => navigate("hqs");
+$("back").onclick = () => navigate("hqs/serie-berin");
 $("prev").onclick = () => {
   if (current > 0) navigate(`episodio-${current}`);
 };

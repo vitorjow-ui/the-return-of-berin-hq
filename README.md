@@ -46,3 +46,13 @@ Todas as séries disponíveis usam o mesmo modelo de página, gerado pelo catál
 - `captions` é uma faixa opcional de legendas. `captionsEmbedded: true` informa que as legendas já estão incluídas no vídeo, como no primeiro episódio de Origens.
 
 Verificação de navegação: `CHROMIUM=/usr/bin/chromium python tools/test_series.py`, com o site servido em `http://127.0.0.1:4179/` ou definido em `NS_URL`. O teste simula a API de avaliações, sem publicar comentários reais. A continuidade da série original é conferida por `tools/test_continuity.py`.
+
+### Catálogo de quadrinhos
+
+A aba `#hqs` mostra apenas as coleções. Cada HQ abre em `#hqs/<id-da-serie>`, com sua lista de capítulos e seu botão de leitura. Coleções maiores são divididas em grupos de dez, acessíveis também por `#hqs/<id-da-serie>/<grupo>`.
+
+Declare `comic.chapters` no catálogo com `id` estável, `number`, `href` e, quando conhecido, `title`. O campo `image` é opcional para os cartões de busca e lista. O gerador confere IDs, ordem e contagem. `comic.progressKey` e `comic.progressOffset` permitem preservar o histórico de cada leitor sem misturá-lo ao progresso dos vídeos.
+
+The Return of Berin mantém as rotas `#episodio-1` a `#episodio-6` e seu histórico anterior. Origens mantém `hq-origens/#ep-01` a `#ep-40`, salva o último capítulo aberto e separa o guia de personagens em `hq-origens/#extras`.
+
+Execute `python tools/test_comics.py` para verificar catálogo, grupos, leitores, volta aos capítulos, histórico independente e layouts de 320 a 1440 pixels. As imagens da HQ são simuladas nesse teste de navegação.
