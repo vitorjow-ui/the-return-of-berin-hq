@@ -11,12 +11,17 @@
     details.textContent = "Detalhes";
     details.setAttribute("aria-label", "Detalhes de " + title);
     details.onclick = () => {
+      const movie = movies[link.hash.slice(1)];
+      const series = catalog.series.find(series => series.id === movie.series);
       byId("info-image").src = link.querySelector("img").dataset.src;
-      byId("info-meta").textContent = link.querySelector(".overline").textContent + " · " + link.querySelector(".duration").textContent.trim();
+      byId("info-meta").textContent = series.title + " · " + movie.label + " · " + movie.duration;
       byId("info-title").textContent = title;
       byId("info-synopsis").textContent = link.querySelector(".description").textContent.trim();
       byId("info-play").href = link.hash;
-      byId("info-hq").href = "#" + movies[link.hash.slice(1)].hq;
+      const comic = movie.hqUrl || (movie.hq ? "#" + movie.hq : null);
+      byId("info-hq").hidden = !comic;
+      if (comic) byId("info-hq").href = comic;
+      else byId("info-hq").removeAttribute("href");
       dialog.showModal();
     };
     card.append(details);

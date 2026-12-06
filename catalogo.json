@@ -9,6 +9,10 @@
       "art": {
         "wide": "assets/berin-chave.webp",
         "mobile": "assets/berin-chave-mobile.webp"
+      },
+      "comic": {
+        "path": "#hqs",
+        "episodes": 6
       }
     },
     {
@@ -49,7 +53,8 @@
       "synopsis": "O retorno de Berin mexe com forças que deveriam ter ficado adormecidas.",
       "number": 1,
       "hq": "episodio-1",
-      "captions": "video/episodio-1/pt-br.vtt"
+      "captions": "video/episodio-1/pt-br.vtt",
+      "reviewKey": "1"
     },
     {
       "title": "A Dívida dos Deuses",
@@ -62,7 +67,8 @@
       "synopsis": "Berin e Tyranno descobrem o preço de negociar com os deuses.",
       "number": 2,
       "hq": "episodio-2",
-      "captions": "video/episodio-2/pt-br.vtt"
+      "captions": "video/episodio-2/pt-br.vtt",
+      "reviewKey": "2"
     },
     {
       "title": "O Arqueiro e o Ladrão",
@@ -76,7 +82,8 @@
       "duration": "7 min",
       "synopsis": "Em Vharok, Berin e Tyranno cruzam o caminho do arqueiro Ha.",
       "number": 3,
-      "hq": "episodio-3"
+      "hq": "episodio-3",
+      "reviewKey": "3"
     },
     {
       "title": "O Preço da Honra",
@@ -89,7 +96,8 @@
       "duration": "8 min",
       "synopsis": "Na estrada para Guilenor, Berin, Tyranno e Ha cruzam o caminho de Persas Gosth e sua espada lendária.",
       "number": 4,
-      "hq": "episodio-4"
+      "hq": "episodio-4",
+      "reviewKey": "4"
     },
     {
       "title": "O Preço de um Deus",
@@ -104,7 +112,8 @@
       "duration": "21min42s",
       "synopsis": "Em Guilenor, Berin aceita a proposta do Magnata e parte em busca do Coração do Juramento.",
       "number": 5,
-      "hq": "episodio-5"
+      "hq": "episodio-5",
+      "reviewKey": "5"
     },
     {
       "title": "O Retorno de Lana Thinker",
@@ -145,7 +154,8 @@
           "title": "A voz na maldição",
           "start": 549.625
         }
-      ]
+      ],
+      "reviewKey": "6"
     },
     {
       "title": "Depois da Cena com Lana Thinker",
@@ -193,7 +203,8 @@
       "id": "trailer",
       "series": "serie-berin",
       "duration": "1min06s",
-      "synopsis": "Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie."
+      "synopsis": "Do despertar de Berin ao cofre de Varrock, o trailer reúne os cinco episódios da minissérie.",
+      "reviewKey": "trailer"
     },
     {
       "title": "O Incêndio de Lumbridge",
@@ -202,7 +213,6 @@
       "path": "video/berin-origens-episodio-01/index.m3u8",
       "stream": true,
       "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/aa095191648ad6712a21c9628991ccb266d430f8/video/berin-origens-episodio-01/berin-origens-episodio-01.mp4",
-      "reviews": false,
       "id": "video-berin-origens-episodio-01",
       "series": "serie-berin-origens",
       "duration": "3min24s",
@@ -234,7 +244,10 @@
           "start": 196.042
         }
       ],
-      "preferMse": true
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-01",
+      "hqUrl": "hq-origens/#ep-01",
+      "captionsEmbedded": true
     }
   ]
 }

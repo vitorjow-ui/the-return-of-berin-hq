@@ -19,13 +19,28 @@ function setLocal(key, value) {
 }
 const preferencesKey = "netscape-player-v1";
 const preferences = readObject(preferencesKey);
-$("video-filter").onchange = (event) => {
-  const filter = event.target.value;
-  const series = location.hash === "#serie-berin" ? "serie-berin" : null;
-  document.querySelectorAll("#episodios .video-card").forEach((card) => {
-    card.hidden = (series && card.dataset.series !== series) || (filter !== "todos" && card.dataset.kind !== filter);
+function filterEpisodes(series, filter) {
+  let count = 0;
+  document.querySelectorAll(".episode-group").forEach(group => {
+    let visible = 0;
+    group.querySelectorAll(".video-card").forEach(card => {
+      card.hidden = Boolean((series && card.dataset.series !== series) || (filter !== "todos" && card.dataset.kind !== filter));
+      if (!card.hidden) {
+        visible++;
+        const image = card.querySelector("img");
+        if (!image.hasAttribute("src")) image.src = image.dataset.src;
+      }
+    });
+    group.hidden = !visible;
+    const extras = group.querySelector(".series-extras");
+    if (extras) extras.hidden = !extras.querySelector(".video-card:not([hidden])");
+    const regular = group.querySelector("[data-video-section]");
+    regular.hidden = !regular.querySelector(".video-card:not([hidden])");
+    count += visible;
   });
-};
+  $("episode-empty").hidden = count > 0;
+  $("episode-results").textContent = count + (filter === "episodio" ? (count === 1 ? " episódio disponível" : " episódios disponíveis") : (count === 1 ? " vídeo disponível" : " vídeos disponíveis"));
+}
 
 const screenDialog = $("screen");
 const player = $("player");
@@ -196,11 +211,16 @@ function showMovie(key, retry = false, advancing = false) {
   }
   const special = movie.kind === "especial";
   $("rewind-video").textContent = special ? "Recomeçar especial" : movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
-  $("auto-next").closest("label").hidden = special;
+  $("auto-next").closest("label").hidden = !movie.next;
   $("screen-kind").textContent = movie.label;
+  const seriesTitle = catalog.series.find(series => series.id === movie.series).title;
+  $("screen-series").textContent = seriesTitle;
+  $("screen-series").href = "#" + movie.series;
+  $("embedded-captions").hidden = !movie.captionsEmbedded;
   $("screen-title").textContent = movie.title;
+  document.title = movie.title + " · " + seriesTitle + " | NetScape";
   if (focusTitle) $("screen-title").focus({preventScroll:true});
-  player.setAttribute("aria-label", movie.label + " · " + movie.title);
+  player.setAttribute("aria-label", seriesTitle + " · " + movie.label + " · " + movie.title);
   const url = mediaRoot + movie.path;
   const direct = $("direct");
   direct.hidden = Boolean(movie.stream && !movie.download);
@@ -329,7 +349,7 @@ document.addEventListener("click", (event) => {
 function updateNav() {
   const hash = location.hash || "#minisserie";
   document.querySelectorAll(".site-nav a").forEach((link) => {
-    if (link.hash === hash || (hash.startsWith("#serie-") && link.hash === "#minisserie")) link.setAttribute("aria-current", "location");
+    if (link.hash === hash || (hash.startsWith("#serie-") && link.hash === "#minisserie") || (hash.startsWith("#episodios/") && link.hash === "#episodios")) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 }

@@ -1,8 +1,8 @@
-const cacheName = "netscape-premium-19";
+const cacheName = "netscape-premium-20";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
-const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=berin-origens","push.js?v=renovar-avisos","berin.js?v=berin-origens-01","avaliacoes.js?v=todos-os-videos","library.js?v=berin-origens-01","spotlight.js?v=premium1","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
+const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=series-2","push.js?v=renovar-avisos","berin.js?v=series-2","avaliacoes.js?v=series-2","library.js?v=series-2","spotlight.js?v=series-2","install.js?v=primeiro-acesso","assets/netscape-runa.svg","assets/icons.svg","assets/reino.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
   ...["berin","berin-origens","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
   event.waitUntil((async () => {
@@ -16,8 +16,8 @@ self.addEventListener("activate",event => {
     const old = (await caches.keys()).filter(name => name !== cacheName && /^netscape-(premium-|berin-offline-)/.test(name));
     await Promise.all(old.map(name => caches.delete(name)));
     await self.clients.claim();
-    if (cacheName === "netscape-premium-19" && old.length) {
-      // Refresh the catalog for the renewal prompt without interrupting a player or reader.
+    if (cacheName === "netscape-premium-20" && old.length) {
+      // Refresh the catalog after an app update without interrupting a player or reader.
       const home = new URL(base);
       for (const client of await self.clients.matchAll({type:"window"})) {
         const url = new URL(client.url);

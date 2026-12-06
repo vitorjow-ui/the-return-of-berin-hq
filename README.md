@@ -33,3 +33,16 @@ Nenhuma licença de redistribuição foi adicionada. A publicação autorizada p
 Edite as séries e os vídeos em `catalogo.json`. A ordem das séries determina a ordem das capas. O campo `number` identifica episódios e define a sequência de reprodução. Uma série anunciada usa `available: false` e só recebe uma sinopse depois da aprovação editorial.
 
 Execute `python3 tools/catalogo.py` e inclua o `index.html` gerado no mesmo commit. Para conferir o app, use um servidor HTTP na raiz. O aplicativo mantém a lista e o histórico no navegador. Atualize a versão do cache em `sw.js` ao alterar arquivos do aplicativo para entregar a nova versão às instalações existentes.
+
+### Séries, episódios e HQs
+
+Todas as séries disponíveis usam o mesmo modelo de página, gerado pelo catálogo. A aba `#episodios` agrupa os episódios por série. `#episodios/<id-da-serie>` mantém o filtro em um link compartilhável. Trailers e especiais ficam na seção de extras da própria série.
+
+- `id` de vídeo é único no catálogo e permanece estável para preservar progresso, lista e avisos. `number` só define a ordem dentro de `series`. O gerador rejeita séries, vídeos e números duplicados na mesma série.
+- `comic.path` e `comic.episodes` descrevem a HQ, cuja contagem aparece como capítulos. Essa contagem nunca representa vídeos publicados.
+- `hq` aponta para os capítulos do leitor original. `hqUrl` liga um vídeo ao capítulo de outro leitor, como `hq-origens/#ep-01`. Sem esses campos, os detalhes não oferecem um link de capítulo.
+- `art.wide` e `art.mobile` permitem artes de destaque específicas. Sem elas, a página utiliza a capa da própria série.
+- `reviewKey` precisa ser único entre todos os vídeos. As chaves antigas `1` a `6` e `trailer` preservam as avaliações de The Return of Berin. Origens usa `berin-origens-episodio-01`. Antes de habilitar uma nova chave no catálogo, publique sua inclusão em `publishedCatalogEpisodes` no serviço de avaliações. Novas séries usam registros próprios em `catalog_reviews`.
+- `captions` é uma faixa opcional de legendas. `captionsEmbedded: true` informa que as legendas já estão incluídas no vídeo, como no primeiro episódio de Origens.
+
+Verificação de navegação: `CHROMIUM=/usr/bin/chromium python tools/test_series.py`, com o site servido em `http://127.0.0.1:4179/` ou definido em `NS_URL`. O teste simula a API de avaliações, sem publicar comentários reais. A continuidade da série original é conferida por `tools/test_continuity.py`.

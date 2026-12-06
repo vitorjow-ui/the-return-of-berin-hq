@@ -86,9 +86,9 @@ footer {margin-top:28px;border-top:1px solid #ffffff17;background:#100e14}
 .billboard h1 {font-family:Cinzel,Georgia,serif;letter-spacing:-.07em;text-transform:none;color:#eaddfb;background:none;text-shadow:0 2px 22px #1a0a1790}
 .billboard h1 span {font:inherit;font-size:clamp(3.6rem,5.6vw,6.5rem);line-height:.98}
 .billboard h1 strong {font:italic 500 clamp(4.2rem,6.6vw,8rem)/.88 Georgia,serif;letter-spacing:-.06em;margin:0}
-#feature-meta,#info-meta {color:#d3bdf0;font-size:.85rem;font-weight:700;letter-spacing:.025em}
-#feature-meta {margin:22px 0 8px}#feature-meta i {font-style:normal}
-#feature-synopsis {color:#e8e2ef;font-size:1.04rem;line-height:1.45;max-width:44ch}
+.feature-meta,#info-meta {color:#d3bdf0;font-size:.85rem;font-weight:700;letter-spacing:.025em}
+.feature-meta {margin:22px 0 8px}.feature-meta i {font-style:normal}
+.feature-synopsis {color:#e8e2ef;font-size:1.04rem;line-height:1.45;max-width:44ch}
 .feature-actions {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:21px}
 .feature-actions .button {border-radius:7px;min-height:45px}
 .feature-secondary {color:#efe5fc;font-size:.92rem;font-weight:700;border-bottom:1px solid #ac8dd6;padding:8px 1px}
@@ -126,7 +126,7 @@ footer {margin-top:28px;border-top:1px solid #ffffff17;background:#100e14}
   .billboard-copy {width:100%}.billboard-series{margin-bottom:8px;font-size:.65rem}
   .billboard h1 span {font-size:clamp(2.65rem,10vw,4rem)}
   .billboard h1 strong {font-size:clamp(3.3rem,13vw,4.6rem)}
-  #feature-meta{margin-top:13px;font-size:.78rem}#feature-synopsis{font-size:.94rem}
+  .feature-meta{margin-top:13px;font-size:.78rem}.feature-synopsis{font-size:.94rem}
   .feature-actions{gap:17px;margin-top:15px}
   .feature-picker{position:static;width:max-content;margin-top:20px;max-width:100%}
   .feature-picker button{min-height:34px;padding:6px 12px}
@@ -237,8 +237,8 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 
 /* Series pages and local viewing history */
 :focus-visible {outline:3px solid #dec2ff;outline-offset:3px}
-#hero-title,.profile-copy h1 {font:700 clamp(2.8rem,6vw,7rem)/1.03 Cinzel,Georgia,serif;color:#f4effa;letter-spacing:-.055em;text-wrap:balance}
-#hero-title {max-width:10ch}
+.billboard h1,.profile-copy h1 {font:700 clamp(2.8rem,6vw,7rem)/1.03 Cinzel,Georgia,serif;color:#f4effa;letter-spacing:-.055em;text-wrap:balance}
+.billboard h1 {max-width:12ch}
 .billboard .series-save,.player-options button,.remove-resume,#clear-search {background:transparent;color:#dac6f4;font:inherit;border:1px solid #675775;border-radius:6px;padding:8px 12px}
 .series-save[aria-pressed=true] {background:#dfc5ff;color:#261331}
 .forthcoming .cover-copy>span:last-child {color:#f3edf8}
@@ -371,4 +371,52 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 @media (min-width:1001px) {
   #series-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
   #series-grid .cover-copy h3 {font-size:clamp(1.34rem,2.1vw,2.25rem)}
+}
+
+/* Published series share the same page and keep independent episode collections. */
+.episode-filters {display:flex;flex-wrap:wrap;align-items:end;gap:12px;max-width:100%}
+.episode-filters .filter {display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0}
+.episode-filters .filter>span {font-size:.85rem;color:var(--soft)}
+.episode-filters select {width:100%;max-width:100%;font-size:.9rem}
+.episode-filters .icon {bottom:12px}
+.episode-filters .series-filter {width:min(270px,100%)}
+.episode-filters .series-filter select {appearance:auto;padding-right:12px}
+.episode-results {color:var(--muted);font-size:.9rem;margin-top:7px}
+#episodios>.shelf-head {align-items:end;flex-wrap:wrap}
+.home-view .episode-filters,.home-view .episode-group-head,.home-view #episode-results {display:none}
+.episode-group:not([hidden]) ~ .episode-group:not([hidden]) {margin-top:42px;padding-top:30px;border-top:1px solid #ffffff25}
+.episode-group-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 20px}
+.episode-group-head h3,.comic-series-head h3,.comic-series-link h3 {font:700 1.35rem/1.3 "DM Sans",sans-serif;letter-spacing:-.025em}
+.episode-group-head a {color:var(--white)}
+.episode-group-head a:hover {color:var(--lavender)}
+.episode-group-head p,.comic-series-head p,.comic-series-link p {color:var(--muted);font-size:.9rem}
+.series-extras {margin-top:25px}
+.series-extras h4 {font:700 1.1rem/1.4 "DM Sans",sans-serif;margin-bottom:14px}
+.home-view .extras-grid {grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}
+.comic-series-head {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.comic-series-link {display:flex;align-items:center;gap:25px;border-top:1px solid #ffffff25;margin-top:35px;padding-top:25px}
+.comic-series-link>img {width:130px;height:auto;border-radius:9px}
+.comic-series-link p {margin-top:8px}
+.comic-series-link .button {margin-top:18px}
+.screen-series {color:var(--lavender);font-size:.95rem;display:inline-block;margin-bottom:7px}
+.screen-series:hover {text-decoration:underline}
+.embedded-captions {font-size:.85rem;color:var(--soft);padding:0 22px 12px}
+#serie-berin-origens .billboard-art {left:35%;width:65%}
+#serie-berin-origens .billboard-art img {object-position:center 32%}
+@media(max-width:680px) {
+  .episode-filters {width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .episode-filters .series-filter {width:100%}
+  .episode-group:not([hidden]) ~ .episode-group:not([hidden]) {margin-top:28px;padding-top:20px}
+  .home-view .extras-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comic-series-link {gap:16px;align-items:flex-start}
+  .comic-series-link>img {width:85px}
+  .comic-series-link h3 {font-size:1.15rem}
+  .comic-series-link .button {font-size:.9rem;padding:10px 13px}
+  .embedded-captions {padding-inline:14px}
+  #serie-berin-origens .billboard-art {left:0;width:100%}
+  #serie-berin-origens .billboard-art img {object-position:50% 50%}
+}
+
+@media(min-width:681px) {
+  #serie-berin-origens .billboard-art {mask-image:linear-gradient(90deg,transparent,#000 24%)}
 }

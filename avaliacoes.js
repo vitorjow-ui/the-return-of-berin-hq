@@ -160,7 +160,7 @@ const episodeReviews = (() => {
   }
   function open(movie) {
     close();
-    const episode = movie === "trailer" ? movie : /^video-episodio-(\d+)$/.exec(movie)?.[1];
+    const episode = movies[movie]?.reviewKey;
     if (!episode) return;
     document.getElementById("reviews-title").textContent = episode === "trailer" ? "Avaliações do trailer" : "Avaliações do episódio";
     active = {episode,controller:new AbortController(),next:null,saving:false};

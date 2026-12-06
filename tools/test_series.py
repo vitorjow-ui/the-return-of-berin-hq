@@ -1,0 +1,145 @@
+"""Regressões de navegação entre séries. API simulada, sem publicar avaliações."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+base = os.environ.get("NS_URL", "http://127.0.0.1:4179/")
+origins = "video-berin-origens-episodio-01"
+series = "serie-berin-origens"
+reviews = {}
+requests = []
+
+
+def review_api(route):
+    key = route.request.url.split("/episodios/")[-1].split("/")[0]
+    requests.append((route.request.method, key))
+    if route.request.method == "POST":
+        reviews[key] = route.request.post_data_json
+        route.fulfill(json={"saved": True})
+        return
+    own = reviews.get(key)
+    route.fulfill(json={"total": int(bool(own)), "average": own["stars"] if own else None,
+                        "comments": [], "next": None, "own": own})
+
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM", "/usr/bin/chromium"))
+    context = browser.new_context(service_workers="block", reduced_motion="reduce")
+    context.add_init_script("localStorage.setItem('netscape-tour-seen','1')")
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("https://berin-avaliacoes.vitor-jow.chatgpt.site/episodios/**", review_api)
+    page.route("**/*.m3u8", lambda route: route.abort())
+    page.route("**/*.mp4*", lambda route: route.abort())
+    page.goto(base + "#episodios")
+    expect(page.locator(".episode-group:visible")).to_have_count(2)
+    expect(page.locator(".video-card:visible")).to_have_count(7)
+    expect(page.locator(".series-extras:visible")).to_have_count(0)
+    assert page.locator('.episode-group[data-series="serie-berin"] [data-kind="episodio"] .card-link').evaluate_all("links => links.map(a => a.hash)") == [f"#video-episodio-{n}" for n in range(1,7)]
+    page.locator("#series-filter").select_option(series)
+    expect(page).to_have_url(base + "#episodios/" + series)
+    expect(page.locator(".video-card:visible")).to_have_count(1)
+    page.locator("#video-filter").select_option("trailer")
+    expect(page.locator("#episode-empty")).to_be_visible()
+    expect(page.locator(".video-card:visible")).to_have_count(0)
+    page.locator("#series-filter").select_option("serie-berin")
+    expect(page.locator(".video-card:visible .card-link")).to_have_attribute("href", "#trailer")
+    page.locator("#video-filter").select_option("todos")
+    expect(page.locator(".video-card:visible")).to_have_count(8)
+    page.locator("#series-filter").select_option("todos")
+    expect(page.locator(".video-card:visible")).to_have_count(9)
+
+    page.goto(base + "#" + series)
+    expect(page.locator("#" + series)).to_have_class("billboard")
+    expect(page.locator(".video-card:visible")).to_have_count(1)
+    expect(page.locator("#" + series + " .feature-meta")).to_contain_text("1 episódio em vídeo")
+    expect(page.locator("#" + series + ' a[href="#trailer"]')).to_have_count(0)
+    expect(page.locator("#all-series-episodes")).to_have_attribute("href", "#episodios/" + series)
+    page.locator(".video-card:visible .episode-details").click()
+    expect(page.locator("#info-meta")).to_contain_text("The Berin Origens")
+    expect(page.locator("#info-hq")).to_have_attribute("href", "hq-origens/#ep-01")
+    page.locator("#info-play").click()
+    expect(page.locator("#screen-series")).to_have_text("The Berin Origens")
+    expect(page.locator("#embedded-captions")).to_be_visible()
+    expect(page.locator("#reviews")).to_be_visible()
+    expect(page.locator("#review-fields")).to_be_enabled()
+    page.locator('input[name="stars"][value="3"]').check()
+    page.locator("#review-comment").fill("Teste local de Origens")
+    page.locator("#review-submit").click()
+    expect(page.locator("#review-status")).to_have_text("Sua avaliação foi publicada.")
+    assert ("POST", "berin-origens-episodio-01") in requests
+    assert "1" not in reviews
+    page.locator("#player").dispatch_event("ended")
+    expect(page.locator("#up-next")).to_be_hidden()
+    expect(page.locator("#back-series")).to_be_visible()
+    page.locator("#back-series").click()
+    expect(page).to_have_url(base + "#" + series)
+
+    page.goto(base + "#video-episodio-1")
+    expect(page.locator("#review-fields")).to_be_enabled()
+    expect(page.locator("#review-comment")).to_have_value("")
+    expect(page.locator("#screen-series")).to_have_text("The Return of Berin")
+    page.locator("#auto-next").uncheck()
+    page.locator("#player").dispatch_event("ended")
+    expect(page.locator("#next-video")).to_have_attribute("href", "#video-episodio-2")
+    page.locator("#close-screen").click()
+    expect(page).to_have_url(base + "#serie-berin")
+
+    page.evaluate("""values => localStorage.setItem('netscape-watch-v1', JSON.stringify(values))""", {
+        "video-episodio-2": {"time": 100, "duration": 429, "updated": 1},
+        origins: {"time": 80, "duration": 204, "updated": 2},
+    })
+    page.goto(base + "#" + series)
+    page.reload()
+    expect(page.locator("#" + series + " .feature-play")).to_contain_text("Continuar episódio 1")
+    page.goto(base + "#serie-berin")
+    expect(page.locator("#feature-play")).to_contain_text("Continuar episódio 2")
+    page.goto(base + "#minisserie")
+    expect(page.locator("#retomar .personal-card")).to_have_count(2)
+    expect(page.locator("#retomar .personal-card").first).to_contain_text("The Berin Origens")
+    page.locator("#retomar .personal-card").first.locator(".remove-resume").click()
+    expect(page.locator("#retomar .personal-card")).to_have_count(1)
+    expect(page.locator("#retomar .personal-card")).to_contain_text("The Return of Berin")
+    page.evaluate("key => localStorage.setItem('netscape-finished-v1', JSON.stringify({[key]:100}))", origins)
+    page.goto(base + "#" + series)
+    page.reload()
+    expect(page.locator("#" + series + " .feature-play")).to_have_text("Rever episódio 1")
+    page.goto(base + "#serie-berin")
+    expect(page.locator("#feature-play")).to_contain_text("Continuar episódio 2")
+
+    page.goto(base + "#busca")
+    page.locator("#query").fill("Episódio 01")
+    expect(page.locator("#busca > .personal-grid > article")).to_have_count(2)
+    labels = page.locator("#busca > .personal-grid small").all_text_contents()
+    assert any("The Return of Berin" in label for label in labels)
+    assert any("The Berin Origens" in label for label in labels)
+    page.locator("#query").fill("Berin Origens")
+    expect(page.locator('#found-series a[href="#serie-berin-origens"]')).to_be_visible()
+    expect(page.locator("#busca > .personal-grid > article")).to_have_count(1)
+    page.locator("#include-hqs").check()
+    expect(page.locator("#found-comics a")).to_have_attribute("href", "hq-origens/")
+    page.locator(f'#busca .save-item[data-save="{origins}"]').click()
+    page.goto(base + "#lista")
+    expect(page.locator("#lista .personal-card")).to_contain_text("The Berin Origens")
+    page.locator(f'#lista a[href="#{origins}"]').click()
+    page.locator("#close-screen").click()
+    expect(page).to_have_url(base + "#lista")
+    page.goto(base + "#hqs")
+    expect(page.locator('#hqs a[href="hq-origens/"]')).to_be_visible()
+    page.goto(base + "#serie-aninha")
+    expect(page.locator("#serie-aninha .release-state")).to_have_text("Em breve")
+    expect(page.locator("#episodios")).to_be_hidden()
+
+    for width in [320,390,768,1440]:
+        page.set_viewport_size({"width":width,"height":900})
+        for route in ["minisserie", series,"serie-berin","episodios", "episodios/" + series,"hqs","busca"]:
+            page.goto(base + "#" + route)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, route, "overflow")
+        for route in [series,"episodios"]:
+            page.goto(base + "#" + route)
+            page.screenshot(path=f"/tmp/netscape-{route}-{width}.png",full_page=True)
+    assert not errors, errors
+    browser.close()
+    print("PASS séries, filtros, detalhes/HQ, avaliações, progresso separado, busca/lista, player e layout em 4 larguras")

@@ -9,6 +9,19 @@ data = json.loads((root / "catalogo.json").read_text())
 series, videos = data["series"], data["videos"]
 esc = escape
 
+# Reject ambiguous episode identities before generating navigation and progress UI.
+assert len({s["id"] for s in series}) == len(series), "Série duplicada"
+assert len({v["id"] for v in videos}) == len(videos), "Vídeo duplicado"
+assert all(v["series"] in {s["id"] for s in series} for v in videos), "Série desconhecida"
+numbered = [(v["series"], v["number"]) for v in videos if v.get("number")]
+assert len(set(numbered)) == len(numbered), "Número de episódio repetido na mesma série"
+review_keys = [v["reviewKey"] for v in videos if v.get("reviewKey")]
+assert len(set(review_keys)) == len(review_keys), "Chave de avaliação compartilhada entre vídeos"
+
+
+def episode_count(total):
+    return "1 episódio em vídeo" if total == 1 else f"{total} episódios em vídeo"
+
 
 def count(series_id):
     return sum(v.get("number", 0) > 0 and v["series"] == series_id for v in videos)
@@ -18,12 +31,12 @@ def cover(s):
     name, image, key = map(esc, [s["title"], s["cover"], s["id"]])
     state = "" if s["available"] else '<span class="release-state">Em breve</span>'
     total = count(s["id"])
-    label = "1 episódio" if total == 1 else f"{total} episódios"
+    label = episode_count(total)
     action = "Ver episódio" if total == 1 else "Ver episódios"
     foot = f'<span>{label}</span><b>{action} →</b>' if s["available"] else '<span>Conhecer a série →</span>'
     premise = f'<p class="cover-premise">{esc(s["synopsis"])}</p>' if not s["available"] and s["synopsis"] else ""
     if comic := s.get("comic"):
-        foot += f'<span>HQ · {int(comic["episodes"])} episódios</span>'
+        foot += f'<span>HQ · {int(comic["episodes"])} capítulos</span>'
     sizes = "(max-width:680px) 91vw, 31vw" if s["available"] else "(max-width:680px) 44vw, 31vw"
     return f'''<a class="series-cover {"" if s["available"] else "forthcoming"}" href="#{key}">
       <img src="{image}-520.webp" srcset="{image}-320.webp 320w, {image}-520.webp 520w, {image}-640.webp 640w" sizes="{sizes}" width="640" height="900" alt="">
@@ -32,14 +45,25 @@ def cover(s):
 
 def feature(s):
     synopsis = esc(s["synopsis"])
+    key = esc(s["id"])
+    legacy = s["id"] == "serie-berin"
+    ident = lambda name: name if legacy else key + "-" + name
+    entries = sorted((v for v in videos if v["series"] == s["id"] and v.get("number")), key=lambda v: v["number"])
+    assert entries, f"Série disponível sem episódios: {key}"
     special = next((v for v in videos if v["series"] == s["id"] and v.get("kind") == "especial"), None)
     bonus = f'<a class="button secondary" href="#{esc(special["id"])}">Assistir ao especial</a>' if special else ""
-    return f'''<picture class="billboard-art"><source id="feature-mobile" media="(max-width:680px)"><img id="feature-art" alt="" width="1920" height="800"></picture>
-      <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">Minissérie · Fantasia sombria</p>
-      <h1 id="hero-title">{esc(s["title"])}</h1><p id="feature-meta">{count(s["id"])} episódios</p>
-      <p id="feature-synopsis">{synopsis}</p><div class="feature-actions">
-      <a class="button primary" id="feature-play" href="#{videos[0]["id"]}">Começar pelo episódio 1</a>
-      {bonus}<a class="feature-secondary" href="#trailer">Ver trailer</a><button class="series-save" data-save="{s["id"]}">Salvar na minha lista</button></div></div>'''
+    trailer = next((v for v in videos if v["series"] == s["id"] and not v.get("number") and v.get("kind", "trailer") == "trailer"), None)
+    extra = f'<a class="feature-secondary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else ""
+    if comic := s.get("comic"):
+        extra += f'<a class="feature-secondary" href="{esc(comic["path"])}">Ler HQ · {int(comic["episodes"])} capítulos</a>'
+    art = s.get("art", {"wide": s["cover"] + "-640.webp", "mobile": s["cover"] + "-640.webp"})
+    return f'''<section hidden class="billboard" id="{key}" aria-labelledby="{ident("hero-title")}">
+      <picture class="billboard-art"><source id="{ident("feature-mobile")}" data-art="{esc(art["mobile"])}" media="(max-width:680px)"><img id="{ident("feature-art")}" data-art="{esc(art["wide"])}" alt="" width="1920" height="800"></picture>
+      <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">Série · Fantasia sombria</p>
+      <h1 id="{ident("hero-title")}">{esc(s["title"])}</h1><p class="feature-meta" id="{ident("feature-meta")}">{episode_count(len(entries))} · Português</p>
+      <p class="feature-synopsis" id="{ident("feature-synopsis")}">{synopsis}</p><div class="feature-actions">
+      <a class="button primary feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">Começar pelo episódio 1</a>
+      {bonus}{extra}<button class="series-save" data-save="{key}">Salvar na minha lista</button></div></div></section>'''
 
 
 def profile(s):
@@ -47,11 +71,8 @@ def profile(s):
     text = f'<p class="premise">{esc(s["synopsis"])}</p>' if s["synopsis"] else ""
     state = "" if s["available"] else '<p class="release-state">Em breve</p>'
     links = ""
-    if s["available"]:
-        entries = sorted((v for v in videos if v["series"] == s["id"] and v.get("number")), key=lambda v: v["number"])
-        links = "".join(f'<a class="button primary" href="#{esc(v["id"])}">Assistir ao episódio {v["number"]}</a>' for v in entries)
     if comic := s.get("comic"):
-        links += f'<a class="button secondary" href="{esc(comic["path"], quote=True)}">Ler HQ · {int(comic["episodes"])} episódios</a>'
+        links += f'<a class="button secondary" href="{esc(comic["path"], quote=True)}">Ler HQ · {int(comic["episodes"])} capítulos</a>'
     save = f'<button class="button {"secondary" if links else "primary"} series-save" data-save="{key}">Salvar na minha lista</button>'
     actions = f'<div class="feature-actions">{links}{save}</div>' if links else save
     return f'''<section id="{key}" class="upcoming-profile" hidden><div class="profile-poster"><img data-poster="{esc(s["cover"])}" alt="" width="640" height="900"></div>
@@ -64,12 +85,27 @@ def episode(v):
     n = v.get("number")
     kind = "episodio" if n else v.get("kind", "trailer")
     label = "Trailer" if kind == "trailer" else v["label"]
-    rating_key = n if n else "trailer" if v["id"] == "trailer" else None
+    rating_key = esc(v.get("reviewKey", ""))
     rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""
     return f'''<article class="video-card" data-kind="{esc(kind)}" data-series="{esc(v["series"])}"><a class="card-link" href="#{esc(v["id"])}">
       <div class="still"><img data-src="assets/{image}.webp" loading="lazy" width="480" height="270" alt=""><span class="thumb-play" aria-hidden="true">▶</span><span class="duration">{esc(v["duration"])}</span></div>
       <div class="card-caption"><p class="overline">{esc(label)}</p><h3>{esc(v["title"])}</h3>
       <p class="watch-state"></p><p class="description">{esc(v["synopsis"])}</p>{rating}</div></a></article>'''
+
+
+def episode_group(s):
+    entries = [v for v in videos if v["series"] == s["id"]]
+    if not entries:
+        return ""
+    regular = sorted((v for v in entries if v.get("number")), key=lambda v: v["number"])
+    extras = [v for v in entries if not v.get("number")]
+    key = esc(s["id"])
+    body = '<div class="video-grid" data-video-section="episodios">' + "\n".join(map(episode, regular)) + '</div>'
+    if extras:
+        body += '<div class="series-extras"><h4>Trailers e especiais</h4><div class="video-grid extras-grid">' + "\n".join(map(episode, extras)) + '</div></div>'
+    return f'''<section class="episode-group" data-series="{key}" aria-labelledby="group-{key}">
+      <div class="episode-group-head"><h3 id="group-{key}"><a href="#{key}">{esc(s["title"])}</a></h3><p>{episode_count(len(regular))}</p></div>
+      {body}</section>'''
 
 
 target = root / "index.html"
@@ -78,9 +114,10 @@ serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace
 for marker, body in {
     "catalog-data": f'<script type="application/json" id="catalog-data">{serialized}</script>',
     "covers": "\n".join(map(cover, series)),
-    "feature": feature(series[0]),
-    "upcoming": "\n".join(map(profile, series[1:])),
-    "episodes": "\n".join(map(episode, videos)),
+    "feature": "\n".join(feature(s) for s in series if s["available"]),
+    "upcoming": "\n".join(profile(s) for s in series if not s["available"]),
+    "series-options": '<option value="todos">Todas as séries</option>' + "\n".join(f'<option value="{esc(s["id"])}">{esc(s["title"])}</option>' for s in series if s["available"]),
+    "episodes": "\n".join(map(episode_group, series)),
 }.items():
     pattern = rf"(<!-- {marker} -->).*?(<!-- /{marker} -->)"
     html, matches = re.subn(pattern, lambda m: m[1] + "\n" + body + "\n" + m[2], html, flags=re.S)

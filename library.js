@@ -9,21 +9,23 @@
   let saved = readObject(listKey);
   const dismissedKey = "netscape-hidden-next-v1";
   let dismissed = readObject(dismissedKey);
-  const lastCompletion = () => Math.max(0, ...Object.values(completed).filter(Number.isFinite));
+  const lastCompletion = seriesId => Math.max(0, ...episodes.filter(v => v.series === seriesId).map(v => completed[v.id]).filter(Number.isFinite));
   const series = new Map(catalog.series.map(item => [item.id, {
     ...item, image:item.cover + "-320.webp", label:item.available ? "Série disponível" : "Série · Em breve",
   }]));
   const entries = new Map(series);
-  const featuredEpisodes = episodes.filter(video => video.series === catalog.series[0].id);
-  for (const video of catalog.videos) entries.set(video.id, {...video, image:"assets/thumb-" + video.poster + ".webp"});
+  for (const video of catalog.videos) entries.set(video.id, {...video, image:"assets/" + (video.poster.startsWith("thumb-") ? "" : "thumb-") + video.poster + ".webp"});
   document.querySelectorAll("a.comic").forEach(link => {
     const key = link.hash.slice(1);
-    entries.set(key, {title:link.querySelector("h3").textContent, label:link.querySelector(".overline").textContent, image:link.querySelector("img").getAttribute("src")});
+    entries.set(key, {title:link.querySelector("h3").textContent, label:link.querySelector(".overline").textContent, series:"serie-berin", isComic:true, image:link.querySelector("img").getAttribute("src")});
     const wrapper = document.createElement("article");
     wrapper.className = "comic-card";
     link.replaceWith(wrapper);
     wrapper.append(link, saveButton(key));
   });
+  for (const show of catalog.series.filter(s => s.comic && !s.comic.path.startsWith("#"))) {
+    entries.set("hq-" + show.id, {title:show.title, series:show.id, isComic:true, href:show.comic.path, label:"HQ · " + show.comic.episodes + " capítulos", image:show.cover + "-320.webp"});
+  }
   document.querySelectorAll(".video-card").forEach(card => card.append(saveButton(card.querySelector("a").hash.slice(1))));
 
   function saveButton(key) {
@@ -56,12 +58,14 @@
   });
   const valid = key => Number.isFinite(watched[key]?.time) && watched[key].time >= 2 && watched[key].duration > watched[key].time;
   function remaining(key) { return Math.max(1, Math.ceil((watched[key].duration - watched[key].time) / 60)) + " min restantes"; }
-  function currentEpisode() {
-    const paused = featuredEpisodes.filter(v => valid(v.id)).sort((a,b) => watched[b.id].updated - watched[a.id].updated)[0];
+  function currentEpisode(seriesId) {
+    const seriesEpisodes = episodes.filter(video => video.series === seriesId);
+    if (!seriesEpisodes.length) return null;
+    const paused = seriesEpisodes.filter(v => valid(v.id)).sort((a,b) => watched[b.id].updated - watched[a.id].updated)[0];
     if (paused) return {video:paused, action:"Continuar episódio " + paused.number, remaining:remaining(paused.id)};
-    const latest = featuredEpisodes.filter(video => completed[video.id]).sort((a,b) => completed[b.id]-completed[a.id])[0];
-    const next = featuredEpisodes.find(video => latest && video.number > latest.number && !completed[video.id]) || featuredEpisodes.find(video => !completed[video.id]);
-    if (!next) return {video:featuredEpisodes[0], action:"Rever desde o início"};
+    const latest = seriesEpisodes.filter(video => completed[video.id]).sort((a,b) => completed[b.id]-completed[a.id])[0];
+    const next = seriesEpisodes.find(video => latest && video.number > latest.number && !completed[video.id]) || seriesEpisodes.find(video => !completed[video.id]);
+    if (!next) return {video:seriesEpisodes[0], action:seriesEpisodes.length === 1 ? "Rever episódio 1" : "Rever desde o início"};
     return {video:next, action:next.number === 1 ? "Começar pelo episódio 1" : "Assistir ao episódio " + next.number};
   }
   function personalGrid(grid, keys, resume = false) {
@@ -71,14 +75,14 @@
       const card = document.createElement("article");
       card.className = "personal-card";
       const link = document.createElement("a");
-      link.href = "#" + key;
+      link.href = item.href || "#" + key;
       const image = new Image();
       image.alt = "";
       image.src = item.image;
       const title = document.createElement("h3");
       title.textContent = item.title;
       const label = document.createElement("small");
-      label.textContent = [item.label, valid(key) ? remaining(key) : (completed[key] ? "Concluído" : "")].filter(Boolean).join(" · ");
+      label.textContent = [item.series && series.get(item.series)?.title, item.label, valid(key) ? remaining(key) : (completed[key] ? "Concluído" : "")].filter(Boolean).join(" · ");
       link.append(image,label,title);
       if (valid(key)) {
         const bar = document.createElement("progress");
@@ -94,7 +98,7 @@
         remove.textContent = "Remover de continuar assistindo";
         remove.onclick = () => {
           delete watched[key];
-          dismissed[key] = lastCompletion();
+          dismissed[key] = lastCompletion(item.series);
           setLocal(watchKey,watched); setLocal(dismissedKey,dismissed);
           showSection(); $("series-title").focus();
         };
@@ -108,7 +112,7 @@
     const query = normalize($("query").value.trim());
     const groups = {shows:[], videos:[], comics:[]};
     for (const [key,item] of entries) {
-      const comic = key.startsWith("episodio-");
+      const comic = item.isComic === true;
       if (comic && !$("include-hqs").checked) continue;
       const text = [item.label, item.title, item.series && series.get(item.series)?.title, item.synopsis].filter(Boolean).join(" ");
       if (!normalize(text).includes(query)) continue;
@@ -130,42 +134,52 @@
   function showSection() {
     const route = location.hash.slice(1);
     if (movies[route]) return;
-    const active = views.includes(route) ? route : "minisserie";
+    const active = route.startsWith("episodios/") ? "episodios" : views.includes(route) ? route : "minisserie";
+    const show = series.get(active);
+    const availableSeries = show?.available;
     const back = $(active).querySelector(".catalog-back");
     if (back) {
       const origin = history.state?.seriesOrigin || "#minisserie";
       back.href = origin;
-      back.textContent = ({"#busca":"← Voltar à busca","#lista":"← Voltar à minha lista"})[origin] || "← Catálogo de séries";
+      back.textContent = origin.startsWith("#episodios") ? "← Voltar aos episódios" : ({"#busca":"← Voltar à busca","#lista":"← Voltar à minha lista"})[origin] || "← Catálogo de séries";
     }
-    document.title = (series.get(active)?.title || "Séries de Guilenor") + " | NetScape";
-    document.body.classList.toggle("home-view", active === "serie-berin");
-    for (const id of views) $(id).hidden = id !== active && !(id === "episodios" && active === "serie-berin");
-    if (active === "serie-berin") {
-      if (!$("feature-art").hasAttribute("src")) {
-        $("feature-mobile").srcset = series.get(active).art.mobile;
-        $("feature-art").src = series.get(active).art.wide;
+    document.title = (show?.title || ({episodios:"Episódios",hqs:"Quadrinhos",lista:"Minha lista",busca:"Busca"})[active] || "Séries de Guilenor") + " | NetScape";
+    document.body.classList.toggle("home-view", !!availableSeries);
+    for (const id of views) $(id).hidden = id !== active && !(id === "episodios" && availableSeries);
+    if (availableSeries) {
+      for (const art of $(active).querySelectorAll("[data-art]")) {
+        if (art.tagName === "SOURCE") art.srcset = art.dataset.art;
+        else if (!art.hasAttribute("src")) art.src = art.dataset.art;
       }
-      const {video,action,remaining} = currentEpisode();
-      $("feature-play").href = "#" + video.id;
-      $("feature-play").textContent = action + (remaining ? " · " + remaining : "");
-      $("video-filter").value = "todos";
+      const {video,action,remaining} = currentEpisode(active);
+      const primary = $(active).querySelector(".feature-play");
+      primary.href = "#" + video.id;
+      primary.textContent = action + (remaining ? " · " + remaining : "");
+      $("all-series-episodes").href = "#episodios/" + active;
+      $("all-series-episodes").textContent = "Ver episódios";
+      for (const id of ["rail-prev","rail-next"]) $(id).hidden = episodes.filter(v => v.series === active).length < 2;
     }
-    if (active === "serie-berin" || active === "episodios") {
-      $("video-filter").dispatchEvent(new Event("change"));
+    if (availableSeries || active === "episodios") {
+      const selected = route.split("/")[1];
+      $("series-filter").value = availableSeries ? active : series.get(selected)?.available ? selected : "todos";
+      $("episode-title").textContent = availableSeries ? "Episódios" : "Episódios por série";
+      filterEpisodes($("series-filter").value === "todos" ? null : $("series-filter").value, availableSeries ? "todos" : $("video-filter").value);
       for (const link of document.querySelectorAll(".video-card .card-link")) {
         const key = link.hash.slice(1);
-        const image = link.querySelector("img");
-        if (!image.hasAttribute("src")) image.src = image.dataset.src;
         link.querySelector(".watch-state").textContent = valid(key) ? remaining(key) : completed[key] ? "✓ Concluído" : "";
       }
     }
     const poster = $(active).querySelector("img[data-poster]");
     if (poster && !poster.hasAttribute("src")) poster.src = poster.dataset.poster + "-520.webp";
     const recent = episodes.filter(v => valid(v.id)).map(v => v.id).sort((a,b) => watched[b].updated - watched[a].updated);
-    const next = currentEpisode();
-    const onward = !recent.length && next.video.number > 1 && dismissed[next.video.id] !== lastCompletion();
-    $("retomar").hidden = active !== "minisserie" || (!recent.length && !onward);
-    if (!$("retomar").hidden) personalGrid($("retomar").querySelector(".personal-grid"), onward ? [next.video.id] : recent, true);
+    const onward = catalog.series.flatMap(show => {
+      if (recent.some(key => movies[key].series === show.id)) return [];
+      const next = currentEpisode(show.id);
+      return next && next.video.number > 1 && !completed[next.video.id] && dismissed[next.video.id] !== lastCompletion(show.id) ? [next.video.id] : [];
+    });
+    const resume = [...recent,...onward];
+    $("retomar").hidden = active !== "minisserie" || !resume.length;
+    if (!$("retomar").hidden) personalGrid($("retomar").querySelector(".personal-grid"), resume, true);
     if (active === "lista") personalGrid($("lista").querySelector(".personal-grid"),Object.keys(saved).filter(key => entries.has(key)).sort((a,b) => saved[b]-saved[a]));
     $("lista").querySelector(".empty").hidden = !!$("lista").querySelector("article");
     if (active === "busca") updateSearch();
@@ -205,7 +219,13 @@
   });
   $("query").oninput = $("include-hqs").onchange = updateSearch;
   $("clear-search").onclick = () => { $("query").value = ""; $("include-hqs").checked = false; updateSearch(); $("query").focus(); };
-  for (const [id,direction] of [["rail-prev",-1],["rail-next",1]]) $(id).onclick = () => $("episodios").querySelector(".video-grid").scrollBy({left:direction * ($("episodios").querySelector(".video-card").offsetWidth+18),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  $("video-filter").onchange = showSection;
+  $("series-filter").onchange = () => { location.hash = "#episodios" + ($("series-filter").value === "todos" ? "" : "/" + $("series-filter").value); };
+  for (const [id,direction] of [["rail-prev",-1],["rail-next",1]]) $(id).onclick = () => {
+    const grid = $("episodios").querySelector(".episode-group:not([hidden]) [data-video-section]");
+    const card = grid?.querySelector(".video-card:not([hidden])");
+    if (card) grid.scrollBy({left:direction * (card.offsetWidth+18),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  };
   const connection = () => { $("offline-note").hidden = navigator.onLine; };
   addEventListener("online",connection); addEventListener("offline",connection); connection();
   document.querySelector(".skip").onclick = event => { event.preventDefault(); $("main-content").focus(); };
