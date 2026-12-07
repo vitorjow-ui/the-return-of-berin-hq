@@ -9,6 +9,10 @@ origins = "video-berin-origens-episodio-01"
 second = "video-berin-origens-episodio-02"
 third = "video-berin-origens-episodio-03"
 series = "serie-berin-origens"
+catalog = json.loads((Path(__file__).resolve().parents[1] / "catalogo.json").read_text())
+origins_videos = sorted((v for v in catalog["videos"] if v["series"] == series and v.get("number")), key=lambda v: v["number"])
+origins_count = len(origins_videos)
+latest_origins = origins_videos[-1]["id"]
 reviews = {}
 requests = []
 
@@ -37,12 +41,12 @@ with sync_playwright() as p:
     page.route("**/*.mp4*", lambda route: route.abort())
     page.goto(base + "#episodios")
     expect(page.locator(".episode-group:visible")).to_have_count(2)
-    expect(page.locator(".video-card:visible")).to_have_count(9)
+    expect(page.locator(".video-card:visible")).to_have_count(6 + origins_count)
     expect(page.locator(".series-extras:visible")).to_have_count(0)
     assert page.locator('.episode-group[data-series="serie-berin"] [data-kind="episodio"] .card-link').evaluate_all("links => links.map(a => a.hash)") == [f"#video-episodio-{n}" for n in range(1,7)]
     page.locator("#series-filter").select_option(series)
     expect(page).to_have_url(base + "#episodios/" + series)
-    expect(page.locator(".video-card:visible")).to_have_count(3)
+    expect(page.locator(".video-card:visible")).to_have_count(origins_count)
     page.locator("#video-filter").select_option("trailer")
     expect(page.locator("#episode-empty")).to_be_visible()
     expect(page.locator(".video-card:visible")).to_have_count(0)
@@ -51,12 +55,12 @@ with sync_playwright() as p:
     page.locator("#video-filter").select_option("todos")
     expect(page.locator(".video-card:visible")).to_have_count(8)
     page.locator("#series-filter").select_option("todos")
-    expect(page.locator(".video-card:visible")).to_have_count(11)
+    expect(page.locator(".video-card:visible")).to_have_count(8 + origins_count)
 
     page.goto(base + "#" + series)
     expect(page.locator("#" + series)).to_have_class("billboard")
-    expect(page.locator(".video-card:visible")).to_have_count(3)
-    expect(page.locator("#" + series + " .feature-meta")).to_contain_text("3 episódios em vídeo")
+    expect(page.locator(".video-card:visible")).to_have_count(origins_count)
+    expect(page.locator("#" + series + " .feature-meta")).to_contain_text(f"{origins_count} episódios em vídeo")
     expect(page.locator("#" + series + ' a[href="#trailer"]')).to_have_count(0)
     expect(page.locator("#all-series-episodes")).to_have_attribute("href", "#episodios/" + series)
     page.get_by_role("button", name="Detalhes de O Incêndio de Lumbridge").click()
@@ -86,6 +90,12 @@ with sync_playwright() as p:
     expect(page.locator("#screen-title")).to_have_text("O Mago e o Arqueiro")
     expect(page.locator("#review-comment")).to_have_value("")
     expect(page.locator("#embedded-captions")).to_be_visible()
+    for episode in origins_videos[3:]:
+        page.locator("#player").dispatch_event("ended")
+        expect(page.locator("#next-video")).to_have_attribute("href", "#" + episode["id"])
+        page.locator("#next-video").click()
+        expect(page.locator("#screen-title")).to_have_text(episode["title"])
+        expect(page.locator("#embedded-captions")).to_be_visible()
     page.locator("#player").dispatch_event("ended")
     expect(page.locator("#up-next")).to_be_hidden()
     expect(page.locator("#back-series")).to_be_visible()
@@ -98,7 +108,7 @@ with sync_playwright() as p:
     expect(page.locator("#info-hq")).to_have_attribute("href", "hq-origens/#ep-10")
     page.locator("#info-close").click()
     page.goto(base + "#minisserie")
-    expect(page.locator(".home-releases a[href='#" + third + "']")).to_be_visible()
+    expect(page.locator(".home-releases a[href='#" + latest_origins + "']")).to_be_visible()
 
     page.goto(base + "#video-episodio-1")
     expect(page.locator("#review-fields")).to_be_enabled()
@@ -140,7 +150,7 @@ with sync_playwright() as p:
     assert any("The Berin Origens" in label for label in labels)
     page.locator("#query").fill("Berin Origens")
     expect(page.locator('#found-series a[href="#serie-berin-origens"]')).to_be_visible()
-    expect(page.locator("#busca > .personal-grid > article")).to_have_count(3)
+    expect(page.locator("#busca > .personal-grid > article")).to_have_count(origins_count)
     page.locator("#include-hqs").check()
     expect(page.locator('#found-comics a[href="#hqs/serie-berin-origens"]')).to_be_visible()
     page.locator(f'#busca .save-item[data-save="{origins}"]').click()

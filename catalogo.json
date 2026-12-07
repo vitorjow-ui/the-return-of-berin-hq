@@ -614,6 +614,123 @@
       "reviewKey": "berin-origens-episodio-03",
       "hqUrl": "hq-origens/#ep-10",
       "captionsEmbedded": true
+    },
+    {
+      "title": "O Caos se Aproxima",
+      "label": "Episódio 04",
+      "poster": "berin-origens-episodio-04",
+      "path": "video/berin-origens-episodio-04/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-04/berin-origens-episodio-04.mp4",
+      "id": "video-berin-origens-episodio-04",
+      "series": "serie-berin-origens",
+      "duration": "6min55s",
+      "synopsis": "Enquanto Persas procura o Atirador das Sombras, Inktay coloca o plano de Agrith em prática com uma visita para tomar chá.",
+      "number": 4,
+      "chapters": [
+        {
+          "title": "O Caos se Aproxima · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "O preço do Atirador",
+          "start": 120.625
+        },
+        {
+          "title": "O Caos se Aproxima · Parte 2",
+          "start": 200.792
+        },
+        {
+          "title": "O reflexo no espelho",
+          "start": 254.833
+        },
+        {
+          "title": "A confissão de Inktay",
+          "start": 298.25
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-04",
+      "hqUrl": "hq-origens/#ep-12",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "Flechas da Enganação",
+      "label": "Episódio 05",
+      "poster": "berin-origens-episodio-05",
+      "path": "video/berin-origens-episodio-05/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-05/berin-origens-episodio-05.mp4",
+      "id": "video-berin-origens-episodio-05",
+      "series": "serie-berin-origens",
+      "duration": "5min57s",
+      "synopsis": "Aline Mel intercepta Persas no bosque. A mensagem que ela manda ao mercenário muda o rumo da conspiração.",
+      "number": 5,
+      "chapters": [
+        {
+          "title": "Flechas da Enganação · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "O recado para Dark Jow Jws",
+          "start": 129.083
+        },
+        {
+          "title": "Flechas da Enganação · Parte 2",
+          "start": 171.708
+        },
+        {
+          "title": "A visita no covil",
+          "start": 267.333
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-05",
+      "hqUrl": "hq-origens/#ep-14",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "A Guerra pelo Equilíbrio",
+      "label": "Episódio 06",
+      "poster": "berin-origens-episodio-06",
+      "path": "video/berin-origens-episodio-06/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-06/berin-origens-episodio-06.mp4",
+      "id": "video-berin-origens-episodio-06",
+      "series": "serie-berin-origens",
+      "duration": "6min00s",
+      "synopsis": "Agrith e Dark Jow Jws chegam a Taverley. Victorfamari precisa defender o vilarejo e honrar o último pedido de seu mentor.",
+      "number": 6,
+      "chapters": [
+        {
+          "title": "A Guerra pelo Equilíbrio · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "O desafio entre irmãos",
+          "start": 93.583
+        },
+        {
+          "title": "As últimas palavras do Xamã",
+          "start": 138.0
+        },
+        {
+          "title": "A Guerra pelo Equilíbrio · Parte 2",
+          "start": 169.458
+        },
+        {
+          "title": "A barreira de Guthix",
+          "start": 236.25
+        },
+        {
+          "title": "O novo aprendiz",
+          "start": 305.667
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-06",
+      "hqUrl": "hq-origens/#ep-16",
+      "captionsEmbedded": true
     }
   ]
 }
