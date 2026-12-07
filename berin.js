@@ -124,8 +124,7 @@ async function loadStream(url, session, preferMse) {
 }
 function showMediaError() {
   if (!playingKey || !screenDialog.open) return;
-  $("retry-video").textContent = needsEpisode6Recovery() && !alternatePlayer && navigator.onLine ?
-    "Tentar outro modo de reprodução" : "Tentar novamente";
+  $("retry-video").textContent = "Tentar novamente";
   $("player-error").textContent = navigator.onLine ? "Não foi possível carregar o vídeo. Sua posição foi guardada." : "Você está offline. Reconecte para continuar de onde parou.";
   $("next-loading").hidden = true;
   $("player-error").hidden = $("retry-video").hidden = false;
@@ -139,7 +138,7 @@ player.addEventListener("play", () => {
     if (session !== mediaSession || player.paused || player.readyState >= 3) return;
     showMediaError();
     if (navigator.onLine) $("player-error").textContent =
-      "O vídeo está demorando para começar. Você pode tentar novamente ou baixar o MP4.";
+      "O vídeo está demorando para começar. Você pode trocar o modo de reprodução abaixo.";
   }, 15000);
 });
 player.addEventListener("playing", () => {
@@ -149,7 +148,10 @@ player.addEventListener("playing", () => {
 });
 player.addEventListener("pause", clearStartupTimer);
 addEventListener("offline", showMediaError);
-$("retry-video").onclick = () => showMovie(playingKey, true);
+$("retry-video").onclick = () => showMovie(playingKey, true, false, alternatePlayer);
+$("switch-ep6-source").onclick = () => {
+  if (needsEpisode6Recovery()) showMovie(playingKey, true, false, !alternatePlayer);
+};
 $("auto-next").checked = preferences.autoNext !== false;
 $("auto-next").onchange = event => {
   preferences.autoNext = event.target.checked;
@@ -206,7 +208,7 @@ player.textTracks.addEventListener("change", () => {
   $("caption-choice").checked = preferences.captions;
   setLocal(preferencesKey, preferences);
 });
-function showMovie(key, retry = false, advancing = false) {
+function showMovie(key, retry = false, advancing = false, useAlternate = false) {
   if (!key || (!retry && screenDialog.open && playingKey === key)) return;
   const movie = movies[key];
   if (!screenDialog.open && !history.state?.player) returnHash = "#" + movie.series;
@@ -262,10 +264,17 @@ function showMovie(key, retry = false, advancing = false) {
   direct.hidden = Boolean(movie.stream && !movie.download);
   direct.href = movie.download || url;
   direct.textContent = movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
+  const mp4ModeAvailable = needsEpisode6Recovery() && Boolean(movie.download);
+  alternatePlayer = mp4ModeAvailable && useAlternate;
+  const switchSource = $("switch-ep6-source");
+  switchSource.hidden = !mp4ModeAvailable;
+  switchSource.textContent = alternatePlayer ? "Reproduzir em MP4" : "Trocar para streaming";
   if (!screenDialog.open) screenDialog.showModal();
   if (!navigator.onLine) { showMediaError(); return; }
-  if (movie.stream) {
-    alternatePlayer = retry && needsEpisode6Recovery();
+  if (mp4ModeAvailable && !alternatePlayer) {
+    player.src = movie.download;
+    tryPlay();
+  } else if (movie.stream) {
     if (alternatePlayer) player.disableRemotePlayback = true;
     loadStream(url, mediaSession, alternatePlayer || special || movie.preferMse);
   } else {
