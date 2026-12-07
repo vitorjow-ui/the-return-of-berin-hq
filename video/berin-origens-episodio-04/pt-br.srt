@@ -1,0 +1,483 @@
+1
+00:00:03,083 --> 00:00:06,958
+Narrador: Enquanto os eventos em Taverley
+começam a se desenrolar,
+
+2
+00:00:06,958 --> 00:00:10,292
+Narrador: Persas Ghost, o aprendiz do feiticeiro Agrith Naar,
+
+3
+00:00:10,292 --> 00:00:14,083
+Narrador: parte em jornada para encontrar
+o irmão de Victorfamari.
+
+4
+00:00:14,375 --> 00:00:18,875
+Narrador: Por dias, ele viaja por estradas, florestas e vilarejos,
+
+5
+00:00:18,875 --> 00:00:21,750
+Narrador: seguindo o rastro de violência
+deixado pelo mercenário.
+
+6
+00:00:21,750 --> 00:00:24,042
+Narrador: Em cada lugar que passa, encontra corpos,
+
+7
+00:00:24,042 --> 00:00:27,708
+Narrador: ruínas e pessoas desesperadas
+que sussurram o mesmo nome...
+
+8
+00:00:27,833 --> 00:00:31,667
+Moradores: O Atirador das Sombras... Ele passou por aqui...
+
+9
+00:00:31,667 --> 00:00:36,083
+Moradores: Um caçador de recompensas
+implacável... Ele nunca erra um tiro...
+
+10
+00:00:36,375 --> 00:00:40,375
+Narrador: Por fim, Persas chega a uma
+taverna movimentada e,
+
+11
+00:00:40,375 --> 00:00:43,875
+Narrador: após algumas perguntas discretas,
+encontra o dono do lugar,
+
+12
+00:00:43,875 --> 00:00:47,792
+Narrador: Tordrown, um homem experiente que
+conhece bem o nome do mercenário.
+
+13
+00:00:48,083 --> 00:00:51,792
+Persas Ghost: Estou atrás de um homem.
+Dizem que está hospedado aqui.
+
+14
+00:00:51,792 --> 00:00:55,208
+Persas Ghost: O Atirador das Sombras. Quero falar com ele.
+
+15
+00:00:55,500 --> 00:00:58,875
+Tordrown: O quê?! Você sabe com quem
+está se metendo, rapaz?
+
+16
+00:00:59,167 --> 00:01:02,833
+Tordrown: Esse Atirador das Sombras está
+hospedado aqui esta noite!
+
+17
+00:01:02,833 --> 00:01:05,750
+Tordrown: Mas você devia esquecer
+disso enquanto pode, jovem!
+
+18
+00:01:05,875 --> 00:01:09,792
+Tordrown: Ele é famoso por ser impiedoso e
+por nunca errar nenhum tiro de
+
+19
+00:01:09,792 --> 00:01:12,750
+Tordrown: balestra. E se você tentar contratá-lo,
+
+20
+00:01:12,750 --> 00:01:16,583
+Tordrown: vai precisar de uma fortuna,
+pois ele nunca falha, mas é caro!
+
+21
+00:01:16,708 --> 00:01:21,042
+Tordrown: E se negar a pagar, você vai se
+tornar a próxima vítima da lista dele!
+
+22
+00:01:21,167 --> 00:01:25,542
+Persas Ghost: Não tenho medo, taverneiro. Apenas
+me aponte o quarto e deixe o resto
+
+23
+00:01:25,542 --> 00:01:31,250
+Persas Ghost: comigo. Meu mestre é um mago poderoso
+e nem mesmo esse tal Atirador das
+
+24
+00:01:31,250 --> 00:01:33,792
+Persas Ghost: Sombras teria chances contra ele.
+
+25
+00:01:34,083 --> 00:01:38,417
+Persas Ghost: Fale de uma vez ou sofra as
+consequências de Zamorak.
+
+26
+00:01:38,542 --> 00:01:43,500
+Tordrown: Apenas suba as escadas e entre
+no segundo quarto à esquerda!
+
+27
+00:01:43,500 --> 00:01:49,458
+Tordrown: Mas não diga que não te avisei!
+Boa sorte... Ou devo dizer, boa morte!
+
+28
+00:01:49,750 --> 00:01:53,792
+Narrador: Persas sobe as escadas e
+segue até o quarto indicado.
+
+29
+00:01:53,792 --> 00:01:56,500
+Narrador: Sem hesitar, ele abre a porta...
+
+30
+00:01:56,792 --> 00:01:59,958
+Narrador: ...e encontra o mercenário já o aguardando.
+
+31
+00:02:00,625 --> 00:02:02,583
+Dark Jow Jws: Entre, Persas Ghost.
+
+32
+00:02:02,875 --> 00:02:04,458
+Persas Ghost: Como sabe meu nome?
+
+33
+00:02:04,750 --> 00:02:08,542
+Dark Jow Jws: Eu observo tudo das sombras,
+e estou sabendo de um andarilho curioso
+
+34
+00:02:08,542 --> 00:02:12,167
+Dark Jow Jws: andando por toda Gielinor
+em várias cidades e vilarejos,
+
+35
+00:02:12,167 --> 00:02:16,708
+Dark Jow Jws: sempre atrás, perguntando por um
+mercenário chamado Atirador das Sombras.
+
+36
+00:02:17,000 --> 00:02:21,208
+Dark Jow Jws: Obviamente, chamou minha atenção
+e já te observava há um tempo.
+
+37
+00:02:21,208 --> 00:02:23,125
+Dark Jow Jws: Aguardando o momento certo.
+
+38
+00:02:23,250 --> 00:02:27,042
+Persas Ghost: Isso é uma armadilha? Você hospedou-se
+aqui esta noite me aguardando
+
+39
+00:02:27,042 --> 00:02:29,000
+Persas Ghost: então, Atirador das Sombras?
+
+40
+00:02:29,292 --> 00:02:33,042
+Dark Jow Jws: Exato. E pode me chamar de Dark Jow Jws.
+
+41
+00:02:33,042 --> 00:02:36,208
+Dark Jow Jws: Agora que me encontrou,
+diga-me logo o que desejas,
+
+42
+00:02:36,208 --> 00:02:38,625
+Dark Jow Jws: meu tempo é valioso, literalmente.
+
+43
+00:02:38,917 --> 00:02:41,125
+Persas Ghost: Meu mestre, o grande mago de Zamorak,
+
+44
+00:02:41,125 --> 00:02:45,625
+Persas Ghost: Agrith Naar, precisa de seus esforços
+para invadir Taverley e causar o
+
+45
+00:02:45,625 --> 00:02:46,417
+Persas Ghost: caos.
+
+46
+00:02:46,708 --> 00:02:50,833
+Dark Jow Jws: Taverley...? Hahahaha! Entendo aonde quer chegar.
+
+47
+00:02:50,833 --> 00:02:54,250
+Dark Jow Jws: Agrith foi muito corajoso em te enviar
+até mim com uma proposta tão
+
+48
+00:02:54,250 --> 00:02:55,167
+Dark Jow Jws: infame.
+
+49
+00:02:55,458 --> 00:02:59,875
+Dark Jow Jws: Porém, já conheço o velho
+mago e ele é um bom pagador.
+
+50
+00:03:00,000 --> 00:03:05,417
+Dark Jow Jws: Aceito a proposta, mas o que irei cobrar
+não se paga em moedas de ouro.
+
+51
+00:03:05,542 --> 00:03:09,042
+Persas Ghost: Que assim seja, senhor das sombras Dark Jow Jws.
+
+52
+00:03:09,333 --> 00:03:14,292
+Narrador: E, naquela mesma noite, os dois
+deixam a taverna e seguem juntos pela
+
+53
+00:03:14,292 --> 00:03:16,792
+Narrador: estrada, em direção a Taverley...
+
+54
+00:03:17,083 --> 00:03:20,125
+Narrador: ...onde o caos enfim seria libertado.
+
+55
+00:03:23,250 --> 00:03:28,250
+Narrador: Enquanto Persas Ghost seguia viagem
+com Dark Jow Jws rumo a Taverley,
+
+56
+00:03:28,250 --> 00:03:32,708
+Narrador: no vilarejo, Inktay colocava em
+prática o plano do mago Agrith Naar...
+
+57
+00:03:33,000 --> 00:03:38,250
+Narrador: Naquela tarde, Inktay convida
+Victorfamari para um chá em sua casa.
+
+58
+00:03:38,250 --> 00:03:42,333
+Narrador: Sem que o arqueiro perceba, ele
+serve a bebida com a poção do mago.
+
+59
+00:03:42,458 --> 00:03:45,708
+Victorfamari: Obrigado pelo chá e por ter
+me convidado para visitá-lo,
+
+60
+00:03:45,708 --> 00:03:49,583
+Victorfamari: Inktay. Sei que ficou chateado pelo que falei antes,
+
+61
+00:03:49,583 --> 00:03:53,958
+Victorfamari: mas saiba que eu te considero
+muito e só quero o bem do vilarejo.
+
+62
+00:03:54,250 --> 00:03:58,833
+Victorfamari: O caos não tem lugar onde o
+equilíbrio de Guthix sempre habitou.
+
+63
+00:03:58,958 --> 00:04:03,000
+Inktay: Sem problemas, arqueiro.
+Pensei bem e você tem razão.
+
+64
+00:04:03,000 --> 00:04:05,750
+Inktay: Por isso te convidei pra tomarmos esse chá juntos.
+
+65
+00:04:05,750 --> 00:04:08,917
+Inktay: Vamos brindar pela paz e equilíbrio de Guthix!
+
+66
+00:04:09,208 --> 00:04:14,167
+Narrador: Eles brindam, e Victorfamari bebe
+todo o chá, sem suspeitar de nada.
+
+67
+00:04:14,833 --> 00:04:19,250
+Narrador: Mas naquela noite, em sua casa,
+Victorfamari começa a sentir fortes
+
+68
+00:04:19,250 --> 00:04:22,625
+Narrador: dores no estômago e uma intensa dor de cabeça.
+
+69
+00:04:22,917 --> 00:04:27,042
+Victorfamari: O que está acontecendo comigo...?
+Será que foi aquele chá que tomei?
+
+70
+00:04:27,333 --> 00:04:31,167
+Narrador: Ele tenta se levantar da cama,
+mas a tontura o derruba,
+
+71
+00:04:31,167 --> 00:04:34,000
+Narrador: e ele desmaia, perdendo os sentidos.
+
+72
+00:04:34,292 --> 00:04:38,583
+Narrador: No dia seguinte, Victorfamari acorda atordoado e,
+
+73
+00:04:38,583 --> 00:04:42,583
+Narrador: ao se olhar no espelho, leva um
+choque ao ver sua nova aparência...
+
+74
+00:04:42,708 --> 00:04:46,500
+Victorfamari: O que diabos aconteceu comigo??? Virei garota???!
+
+75
+00:04:46,792 --> 00:04:52,000
+Narrador: Furioso, ele vai até a casa de
+Inktay e bate na porta com força.
+
+76
+00:04:52,292 --> 00:04:57,583
+Victorfamari: Abre essa merda logo, o que você fez
+comigo, seu moleque do inferno?!
+
+77
+00:04:58,250 --> 00:05:00,208
+Inktay: Te conheço, minha senhora?
+
+78
+00:05:00,500 --> 00:05:03,458
+Victorfamari: Senhora não, senhorita! Digo, cale a boca,
+
+79
+00:05:03,458 --> 00:05:07,375
+Victorfamari: Inktay! Sou eu, o arqueiro Victorfamari!
+
+80
+00:05:07,667 --> 00:05:12,000
+Victorfamari: Fiquei sentindo um monte de coisa
+estranha ontem depois do chá e acordei
+
+81
+00:05:12,000 --> 00:05:15,417
+Victorfamari: com essa aparência! Que diabos tinha naquele chá?
+
+82
+00:05:15,542 --> 00:05:20,792
+Victorfamari: Chega de joguinhos, moleque! Me
+fala o que você fez comigo e por quê!
+
+83
+00:05:20,792 --> 00:05:24,333
+Victorfamari: Desembucha ou Guthix vai
+perder o equilíbrio agora mesmo!
+
+84
+00:05:24,458 --> 00:05:30,042
+Inktay: ME DESCULPA! FOI TUDO MINHA CULPA!
+Fui atrás do mago negro e ele me deu
+
+85
+00:05:30,042 --> 00:05:33,958
+Inktay: essa poção pra te entregar! Fiquei
+com medo de desobedecer e ele me
+
+86
+00:05:33,958 --> 00:05:35,917
+Inktay: transformar num sapo!
+
+87
+00:05:36,208 --> 00:05:40,667
+Victorfamari: E no lugar você me transformou
+numa donzela! Seu pirralho lazarento!
+
+88
+00:05:40,958 --> 00:05:43,583
+Inktay: Me perdoa, por favor, senhor arqueiro,
+
+89
+00:05:43,583 --> 00:05:48,750
+Inktay: ou senhora, desculpa! Ele disse que
+é temporário pra ganhar tempo!
+
+90
+00:05:49,042 --> 00:05:52,458
+Victorfamari: Tempo do quê? O que vocês estão tramando?
+
+91
+00:05:52,750 --> 00:05:56,208
+Inktay: Ele mandou o aprendiz dele, tal de Persas Ghost,
+
+92
+00:05:56,208 --> 00:05:59,583
+Inktay: atrás do seu irmão pra trazer o caos pro vilarejo.
+
+93
+00:05:59,583 --> 00:06:04,417
+Inktay: E então ele poder nos salvar da
+ignorância de Guthix e nos ensinar a
+
+94
+00:06:04,417 --> 00:06:05,917
+Inktay: progredir pelo caos.
+
+95
+00:06:06,208 --> 00:06:10,375
+Victorfamari: Seu idiota! Meu irmão foi
+expulso daqui por um motivo,
+
+96
+00:06:10,375 --> 00:06:13,458
+Victorfamari: e agora se ele voltar nossa
+vida de paz será arruinada,
+
+97
+00:06:13,458 --> 00:06:16,375
+Victorfamari: seu idiota! Você vai nos arruinar!
+
+98
+00:06:16,667 --> 00:06:22,667
+Inktay: Me perdoa... Eu fiz sem pensar!
+O Jsls estava fazendo tanto drama e o
+
+99
+00:06:22,667 --> 00:06:26,792
+Inktay: mago parecia convincente...
+Achei que ia fazer o bem pro vilarejo!
+
+100
+00:06:27,083 --> 00:06:31,333
+Victorfamari: Você acaba de nos condenar...
+mas agora que já me ferrou,
+
+101
+00:06:31,333 --> 00:06:36,292
+Victorfamari: tenho um plano pra fazer esse
+feitiço se voltar contra o feiticeiro...
+
+102
+00:06:36,583 --> 00:06:39,583
+Inktay: O que quer dizer com isso, senhor?
+
+103
+00:06:39,875 --> 00:06:44,375
+Victorfamari: Vamos correndo encontrar esse tal
+Persas antes que ele chegue aqui com
+
+104
+00:06:44,375 --> 00:06:49,583
+Victorfamari: meu irmão. Te explico no caminho,
+e por enquanto me chame apenas de
+
+105
+00:06:49,583 --> 00:06:51,125
+Victorfamari: Aline Mel.
+
