@@ -264,16 +264,15 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   direct.hidden = Boolean(movie.stream && !movie.download);
   direct.href = movie.download || url;
   direct.textContent = movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
-  const mp4ModeAvailable = needsEpisode6Recovery() && Boolean(movie.download);
-  alternatePlayer = mp4ModeAvailable && useAlternate;
+  const compatibilityModeAvailable = needsEpisode6Recovery();
+  alternatePlayer = compatibilityModeAvailable && useAlternate;
   const switchSource = $("switch-ep6-source");
-  switchSource.hidden = !mp4ModeAvailable;
-  switchSource.textContent = alternatePlayer ? "Reproduzir em MP4" : "Trocar para streaming";
+  switchSource.hidden = !compatibilityModeAvailable;
+  switchSource.textContent = alternatePlayer ? "Usar versão compatível para iPhone" : "Trocar para vídeo original (1080p)";
   if (!screenDialog.open) screenDialog.showModal();
   if (!navigator.onLine) { showMediaError(); return; }
-  if (mp4ModeAvailable && !alternatePlayer) {
-    player.src = movie.download;
-    tryPlay();
+  if (compatibilityModeAvailable && !alternatePlayer) {
+    loadStream(mediaRoot + "video/episodio-6-iphone/index.m3u8", mediaSession, false);
   } else if (movie.stream) {
     if (alternatePlayer) player.disableRemotePlayback = true;
     loadStream(url, mediaSession, alternatePlayer || special || movie.preferMse);
