@@ -53,6 +53,8 @@ let playingKey,
   countdown,
   hls,
   mediaSession = 0,
+  startupTimer,
+  alternatePlayer = false,
   returnHash = "#serie-berin",
   opener;
 function stopCountdown() {
@@ -66,7 +68,16 @@ function hideUpNext() {
   stopCountdown();
   upNext.hidden = true;
 }
+const isApplePhone = /iPhone|iPod/.test(navigator.userAgent);
+const needsEpisode6Recovery = () => isApplePhone && playingKey === "video-episodio-6";
+function clearStartupTimer() {
+  clearTimeout(startupTimer);
+  startupTimer = undefined;
+}
 function resetMedia() {
+  clearStartupTimer();
+  if (alternatePlayer) player.disableRemotePlayback = false;
+  alternatePlayer = false;
   mediaSession += 1;
   player.pause();
   hls?.destroy();
@@ -81,6 +92,7 @@ function tryPlay() {
 async function loadStream(url, session, preferMse) {
   const playNative = () => {
     if (!player.canPlayType("application/vnd.apple.mpegurl")) return false;
+    if (alternatePlayer) player.disableRemotePlayback = false;
     player.src = url;
     tryPlay();
     return true;
@@ -94,9 +106,14 @@ async function loadStream(url, session, preferMse) {
     const { default: Hls } = await import("./assets/hls-1.6.15.min.js");
     if (session !== mediaSession) return;
     if (!Hls.isSupported()) return fallbackToNative();
-    hls = new Hls();
-    hls.on(Hls.Events.ERROR, (_, event) => {
-      if (event.fatal) showError();
+    const instance = hls = new Hls();
+    instance.on(Hls.Events.ERROR, (_, event) => {
+      if (!event.fatal || session !== mediaSession || instance !== hls) return;
+      if (alternatePlayer && player.readyState < 2) {
+        hls = undefined;
+        instance.destroy();
+        fallbackToNative();
+      } else showError();
     });
     hls.once(Hls.Events.MANIFEST_PARSED, tryPlay);
     hls.loadSource(url);
@@ -107,11 +124,30 @@ async function loadStream(url, session, preferMse) {
 }
 function showMediaError() {
   if (!playingKey || !screenDialog.open) return;
+  $("retry-video").textContent = needsEpisode6Recovery() && !alternatePlayer && navigator.onLine ?
+    "Tentar outro modo de reprodução" : "Tentar novamente";
   $("player-error").textContent = navigator.onLine ? "Não foi possível carregar o vídeo. Sua posição foi guardada." : "Você está offline. Reconecte para continuar de onde parou.";
   $("next-loading").hidden = true;
   $("player-error").hidden = $("retry-video").hidden = false;
 }
-player.addEventListener("error", () => { if (player.error) showMediaError(); });
+player.addEventListener("error", () => { if (player.error) { clearStartupTimer(); showMediaError(); } });
+player.addEventListener("play", () => {
+  if (!needsEpisode6Recovery() || startupTimer !== undefined || (player.currentTime > 0 && player.readyState >= 3)) return;
+  const session = mediaSession;
+  startupTimer = setTimeout(() => {
+    clearStartupTimer();
+    if (session !== mediaSession || player.paused || player.readyState >= 3) return;
+    showMediaError();
+    if (navigator.onLine) $("player-error").textContent =
+      "O vídeo está demorando para começar. Você pode tentar novamente ou baixar o MP4.";
+  }, 15000);
+});
+player.addEventListener("playing", () => {
+  if (!needsEpisode6Recovery()) return;
+  clearStartupTimer();
+  $("player-error").hidden = $("retry-video").hidden = true;
+});
+player.addEventListener("pause", clearStartupTimer);
 addEventListener("offline", showMediaError);
 $("retry-video").onclick = () => showMovie(playingKey, true);
 $("auto-next").checked = preferences.autoNext !== false;
@@ -229,7 +265,9 @@ function showMovie(key, retry = false, advancing = false) {
   if (!screenDialog.open) screenDialog.showModal();
   if (!navigator.onLine) { showMediaError(); return; }
   if (movie.stream) {
-    loadStream(url, mediaSession, special || movie.preferMse);
+    alternatePlayer = retry && needsEpisode6Recovery();
+    if (alternatePlayer) player.disableRemotePlayback = true;
+    loadStream(url, mediaSession, alternatePlayer || special || movie.preferMse);
   } else {
     player.src = url;
     tryPlay();
