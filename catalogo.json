@@ -731,6 +731,127 @@
       "reviewKey": "berin-origens-episodio-06",
       "hqUrl": "hq-origens/#ep-16",
       "captionsEmbedded": true
+    },
+    {
+      "title": "Sussurros de Zaros",
+      "label": "Episódio 07",
+      "poster": "berin-origens-episodio-07",
+      "path": "video/berin-origens-episodio-07/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-07/berin-origens-episodio-07.mp4",
+      "id": "video-berin-origens-episodio-07",
+      "series": "serie-berin-origens",
+      "duration": "6min15s",
+      "synopsis": "Persas Ghost procura abrigo nas Terras Selvagens. Em seu covil, Agrith recebe uma proposta de quem conhece seu passado.",
+      "number": 7,
+      "chapters": [
+        {
+          "title": "Sussurros de Zaros · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "O ritual de Agrith",
+          "start": 74.0
+        },
+        {
+          "title": "O Senhor Vazio",
+          "start": 141.083
+        },
+        {
+          "title": "Sussurros de Zaros · Parte 2",
+          "start": 212.417
+        },
+        {
+          "title": "A juventude do emissário",
+          "start": 290.083
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-07",
+      "hqUrl": "hq-origens/#ep-18",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "O Inimigo do meu Inimigo...",
+      "label": "Episódio 08",
+      "poster": "berin-origens-episodio-08",
+      "path": "video/berin-origens-episodio-08/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-08/berin-origens-episodio-08.mp4",
+      "id": "video-berin-origens-episodio-08",
+      "series": "serie-berin-origens",
+      "duration": "7min11s",
+      "synopsis": "Berin planeja escapar da prisão de Fronteiriça. Um encontro inesperado o leva ao esconderijo dos 90 Ladrões.",
+      "number": 8,
+      "chapters": [
+        {
+          "title": "O Inimigo do meu Inimigo... · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "A escola da prisão",
+          "start": 60.292
+        },
+        {
+          "title": "A fuga de Fronteiriça",
+          "start": 106.5
+        },
+        {
+          "title": "O Inimigo do meu Inimigo... · Parte 2",
+          "start": 199.667
+        },
+        {
+          "title": "Os 90 Ladrões",
+          "start": 325.083
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-08",
+      "hqUrl": "hq-origens/#ep-20",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "A Guerra dos Clãs",
+      "label": "Episódio 09",
+      "poster": "berin-origens-episodio-09",
+      "path": "video/berin-origens-episodio-09/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-09/berin-origens-episodio-09.mp4",
+      "id": "video-berin-origens-episodio-09",
+      "series": "serie-berin-origens",
+      "duration": "6min13s",
+      "synopsis": "Berin e Demaisberoh conduzem os 90 Ladrões a Varrock. Um traidor leva o plano ao Rei Roald.",
+      "number": 9,
+      "chapters": [
+        {
+          "title": "A Guerra dos Clãs · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "O traidor",
+          "start": 61.917
+        },
+        {
+          "title": "Os clãs de Varrock",
+          "start": 106.167
+        },
+        {
+          "title": "A Guerra dos Clãs · Parte 2",
+          "start": 207.958
+        },
+        {
+          "title": "A armadilha",
+          "start": 257.958
+        },
+        {
+          "title": "O destino dos 90 Ladrões",
+          "start": 319.25
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-09",
+      "hqUrl": "hq-origens/#ep-22",
+      "captionsEmbedded": true
     }
   ]
 }
