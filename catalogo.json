@@ -1029,6 +1029,119 @@
       "reviewKey": "berin-origens-episodio-12",
       "hqUrl": "hq-origens/#ep-29",
       "captionsEmbedded": true
+    },
+    {
+      "title": "Berimbal Mlk",
+      "label": "Episódio 13",
+      "poster": "berin-origens-episodio-13",
+      "path": "video/berin-origens-episodio-13/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/44a0e9cf81ec416c2ab505b67fcbad0ae5205f84/video/berin-origens-episodio-13/berin-origens-episodio-13.mp4",
+      "id": "video-berin-origens-episodio-13",
+      "series": "serie-berin-origens",
+      "duration": "2min13s",
+      "synopsis": "Anos depois da guerra de Varrock, a fama de Berin dá lugar à de Berimbal Mlk. Ao lado de Lana Thinker, ele constrói um império das sombras e conquista inimigos em toda Gielinor.",
+      "number": 13,
+      "chapters": [
+        {
+          "title": "Berimbal Mlk",
+          "start": 0.0
+        },
+        {
+          "title": "O império das sombras",
+          "start": 44.667
+        },
+        {
+          "title": "A lembrança de Berin",
+          "start": 95.083
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-13",
+      "hqUrl": "hq-origens/#ep-31",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "A Guilda do Comércio",
+      "label": "Episódio 14",
+      "poster": "berin-origens-episodio-14",
+      "path": "video/berin-origens-episodio-14/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/44a0e9cf81ec416c2ab505b67fcbad0ae5205f84/video/berin-origens-episodio-14/berin-origens-episodio-14.mp4",
+      "id": "video-berin-origens-episodio-14",
+      "series": "serie-berin-origens",
+      "duration": "4min42s",
+      "synopsis": "Ramonzinho, líder da Guilda do Comércio, prepara uma armadilha para Berimbal Mlk. A disputa pela fortuna da guilda é decidida no Jogo das Flores.",
+      "number": 14,
+      "chapters": [
+        {
+          "title": "Parte 1 – A proposta de Ramonzinho",
+          "start": 0.0
+        },
+        {
+          "title": "O convite",
+          "start": 93.083
+        },
+        {
+          "title": "Parte 2 – O Jogo das Flores",
+          "start": 133.917
+        },
+        {
+          "title": "A revelação",
+          "start": 216.042
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-14",
+      "hqUrl": "hq-origens/#ep-32",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "O Roubo Final",
+      "label": "Episódio 15",
+      "poster": "berin-origens-episodio-15",
+      "path": "video/berin-origens-episodio-15/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/44a0e9cf81ec416c2ab505b67fcbad0ae5205f84/video/berin-origens-episodio-15/berin-origens-episodio-15.mp4",
+      "id": "video-berin-origens-episodio-15",
+      "series": "serie-berin-origens",
+      "duration": "14min14s",
+      "synopsis": "Lana Thinker e Jordhanmk bolam um plano para deter Berimbal Mlk. A promessa da Orbe dos Deuses conduz todos ao Labirinto de Lava. Inclui o epílogo e a cartela de encerramento da HQ.",
+      "number": 15,
+      "chapters": [
+        {
+          "title": "Parte 1 – O Roubo Final",
+          "start": 0.0
+        },
+        {
+          "title": "Parte 2 – O Oráculo",
+          "start": 130.625
+        },
+        {
+          "title": "Parte 3 – A armadilha",
+          "start": 272.917
+        },
+        {
+          "title": "Parte 4 – A Orbe dos Deuses",
+          "start": 438.167
+        },
+        {
+          "title": "Parte 5 – O Labirinto de Lava",
+          "start": 582.5
+        },
+        {
+          "title": "Epílogo",
+          "start": 698.417
+        },
+        {
+          "title": "Encerramento",
+          "start": 783.833
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-15",
+      "hqUrl": "hq-origens/#ep-34",
+      "captionsEmbedded": true
     }
   ]
 }
