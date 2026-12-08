@@ -868,10 +868,10 @@
     {
       "title": "CC HA",
       "label": "Episódio 10",
-      "poster": "berin-origens-episodio-10",
-      "path": "video/berin-origens-episodio-10/index.m3u8?v=arte-recriada-1",
+      "poster": "berin-origens-episodio-10-cenas-hd-1",
+      "path": "video/berin-origens-episodio-10/index.m3u8?v=cenas-hd-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/8f456c5ba709f82e68ed26a3d5d50567ca6a8cf1/video/berin-origens-episodio-10/berin-origens-episodio-10.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/75ed60bb6c7e52cbed047e0758ebdabc1d58959b/video/berin-origens-episodio-10/berin-origens-episodio-10.mp4",
       "id": "video-berin-origens-episodio-10",
       "series": "serie-berin-origens",
       "duration": "7min00s",
