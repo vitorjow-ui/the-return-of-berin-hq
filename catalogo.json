@@ -466,9 +466,9 @@
       "title": "O Incêndio de Lumbridge",
       "label": "Episódio 01",
       "poster": "berin-origens-episodio-01",
-      "path": "video/berin-origens-episodio-01/index.m3u8",
+      "path": "video/berin-origens-episodio-01/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/aa095191648ad6712a21c9628991ccb266d430f8/video/berin-origens-episodio-01/berin-origens-episodio-01.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/70f7be580375a096b8eaa233d3776eb87bf18e66/video/berin-origens-episodio-01/berin-origens-episodio-01.mp4",
       "id": "video-berin-origens-episodio-01",
       "series": "serie-berin-origens",
       "duration": "3min24s",
@@ -509,12 +509,12 @@
       "title": "O Duque das Sombras",
       "label": "Episódio 02",
       "poster": "berin-origens-episodio-02",
-      "path": "video/berin-origens-episodio-02-revisado/index.m3u8",
+      "path": "video/berin-origens-episodio-02-revisado/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/15d3f1de007c497f7697dc7be2902d6892a4c455/video/berin-origens-episodio-02-revisado/berin-origens-episodio-02-revisado.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/578ba3b73375f71d57edce3fa18a6a114dea69ac/video/berin-origens-episodio-02-revisado/berin-origens-episodio-02-revisado.mp4",
       "id": "video-berin-origens-episodio-02",
       "series": "serie-berin-origens",
-      "duration": "8min39s",
+      "duration": "30min12s",
       "synopsis": "Quando Horácio ganha a confiança de Lumbridge, Berin desconfia das promessas da Guilda dos Comerciantes. Sua busca por provas o leva a Varrock.",
       "number": 2,
       "chapters": [
@@ -523,32 +523,44 @@
           "start": 0.0
         },
         {
-          "title": "Lumbridge se reergue",
-          "start": 62.875
+          "title": "Chegada da Guilda",
+          "start": 129.417
         },
         {
-          "title": "O novo mercado",
-          "start": 137.625
+          "title": "O preço da parceria",
+          "start": 319.375
         },
         {
-          "title": "Guardas e conselho",
-          "start": 236.708
+          "title": "As regras do comércio",
+          "start": 491.25
         },
         {
-          "title": "Os registros",
-          "start": 311.167
+          "title": "O conselho de Lumbridge",
+          "start": 819.458
         },
         {
-          "title": "O mercado de Varrock",
-          "start": 381.5
+          "title": "A proclamação do Duque",
+          "start": 968.5
+        },
+        {
+          "title": "A primeira carta",
+          "start": 1109.0
+        },
+        {
+          "title": "O comércio de Varrock",
+          "start": 1401.25
+        },
+        {
+          "title": "Entrada no castelo",
+          "start": 1568.083
         },
         {
           "title": "O arquivo real",
-          "start": 428.458
+          "start": 1607.208
         },
         {
-          "title": "A prisão",
-          "start": 493.458
+          "title": "A armadilha do Rei Roald",
+          "start": 1695.083
         }
       ],
       "preferMse": true,
@@ -564,9 +576,9 @@
       "title": "O Mago e o Arqueiro",
       "label": "Episódio 03",
       "poster": "berin-origens-episodio-03-revisado",
-      "path": "video/berin-origens-episodio-03-revisado/index.m3u8",
+      "path": "video/berin-origens-episodio-03-revisado/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/b672d8c6e3ad438184e2888973eff4e4d520bce6/video/berin-origens-episodio-03-revisado/berin-origens-episodio-03-revisado.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/1202a28178709076068eaaff199075b9ce6685c0/video/berin-origens-episodio-03-revisado/berin-origens-episodio-03-revisado.mp4",
       "id": "video-berin-origens-episodio-03",
       "series": "serie-berin-origens",
       "duration": "6min33s",
@@ -619,9 +631,9 @@
       "title": "O Caos se Aproxima",
       "label": "Episódio 04",
       "poster": "berin-origens-episodio-04",
-      "path": "video/berin-origens-episodio-04/index.m3u8",
+      "path": "video/berin-origens-episodio-04/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-04/berin-origens-episodio-04.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/cea8174a8925944380bcce8fe4e0b20af379580e/video/berin-origens-episodio-04/berin-origens-episodio-04.mp4",
       "id": "video-berin-origens-episodio-04",
       "series": "serie-berin-origens",
       "duration": "6min55s",
@@ -658,9 +670,9 @@
       "title": "Flechas da Enganação",
       "label": "Episódio 05",
       "poster": "berin-origens-episodio-05",
-      "path": "video/berin-origens-episodio-05/index.m3u8",
+      "path": "video/berin-origens-episodio-05/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-05/berin-origens-episodio-05.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/2679f47b57ab0af95d821c4a5a0207dd9db946d8/video/berin-origens-episodio-05/berin-origens-episodio-05.mp4",
       "id": "video-berin-origens-episodio-05",
       "series": "serie-berin-origens",
       "duration": "5min57s",
@@ -693,9 +705,9 @@
       "title": "A Guerra pelo Equilíbrio",
       "label": "Episódio 06",
       "poster": "berin-origens-episodio-06",
-      "path": "video/berin-origens-episodio-06/index.m3u8",
+      "path": "video/berin-origens-episodio-06/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f03f8c9a8d1a39fd46ef16449252c3d244afdfd2/video/berin-origens-episodio-06/berin-origens-episodio-06.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/0194e509f327bbf077a3ccf17fd98c0fa3d10da2/video/berin-origens-episodio-06/berin-origens-episodio-06.mp4",
       "id": "video-berin-origens-episodio-06",
       "series": "serie-berin-origens",
       "duration": "6min00s",
@@ -736,9 +748,9 @@
       "title": "Sussurros de Zaros",
       "label": "Episódio 07",
       "poster": "berin-origens-episodio-07",
-      "path": "video/berin-origens-episodio-07/index.m3u8",
+      "path": "video/berin-origens-episodio-07/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-07/berin-origens-episodio-07.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/d5ec63c27e49b68f5185e35f47f0cc380b210cdc/video/berin-origens-episodio-07/berin-origens-episodio-07.mp4",
       "id": "video-berin-origens-episodio-07",
       "series": "serie-berin-origens",
       "duration": "6min15s",
@@ -775,9 +787,9 @@
       "title": "O Inimigo do meu Inimigo...",
       "label": "Episódio 08",
       "poster": "berin-origens-episodio-08",
-      "path": "video/berin-origens-episodio-08/index.m3u8",
+      "path": "video/berin-origens-episodio-08/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-08/berin-origens-episodio-08.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/bb083be2c6305ac60a3c407819f49353e8c99161/video/berin-origens-episodio-08/berin-origens-episodio-08.mp4",
       "id": "video-berin-origens-episodio-08",
       "series": "serie-berin-origens",
       "duration": "7min11s",
@@ -814,9 +826,9 @@
       "title": "A Guerra dos Clãs",
       "label": "Episódio 09",
       "poster": "berin-origens-episodio-09",
-      "path": "video/berin-origens-episodio-09/index.m3u8",
+      "path": "video/berin-origens-episodio-09/index.m3u8?v=vozes-oficiais-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/a1f0fd45ac2d9f8578bfcf59e44ace6ad2242dee/video/berin-origens-episodio-09/berin-origens-episodio-09.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/213bd34ff3602bd73ed87480bb9c8502b29ed6be/video/berin-origens-episodio-09/berin-origens-episodio-09.mp4",
       "id": "video-berin-origens-episodio-09",
       "series": "serie-berin-origens",
       "duration": "6min13s",
