@@ -1064,10 +1064,10 @@
     {
       "title": "A Guilda do Comércio",
       "label": "Episódio 14",
-      "poster": "berin-origens-episodio-14",
-      "path": "video/berin-origens-episodio-14/index.m3u8",
+      "poster": "berin-origens-episodio-14-cenas-hd-1",
+      "path": "video/berin-origens-episodio-14/index.m3u8?v=cenas-hd-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/44a0e9cf81ec416c2ab505b67fcbad0ae5205f84/video/berin-origens-episodio-14/berin-origens-episodio-14.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/f1297e956cd07c0b35775cfedb49f42d5bb9b7e0/video/berin-origens-episodio-14/berin-origens-episodio-14.mp4",
       "id": "video-berin-origens-episodio-14",
       "series": "serie-berin-origens",
       "duration": "4min42s",
