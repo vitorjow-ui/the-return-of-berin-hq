@@ -508,10 +508,10 @@
     {
       "title": "O Duque das Sombras",
       "label": "Episódio 02",
-      "poster": "berin-origens-episodio-02",
-      "path": "video/berin-origens-episodio-02-revisado/index.m3u8?v=arte-recriada-1",
+      "poster": "berin-origens-episodio-02-cenas-hd-2",
+      "path": "video/berin-origens-episodio-02-revisado/index.m3u8?v=cenas-hd-2",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/8f456c5ba709f82e68ed26a3d5d50567ca6a8cf1/video/berin-origens-episodio-02-revisado/berin-origens-episodio-02-revisado.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/131cf9d46261437083d769b0dbbbe2c90118db32/video/berin-origens-episodio-02-revisado/berin-origens-episodio-02-revisado.mp4",
       "id": "video-berin-origens-episodio-02",
       "series": "serie-berin-origens",
       "duration": "30min12s",
