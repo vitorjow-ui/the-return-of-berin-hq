@@ -314,6 +314,9 @@ a.series-cover:hover,a.series-cover:focus-visible {border-color:#ccabff}
 #push-later {margin:6px 0 0 5px}
 
 .player-frame {position:relative;background:#000}
+#play-next-bar {display:flex;justify-content:flex-end;padding:10px 16px 0}
+#play-next-now {min-height:44px;gap:10px;justify-content:center}
+@media(max-width:540px) {#play-next-now {width:100%}}
 #up-next {
   position:absolute;
   right:clamp(8px,2.5vw,22px);

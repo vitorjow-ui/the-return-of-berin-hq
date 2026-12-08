@@ -46,6 +46,7 @@ const screenDialog = $("screen");
 const player = $("player");
 const upNext = $("up-next");
 const nextVideo = $("next-video");
+const nextNow = $("play-next-now");
 const nextProgress = $("up-next-progress");
 const cancelNext = $("cancel-next");
 const nextDelay = Number(nextProgress.max) * 1000;
@@ -212,7 +213,7 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   if (!key || (!retry && screenDialog.open && playingKey === key)) return;
   const movie = movies[key];
   if (!screenDialog.open && !history.state?.player) returnHash = "#" + movie.series;
-  const focusTitle = advancing && upNext.contains(document.activeElement);
+  const focusTitle = advancing && (upNext.contains(document.activeElement) || document.activeElement === nextNow);
   hideUpNext();
   window.netLibrary?.savePosition();
   resetMedia();
@@ -250,6 +251,14 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   const special = movie.kind === "especial";
   $("rewind-video").textContent = special ? "Recomeçar especial" : movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
   $("auto-next").closest("label").hidden = !movie.next;
+  $("play-next-bar").hidden = !movie.next;
+  if (movie.next) {
+    nextNow.href = "#" + movie.next;
+    nextNow.setAttribute("aria-label", "Próximo episódio: " + movies[movie.next].title);
+  } else {
+    nextNow.removeAttribute("href");
+    nextNow.removeAttribute("aria-label");
+  }
   $("screen-kind").textContent = movie.label;
   const seriesTitle = catalog.series.find(series => series.id === movie.series).title;
   $("screen-series").textContent = seriesTitle;
@@ -390,7 +399,8 @@ document.addEventListener("click", (event) => {
     if (screenDialog.open) history.replaceState(history.state, "", link.hash);
     else history.pushState({player:true}, "", link.hash);
   }
-  showMovie(key, false, link === nextVideo);
+  if (link === nextNow) screenDialog.scrollTop = 0;
+  showMovie(key, false, link === nextVideo || link === nextNow);
 });
 function updateNav() {
   const hash = location.hash || "#minisserie";
