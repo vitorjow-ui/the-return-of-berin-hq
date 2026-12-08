@@ -124,12 +124,16 @@
   const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\b0+(\d+)/g,"$1");
   function updateSearch() {
     const query = normalize($("query").value.trim());
+    const literal = query.replace(/[.*+?^\${}()|[\]\\]/g,"\\$&");
+    const start = /^\d/.test(query) ? "(?:^|[^0-9])" : "";
+    const end = /\d$/.test(query) ? "(?![0-9])" : "";
+    const pattern = new RegExp(start + literal + end);
     const groups = {shows:[], videos:[], comics:[]};
     for (const [key,item] of entries) {
       const comic = item.isComic === true;
       if (comic && !$("include-hqs").checked) continue;
       const text = [item.label, item.title, item.series && series.get(item.series)?.title, item.synopsis].filter(Boolean).join(" ");
-      if (!normalize(text).includes(query)) continue;
+      if (!pattern.test(normalize(text))) continue;
       groups[series.has(key) ? "shows" : comic ? "comics" : "videos"].push(key);
     }
     const cards = groups.shows.map(key => $("series-grid").querySelector('a[href="#'+key+'"]').cloneNode(true));

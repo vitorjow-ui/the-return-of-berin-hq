@@ -864,6 +864,171 @@
       "reviewKey": "berin-origens-episodio-09",
       "hqUrl": "hq-origens/#ep-22",
       "captionsEmbedded": true
+    },
+    {
+      "title": "CC HA",
+      "label": "Episódio 10",
+      "poster": "berin-origens-episodio-10",
+      "path": "video/berin-origens-episodio-10/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/686812aa56a20bd1501c731111f79077ddd926bd/video/berin-origens-episodio-10/berin-origens-episodio-10.mp4",
+      "id": "video-berin-origens-episodio-10",
+      "series": "serie-berin-origens",
+      "duration": "7min00s",
+      "synopsis": "O Clã CC HA chega a Varrock quando a derrota dos 90 Ladrões parece certa. Mago Ty e VictorFamari entram na guerra e enfrentam um velho inimigo.",
+      "number": 10,
+      "chapters": [
+        {
+          "title": "CC HA · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "A chegada do CC HA",
+          "start": 28.583
+        },
+        {
+          "title": "A batalha no pátio",
+          "start": 81.125
+        },
+        {
+          "title": "A Guerra dos Clãs · Parte 2",
+          "start": 106.25
+        },
+        {
+          "title": "VictorFamari e Dark Jow Jws",
+          "start": 128.083
+        },
+        {
+          "title": "A flecha de Guthix",
+          "start": 215.375
+        },
+        {
+          "title": "A Guerra dos Clãs · Parte 3",
+          "start": 262.583
+        },
+        {
+          "title": "O último confronto",
+          "start": 293.167
+        },
+        {
+          "title": "Os Revenants",
+          "start": 338.917
+        },
+        {
+          "title": "O contra-ataque final",
+          "start": 375.042
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-10",
+      "hqUrl": "hq-origens/#ep-24",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "O Mistério dos Deuses",
+      "label": "Episódio 11",
+      "poster": "berin-origens-episodio-11",
+      "path": "video/berin-origens-episodio-11/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/686812aa56a20bd1501c731111f79077ddd926bd/video/berin-origens-episodio-11/berin-origens-episodio-11.mp4",
+      "id": "video-berin-origens-episodio-11",
+      "series": "serie-berin-origens",
+      "duration": "5min51s",
+      "synopsis": "Os Revenants se dissipam, mas a vitória em Varrock dura pouco. Demaisberoh revela uma dádiva, e Berin conhece Lana Thinker nas ruínas.",
+      "number": 11,
+      "chapters": [
+        {
+          "title": "O Mistério dos Deuses · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "A despedida dos Revenants",
+          "start": 15.542
+        },
+        {
+          "title": "O mistério dos deuses",
+          "start": 65.667
+        },
+        {
+          "title": "A última ameaça",
+          "start": 119.75
+        },
+        {
+          "title": "O Mistério dos Deuses · Parte 2",
+          "start": 152.125
+        },
+        {
+          "title": "A dádiva de Demaisberoh",
+          "start": 188.833
+        },
+        {
+          "title": "A chuva sobre Varrock",
+          "start": 240.667
+        },
+        {
+          "title": "Lana Thinker",
+          "start": 261.25
+        },
+        {
+          "title": "A decisão de Berin",
+          "start": 298.417
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-11",
+      "hqUrl": "hq-origens/#ep-27",
+      "captionsEmbedded": true
+    },
+    {
+      "title": "A Ascensão do Ladrão",
+      "label": "Episódio 12",
+      "poster": "berin-origens-episodio-12",
+      "path": "video/berin-origens-episodio-12/index.m3u8",
+      "stream": true,
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/686812aa56a20bd1501c731111f79077ddd926bd/video/berin-origens-episodio-12/berin-origens-episodio-12.mp4",
+      "id": "video-berin-origens-episodio-12",
+      "series": "serie-berin-origens",
+      "duration": "5min11s",
+      "synopsis": "Ao lado de Lana Thinker, Berin transforma a derrota de Roald em poder. De volta a Lumbridge, ele impõe uma nova ordem ao Duque Horácio.",
+      "number": 12,
+      "chapters": [
+        {
+          "title": "A Ascensão do Ladrão · Parte 1",
+          "start": 0.0
+        },
+        {
+          "title": "A proposta de Lana",
+          "start": 18.5
+        },
+        {
+          "title": "Os novos termos de Roald",
+          "start": 60.292
+        },
+        {
+          "title": "Berin e Lana",
+          "start": 103.875
+        },
+        {
+          "title": "A Queda do Herói · Parte 2",
+          "start": 153.375
+        },
+        {
+          "title": "O retorno a Lumbridge",
+          "start": 174.917
+        },
+        {
+          "title": "Dois governantes a serviço de Berin",
+          "start": 210.792
+        },
+        {
+          "title": "A queda do herói",
+          "start": 256.542
+        }
+      ],
+      "preferMse": true,
+      "reviewKey": "berin-origens-episodio-12",
+      "hqUrl": "hq-origens/#ep-29",
+      "captionsEmbedded": true
     }
   ]
 }
