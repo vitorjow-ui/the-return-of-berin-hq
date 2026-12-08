@@ -1,4 +1,4 @@
-const cacheName = "netscape-premium-45-origens-hd-14";
+const cacheName = "netscape-premium-46-origens-hd-15";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
@@ -16,7 +16,7 @@ self.addEventListener("activate",event => {
     const old = (await caches.keys()).filter(name => name !== cacheName && /^netscape-(premium-|berin-offline-)/.test(name));
     await Promise.all(old.map(name => caches.delete(name)));
     await self.clients.claim();
-    if (cacheName === "netscape-premium-45-origens-hd-14" && old.length) {
+    if (cacheName === "netscape-premium-46-origens-hd-15" && old.length) {
       // Refresh the catalog after an app update without interrupting a player or reader.
       const home = new URL(base);
       for (const client of await self.clients.matchAll({type:"window"})) {

@@ -1099,10 +1099,10 @@
     {
       "title": "O Roubo Final",
       "label": "Episódio 15",
-      "poster": "berin-origens-episodio-15",
-      "path": "video/berin-origens-episodio-15/index.m3u8",
+      "poster": "berin-origens-episodio-15-cenas-hd-1",
+      "path": "video/berin-origens-episodio-15/index.m3u8?v=cenas-hd-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/44a0e9cf81ec416c2ab505b67fcbad0ae5205f84/video/berin-origens-episodio-15/berin-origens-episodio-15.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/55300a0e525c59d033f6faca06b160be0f3fb864/video/berin-origens-episodio-15/berin-origens-episodio-15.mp4",
       "id": "video-berin-origens-episodio-15",
       "series": "serie-berin-origens",
       "duration": "14min14s",
