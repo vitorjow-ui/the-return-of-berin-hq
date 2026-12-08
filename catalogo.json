@@ -927,10 +927,10 @@
     {
       "title": "O Mistério dos Deuses",
       "label": "Episódio 11",
-      "poster": "berin-origens-episodio-11",
-      "path": "video/berin-origens-episodio-11/index.m3u8?v=arte-recriada-1",
+      "poster": "berin-origens-episodio-11-cenas-hd-1",
+      "path": "video/berin-origens-episodio-11/index.m3u8?v=cenas-hd-1",
       "stream": true,
-      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/8f456c5ba709f82e68ed26a3d5d50567ca6a8cf1/video/berin-origens-episodio-11/berin-origens-episodio-11.mp4",
+      "download": "https://raw.githubusercontent.com/vitorjow-ui/the-return-of-berin-hq/740b2207bedc62aabfc31f4b275548e3796cce36/video/berin-origens-episodio-11/berin-origens-episodio-11.mp4",
       "id": "video-berin-origens-episodio-11",
       "series": "serie-berin-origens",
       "duration": "5min51s",
