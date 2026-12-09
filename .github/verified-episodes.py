@@ -10,6 +10,8 @@ site = "https://vitorjow-ui.github.io/the-return-of-berin-hq/"
 
 
 def check(video):
+    if video.get("pushEnabled") is False:
+        return
     number = video.get("number")
     trailer = (video.get("id") == "trailer-the-last-thief" and video.get("kind") == "trailer" and video.get("series") == "serie-last-scape" and video.get("pushId") == "video-episodio-1000")
     if not trailer and (type(number) is not int or number < 1):

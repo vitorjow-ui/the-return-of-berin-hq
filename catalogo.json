@@ -1170,6 +1170,20 @@
       "download": "video/last-scape-01/o-despertar.mp4"
     },
     {
+      "id": "video-episodio-1002",
+      "series": "serie-last-scape",
+      "title": "A Dívida dos Deuses",
+      "label": "Episódio 02",
+      "poster": "live-last-scape-02",
+      "path": "video/last-scape-02/a-divida-dos-deuses.mp4",
+      "number": 2,
+      "duration": "5min38s",
+      "synopsis": "Zaros tem uma proposta para Berin. Mas, quando uma marca reaparece no braço do Mago Ty, o ladrão percebe que o deus do caos não contou tudo. E, nas profundezas do Labirinto de Lava, algo começa a despertar.",
+      "reviews": false,
+      "download": "video/last-scape-02/a-divida-dos-deuses.mp4",
+      "pushEnabled": false
+    },
+    {
       "id": "trailer-the-last-thief",
       "series": "serie-last-scape",
       "title": "Trailer oficial",
