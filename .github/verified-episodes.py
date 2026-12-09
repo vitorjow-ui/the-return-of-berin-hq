@@ -11,16 +11,17 @@ site = "https://vitorjow-ui.github.io/the-return-of-berin-hq/"
 
 def check(video):
     number = video.get("number")
-    if type(number) is not int or number < 1:
+    trailer = (video.get("id") == "trailer-the-last-thief" and video.get("kind") == "trailer" and video.get("series") == "serie-last-scape" and video.get("pushId") == "video-episodio-1000")
+    if not trailer and (type(number) is not int or number < 1):
         return
-    identifiers = {
+    identifiers = {} if trailer else {
         "serie-berin": f"video-episodio-{number}",
         # Use the established wire format for devices still on an older service worker.
         "serie-last-scape": f"video-episodio-{1000 + number}",
         "serie-berin-origens": f"video-berin-origens-episodio-{number:02d}",
     }
-    identifier = identifiers.get(video.get("series"))
-    if not identifier or len(identifier) > 32 or identifier != video.get("id"):
+    identifier = "video-episodio-1000" if trailer else identifiers.get(video.get("series"))
+    if not identifier or len(identifier) > 32 or (not trailer and identifier != video.get("id")):
         return
     path = video["path"]
     if not re.fullmatch(r"video/[a-zA-Z0-9_./-]+\.(mp4|m3u8)(\?[a-zA-Z0-9_=-]+)?", path) or not posixpath.normpath(path).startswith("video/"):
@@ -30,7 +31,9 @@ def check(video):
         with urllib.request.urlopen(request, timeout=10) as response:
             if response.status == 200:
                 title = video["title"]
-                if video.get("series") == "serie-last-scape":
+                if trailer:
+                    title = "The Last Thief: trailer oficial"
+                elif video.get("series") == "serie-last-scape":
                     title = f"The Last Thief: {title}"
                 return {"id": identifier, "title": title}
     except urllib.error.HTTPError as error:

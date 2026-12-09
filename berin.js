@@ -460,6 +460,8 @@ async function render() {
     return;
   }
   updateNav();
+  // Push links keep the wire ID accepted by previously installed versions of the app.
+  if (route === "video-episodio-1000" && movies["trailer-the-last-thief"]) { showMovie("trailer-the-last-thief"); return; }
   if (Object.hasOwn(movies, route)) { showMovie(route); return; }
   if (screenDialog.open) hideMovie();
   window.netLibrary?.showSection();

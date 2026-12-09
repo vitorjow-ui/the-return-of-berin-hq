@@ -1181,7 +1181,8 @@
       "duration": "1min10s",
       "synopsis": "Guilenor enterrou seu ladrão mais temido. Nas profundezas do Labirinto de Lava, Zaros está prestes a trazê-lo de volta.",
       "musicCredit": "The Summoning",
-      "reviews": false
+      "reviews": false,
+      "pushId": "video-episodio-1000"
     }
   ]
 }
