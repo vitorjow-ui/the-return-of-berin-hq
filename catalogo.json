@@ -1,6 +1,18 @@
 {
   "series": [
     {
+      "id": "serie-last-scape",
+      "title": "Live Action - The Last Scape",
+      "cover": "assets/serie-last-scape",
+      "available": true,
+      "synopsis": "O deus do caos desce ao Labirinto de Lava com o Mago Ty para despertar Berin, o ladrão que Guilenor preferia manter enterrado. Mas trazer Berin de volta é a parte fácil. Difícil é fazer com que ele aceite o acordo. Uma releitura live-action de fantasia sombria, ambientada no universo de The Return of Berin.",
+      "format": "Live action",
+      "art": {
+        "wide": "assets/last-scape-chave.webp",
+        "mobile": "assets/serie-last-scape-640.webp"
+      }
+    },
+    {
       "id": "serie-berin",
       "title": "The Return of Berin",
       "cover": "assets/serie-berin",
@@ -1142,6 +1154,19 @@
       "reviewKey": "berin-origens-episodio-15",
       "hqUrl": "hq-origens/#ep-34",
       "captionsEmbedded": true
+    },
+    {
+      "id": "video-episodio-1001",
+      "series": "serie-last-scape",
+      "title": "O Despertar",
+      "label": "Episódio 01",
+      "poster": "live-last-scape-01",
+      "path": "video/last-scape-01/index.m3u8",
+      "stream": true,
+      "number": 1,
+      "duration": "3min21s",
+      "synopsis": "No Labirinto de Lava, Zaros e o Mago Ty executam o ritual que traz Berin de volta. Atordoado, o ladrão logo percebe que ninguém o ressuscitou por caridade.",
+      "reviews": false
     }
   ]
 }

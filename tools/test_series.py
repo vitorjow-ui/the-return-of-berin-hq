@@ -40,8 +40,8 @@ with sync_playwright() as p:
     page.route("**/*.m3u8", lambda route: route.abort())
     page.route("**/*.mp4*", lambda route: route.abort())
     page.goto(base + "#episodios")
-    expect(page.locator(".episode-group:visible")).to_have_count(2)
-    expect(page.locator(".video-card:visible")).to_have_count(6 + origins_count)
+    expect(page.locator(".episode-group:visible")).to_have_count(3)
+    expect(page.locator(".video-card:visible")).to_have_count(7 + origins_count)
     expect(page.locator(".series-extras:visible")).to_have_count(0)
     assert page.locator('.episode-group[data-series="serie-berin"] [data-kind="episodio"] .card-link').evaluate_all("links => links.map(a => a.hash)") == [f"#video-episodio-{n}" for n in range(1,7)]
     page.locator("#series-filter").select_option(series)
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     page.locator("#video-filter").select_option("todos")
     expect(page.locator(".video-card:visible")).to_have_count(8)
     page.locator("#series-filter").select_option("todos")
-    expect(page.locator(".video-card:visible")).to_have_count(8 + origins_count)
+    expect(page.locator(".video-card:visible")).to_have_count(9 + origins_count)
 
     page.goto(base + "#" + series)
     expect(page.locator("#" + series)).to_have_class("billboard")
@@ -144,7 +144,7 @@ with sync_playwright() as p:
 
     page.goto(base + "#busca")
     page.locator("#query").fill("Episódio 01")
-    expect(page.locator("#busca > .personal-grid > article")).to_have_count(2)
+    expect(page.locator("#busca > .personal-grid > article")).to_have_count(3)
     labels = page.locator("#busca > .personal-grid small").all_text_contents()
     assert any("The Return of Berin" in label for label in labels)
     assert any("The Berin Origens" in label for label in labels)

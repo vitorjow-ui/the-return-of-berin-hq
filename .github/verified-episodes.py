@@ -15,6 +15,8 @@ def check(video):
         return
     identifiers = {
         "serie-berin": f"video-episodio-{number}",
+        # Use the established wire format for devices still on an older service worker.
+        "serie-last-scape": f"video-episodio-{1000 + number}",
         "serie-berin-origens": f"video-berin-origens-episodio-{number:02d}",
     }
     identifier = identifiers.get(video.get("series"))
@@ -27,7 +29,10 @@ def check(video):
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
             if response.status == 200:
-                return {"id": video["id"], "title": video["title"]}
+                title = video["title"]
+                if video.get("series") == "serie-last-scape":
+                    title = f"The Last Scape: {title}"
+                return {"id": identifier, "title": title}
     except urllib.error.HTTPError as error:
         if error.code != 404:
             raise

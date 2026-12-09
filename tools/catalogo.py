@@ -53,6 +53,8 @@ def cover(s):
 
 def main_slider():
     editorial = [
+        ("serie-last-scape", "Estreia live-action", "O despertar",
+         "Zaros trouxe Berin de volta. Agora precisa convencê-lo a aceitar o acordo."),
         ("serie-berin-origens", "Nova série", "O início da lenda",
          "Após o incêndio de Lumbridge, Berin descobre o que se esconde por trás das promessas de reconstrução."),
         ("serie-berin", "Fantasia sombria", "A lenda desperta", None),
@@ -92,7 +94,7 @@ def main_slider():
 
 def home_releases():
     cards = []
-    for key in ("serie-berin-origens", "serie-berin"):
+    for key in ("serie-last-scape", "serie-berin-origens", "serie-berin"):
         show = next((s for s in series if s["id"] == key and s["available"]), None)
         latest = max((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"], default=None)
         if not show or not latest:
@@ -126,7 +128,7 @@ def feature(s):
     art = s.get("art", {"wide": s["cover"] + "-640.webp", "mobile": s["cover"] + "-640.webp"})
     return f'''<section hidden class="billboard" id="{key}" aria-labelledby="{ident("hero-title")}">
       <picture class="billboard-art"><source id="{ident("feature-mobile")}" data-art="{esc(art["mobile"])}" media="(max-width:680px)"><img id="{ident("feature-art")}" data-art="{esc(art["wide"])}" alt="" width="1920" height="800"></picture>
-      <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">Série · Fantasia sombria</p>
+      <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">{esc(s.get("format", "Série"))} · Fantasia sombria</p>
       <h1 id="{ident("hero-title")}">{esc(s["title"])}</h1><p class="feature-meta" id="{ident("feature-meta")}">{episode_count(len(entries))} · Português</p>
       <p class="feature-synopsis" id="{ident("feature-synopsis")}">{synopsis}</p><div class="feature-actions">
       <a class="button primary feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">Começar pelo episódio 1</a>

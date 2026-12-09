@@ -1,9 +1,9 @@
-const cacheName = "netscape-premium-47-berimbal-voz";
+const cacheName = "netscape-premium-48-last-scape";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
 const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=player-proximo-1","main-slider.js?v=2","push.js?v=renovar-avisos","berin.js?v=proximo-episodio-1","avaliacoes.js?v=series-2","library.js?v=busca-episodios-1","spotlight.js?v=series-2","install.js?v=home-mobile-2","assets/netscape-runa.svg","assets/icons.svg","assets/berin-chave.webp","assets/berin-chave-mobile.webp","assets/serie-berin-origens-640.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
-  ...["berin","berin-origens","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
+  ...["berin","berin-origens","last-scape","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
@@ -16,7 +16,7 @@ self.addEventListener("activate",event => {
     const old = (await caches.keys()).filter(name => name !== cacheName && /^netscape-(premium-|berin-offline-)/.test(name));
     await Promise.all(old.map(name => caches.delete(name)));
     await self.clients.claim();
-    if (cacheName === "netscape-premium-47-berimbal-voz" && old.length) {
+    if (cacheName === "netscape-premium-48-last-scape" && old.length) {
       // Refresh the catalog after an app update without interrupting a player or reader.
       const home = new URL(base);
       for (const client of await self.clients.matchAll({type:"window"})) {
@@ -50,7 +50,7 @@ self.addEventListener("fetch", event => {
       if (response.ok) await cache.put(request,response.clone());
       return response;
     } catch (error) {
-      const poster = path.match(/^assets\/(serie-(?:aninha|ranged|berin|berin-origens))(?:-\d+)?\.webp$/);
+      const poster = path.match(/^assets\/(serie-(?:aninha|ranged|berin|berin-origens|last-scape))(?:-\d+)?\.webp$/);
       if (poster) return await cache.match(absolute("assets/"+poster[1]+"-320.webp")) || Response.error();
       if (/^assets\/(thumb-|hq-)/.test(path)) return await cache.match(absolute("assets/netscape-runa.svg")) || Response.error();
       return Response.error();
