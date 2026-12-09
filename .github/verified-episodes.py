@@ -31,7 +31,7 @@ def check(video):
             if response.status == 200:
                 title = video["title"]
                 if video.get("series") == "serie-last-scape":
-                    title = f"The Last Scape: {title}"
+                    title = f"The Last Thief: {title}"
                 return {"id": identifier, "title": title}
     except urllib.error.HTTPError as error:
         if error.code != 404:
