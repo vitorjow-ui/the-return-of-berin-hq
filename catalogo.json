@@ -10,7 +10,8 @@
       "art": {
         "wide": "assets/last-scape-chave.webp",
         "mobile": "assets/serie-last-scape-640.webp"
-      }
+      },
+      "trailerFirst": true
     },
     {
       "id": "serie-berin",
@@ -1167,6 +1168,20 @@
       "synopsis": "No Labirinto de Lava, Zaros e o Mago Ty executam o ritual que traz Berin de volta. Atordoado, o ladrão logo percebe que ninguém o ressuscitou por caridade.",
       "reviews": false,
       "download": "video/last-scape-01/o-despertar.mp4"
+    },
+    {
+      "id": "trailer-the-last-thief",
+      "series": "serie-last-scape",
+      "title": "Trailer oficial",
+      "label": "Trailer",
+      "kind": "trailer",
+      "poster": "last-thief-trailer",
+      "path": "video/last-thief-trailer/trailer-v2.mp4",
+      "download": "video/last-thief-trailer/trailer-v2.mp4",
+      "duration": "1min10s",
+      "synopsis": "Guilenor enterrou seu ladrão mais temido. Nas profundezas do Labirinto de Lava, Zaros está prestes a trazê-lo de volta.",
+      "musicCredit": "The Summoning",
+      "reviews": false
     }
   ]
 }

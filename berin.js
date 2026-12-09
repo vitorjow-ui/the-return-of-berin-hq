@@ -273,6 +273,8 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   direct.hidden = Boolean(movie.stream && !movie.download);
   direct.href = movie.download || url;
   direct.textContent = movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
+  const trailerCredit = $("trailer-music-credit");
+  if (trailerCredit) trailerCredit.hidden = movie.musicCredit !== "The Summoning";
   const compatibilityModeAvailable = needsEpisode6Recovery();
   alternatePlayer = compatibilityModeAvailable && useAlternate;
   const switchSource = $("switch-ep6-source");

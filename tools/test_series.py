@@ -55,7 +55,7 @@ with sync_playwright() as p:
     page.locator("#video-filter").select_option("todos")
     expect(page.locator(".video-card:visible")).to_have_count(8)
     page.locator("#series-filter").select_option("todos")
-    expect(page.locator(".video-card:visible")).to_have_count(9 + origins_count)
+    expect(page.locator(".video-card:visible")).to_have_count(10 + origins_count)
 
     page.goto(base + "#" + series)
     expect(page.locator("#" + series)).to_have_class("billboard")

@@ -73,6 +73,10 @@ def main_slider():
         episodes = sorted((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"])
         if not episodes:
             continue
+        trailer = next((v for v in videos if v["series"] == key and v.get("kind") == "trailer"), None) if s.get("trailerFirst") else None
+        episode_href = esc(episodes[0]["id"])
+        primary = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else f'<a class="button primary" href="#{episode_href}">Assistir ao episódio 1</a>'
+        secondary = f'<a class="button secondary" href="#{episode_href}">Assistir ao episódio 1</a>' if trailer else f'<a class="button secondary" href="#{key}">Sobre a série</a>'
         slides.append(f'''<article class="main-slide" data-main-slide data-feature="{key}" id="main-slide-{n}"{' inert' if n else ' data-active'} aria-labelledby="main-slide-title-{n}">
           <picture class="main-slide-art">{source}<img src="{esc(art["wide"])}" alt="" {priority} decoding="async"></picture>
           <div class="main-slide-copy">
@@ -80,8 +84,8 @@ def main_slider():
             <h2 id="main-slide-title-{n}">{title}</h2>
             <p class="main-slide-teaser">{esc(teaser or s["synopsis"])}</p>
             <div class="main-slide-actions">
-              <a class="button primary" href="#{esc(episodes[0]["id"])}">Assistir ao episódio 1</a>
-              <a class="button secondary" href="#{key}">Sobre a série</a>
+              {primary}
+              {secondary}
             </div>
           </div>
         </article>''')
@@ -122,7 +126,10 @@ def feature(s):
     special = next((v for v in videos if v["series"] == s["id"] and v.get("kind") == "especial"), None)
     bonus = f'<a class="button secondary" href="#{esc(special["id"])}">Assistir ao especial</a>' if special else ""
     trailer = next((v for v in videos if v["series"] == s["id"] and not v.get("number") and v.get("kind", "trailer") == "trailer"), None)
-    extra = f'<a class="feature-secondary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else ""
+    trailer_first = bool(trailer and s.get("trailerFirst"))
+    intro = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer_first else ""
+    episode_style = "secondary" if trailer_first else "primary"
+    extra = f'<a class="feature-secondary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer and not trailer_first else ""
     if comic := s.get("comic"):
         extra += f'<a class="feature-secondary" href="{esc(comic["path"])}">Ler HQ · {int(comic["episodes"])} capítulos</a>'
     art = s.get("art", {"wide": s["cover"] + "-640.webp", "mobile": s["cover"] + "-640.webp"})
@@ -131,7 +138,7 @@ def feature(s):
       <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">{esc(s.get("format", "Série"))} · Fantasia sombria</p>
       <h1 id="{ident("hero-title")}">{esc(s["title"])}</h1><p class="feature-meta" id="{ident("feature-meta")}">{episode_count(len(entries))} · Português</p>
       <p class="feature-synopsis" id="{ident("feature-synopsis")}">{synopsis}</p><div class="feature-actions">
-      <a class="button primary feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">Começar pelo episódio 1</a>
+      {intro}<a class="button {episode_style} feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">Começar pelo episódio 1</a>
       {bonus}{extra}<button class="series-save" data-save="{key}">Salvar na minha lista</button></div></div></section>'''
 
 
@@ -171,7 +178,9 @@ def episode_group(s):
     key = esc(s["id"])
     body = '<div class="video-grid" data-video-section="episodios">' + "\n".join(map(episode, regular)) + '</div>'
     if extras:
-        body += '<div class="series-extras"><h4>Trailers e especiais</h4><div class="video-grid extras-grid">' + "\n".join(map(episode, extras)) + '</div></div>'
+        heading = "Trailer oficial" if s.get("trailerFirst") else "Trailers e especiais"
+        bonus_body = f'<div class="series-extras"><h4>{heading}</h4><div class="video-grid extras-grid">' + "\n".join(map(episode, extras)) + '</div></div>'
+        body = bonus_body + body if s.get("trailerFirst") else body + bonus_body
     return f'''<section class="episode-group" data-series="{key}" aria-labelledby="group-{key}">
       <div class="episode-group-head"><h3 id="group-{key}"><a href="#{key}">{esc(s["title"])}</a></h3><p>{episode_count(len(regular))}</p></div>
       {body}</section>'''
