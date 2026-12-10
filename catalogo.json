@@ -1,6 +1,19 @@
 {
   "series": [
     {
+      "id": "serie-berin-filme",
+      "title": "Berin: O Filme",
+      "cover": "assets/serie-berin-filme",
+      "available": true,
+      "format": "Filme live action",
+      "kind": "filme",
+      "synopsis": "Zaros e o Mago Ty trazem Berin de volta à vida. Entre a proposta de um deus e o despertar de uma ameaça nas profundezas, o ladrão precisa sair do Labirinto de Lava. A primeira parte de uma história à parte da série.",
+      "art": {
+        "wide": "assets/berin-filme-chave.webp",
+        "mobile": "assets/serie-berin-filme-640.webp"
+      }
+    },
+    {
       "id": "serie-last-scape",
       "title": "The Last Thief",
       "cover": "assets/serie-last-scape",
@@ -1197,6 +1210,36 @@
       "musicCredit": "The Summoning",
       "reviews": false,
       "pushId": "video-episodio-1000"
+    },
+    {
+      "id": "video-episodio-1101",
+      "series": "serie-berin-filme",
+      "title": "Parte 1",
+      "label": "Filme · Parte 1",
+      "kind": "filme",
+      "poster": "berin-filme-parte-1",
+      "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
+      "number": 1,
+      "duration": "9min49s",
+      "synopsis": "Zaros e o Mago Ty trazem Berin de volta à vida. Entre a proposta de um deus e o despertar de uma ameaça nas profundezas, o ladrão precisa sair do Labirinto de Lava. A primeira parte de uma história à parte da série.",
+      "reviews": false,
+      "releaseAsset": true,
+      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
+      "pushEnabled": false,
+      "chapters": [
+        {
+          "title": "O Despertar",
+          "start": 0
+        },
+        {
+          "title": "A Dívida dos Deuses",
+          "start": 199.583333
+        },
+        {
+          "title": "A Saída do Labirinto",
+          "start": 554.208333
+        }
+      ]
     }
   ]
 }

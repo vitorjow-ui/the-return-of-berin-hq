@@ -71,6 +71,10 @@
   function currentEpisode(seriesId) {
     const seriesEpisodes = episodes.filter(video => video.series === seriesId);
     if (!seriesEpisodes.length) return null;
+    if (seriesEpisodes[0].kind === "filme") {
+      const video = seriesEpisodes[0];
+      return valid(video.id) ? {video, action:"Continuar filme", remaining:remaining(video.id)} : {video, action:completed[video.id] ? "Rever filme" : "Assistir ao filme"};
+    }
     const paused = seriesEpisodes.filter(v => valid(v.id)).sort((a,b) => watched[b.id].updated - watched[a.id].updated)[0];
     if (paused) return {video:paused, action:"Continuar episódio " + paused.number, remaining:remaining(paused.id)};
     const latest = seriesEpisodes.filter(video => completed[video.id]).sort((a,b) => completed[b.id]-completed[a.id])[0];

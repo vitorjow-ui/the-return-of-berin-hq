@@ -39,8 +39,8 @@ def cover(s):
     name, image, key = map(esc, [s["title"], s["cover"], s["id"]])
     state = "" if s["available"] else '<span class="release-state">Em breve</span>'
     total = count(s["id"])
-    label = episode_count(total)
-    action = "Ver episódio" if total == 1 else "Ver episódios"
+    label = "Filme · Parte 1" if s.get("kind") == "filme" else episode_count(total)
+    action = "Ver filme" if s.get("kind") == "filme" else "Ver episódio" if total == 1 else "Ver episódios"
     foot = f'<span>{label}</span><b>{action} →</b>' if s["available"] else '<span>Conhecer a série →</span>'
     premise = f'<p class="cover-premise">{esc(s["synopsis"])}</p>' if not s["available"] and s["synopsis"] else ""
     if comic := s.get("comic"):
@@ -53,6 +53,7 @@ def cover(s):
 
 def main_slider():
     editorial = [
+        ("serie-berin-filme", "Estreia", "Parte 1", "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo."),
         ("serie-last-scape", "Estreia live-action", "O despertar",
          "Zaros trouxe Berin de volta. Agora precisa convencê-lo a aceitar o acordo."),
         ("serie-berin-origens", "Nova série", "O início da lenda",
@@ -75,7 +76,8 @@ def main_slider():
             continue
         trailer = next((v for v in videos if v["series"] == key and v.get("kind") == "trailer"), None) if s.get("trailerFirst") else None
         episode_href = esc(episodes[0]["id"])
-        primary = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else f'<a class="button primary" href="#{episode_href}">Assistir ao episódio 1</a>'
+        call = "Assistir ao filme" if s.get("kind") == "filme" else "Assistir ao episódio 1"
+        primary = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else f'<a class="button primary" href="#{episode_href}">{call}</a>'
         secondary = f'<a class="button secondary" href="#{episode_href}">Assistir ao episódio 1</a>' if trailer else f'<a class="button secondary" href="#{key}">Sobre a série</a>'
         slides.append(f'''<article class="main-slide" data-main-slide data-feature="{key}" id="main-slide-{n}"{' inert' if n else ' data-active'} aria-labelledby="main-slide-title-{n}">
           <picture class="main-slide-art">{source}<img src="{esc(art["wide"])}" alt="" {priority} decoding="async"></picture>
@@ -98,18 +100,19 @@ def main_slider():
 
 def home_releases():
     cards = []
-    for key in ("serie-last-scape", "serie-berin-origens", "serie-berin"):
+    for key in ("serie-berin-filme", "serie-last-scape", "serie-berin-origens", "serie-berin"):
         show = next((s for s in series if s["id"] == key and s["available"]), None)
         latest = max((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"], default=None)
         if not show or not latest:
             continue
         title, route = esc(latest["title"]), esc(latest["id"])
         poster = esc(latest["poster"])
+        category = "Filme" if show.get("kind") == "filme" else f'EP {int(latest["number"]):02}'
         cards.append(f"""<a class="home-release" href="#{route}">
           <div class="home-release-art"><img src="assets/thumb-{poster}.webp" width="480" height="270" loading="lazy" decoding="async" alt="">
             <span class="home-release-play" aria-hidden="true"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M5 3v10l8-5z"></path></svg></span><span class="home-release-duration">{esc(latest["duration"])}</span>
           </div>
-          <div class="home-release-copy"><p>{esc(show["title"])} · EP {int(latest["number"]):02}</p><h3>{title}</h3></div>
+          <div class="home-release-copy"><p>{esc(show["title"])} · {category}</p><h3>{title}</h3></div>
         </a>""")
     if not cards:
         return ""
@@ -129,6 +132,8 @@ def feature(s):
     trailer_first = bool(trailer and s.get("trailerFirst"))
     intro = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer_first else ""
     episode_style = "secondary" if trailer_first else "primary"
+    label = "Parte 1 disponível" if s.get("kind") == "filme" else episode_count(len(entries))
+    call = "Assistir ao filme" if s.get("kind") == "filme" else "Começar pelo episódio 1"
     extra = f'<a class="feature-secondary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer and not trailer_first else ""
     if comic := s.get("comic"):
         extra += f'<a class="feature-secondary" href="{esc(comic["path"])}">Ler HQ · {int(comic["episodes"])} capítulos</a>'
@@ -136,9 +141,9 @@ def feature(s):
     return f'''<section hidden class="billboard" id="{key}" aria-labelledby="{ident("hero-title")}">
       <picture class="billboard-art"><source id="{ident("feature-mobile")}" data-art="{esc(art["mobile"])}" media="(max-width:680px)"><img id="{ident("feature-art")}" data-art="{esc(art["wide"])}" alt="" width="1920" height="800"></picture>
       <div class="billboard-copy"><a class="catalog-back" href="#minisserie">← Catálogo de séries</a><p class="billboard-series">{esc(s.get("format", "Série"))} · Fantasia sombria</p>
-      <h1 id="{ident("hero-title")}">{esc(s["title"])}</h1><p class="feature-meta" id="{ident("feature-meta")}">{episode_count(len(entries))} · Português</p>
+      <h1 id="{ident("hero-title")}">{esc(s["title"])}</h1><p class="feature-meta" id="{ident("feature-meta")}">{label} · Português</p>
       <p class="feature-synopsis" id="{ident("feature-synopsis")}">{synopsis}</p><div class="feature-actions">
-      {intro}<a class="button {episode_style} feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">Começar pelo episódio 1</a>
+      {intro}<a class="button {episode_style} feature-play" id="{ident("feature-play")}" href="#{esc(entries[0]["id"])}">{call}</a>
       {bonus}{extra}<button class="series-save" data-save="{key}">Salvar na minha lista</button></div></div></section>'''
 
 
@@ -159,7 +164,7 @@ def profile(s):
 def episode(v):
     image = esc(v["poster"])
     n = v.get("number")
-    kind = "episodio" if n else v.get("kind", "trailer")
+    kind = "filme" if v.get("kind") == "filme" else "episodio" if n else v.get("kind", "trailer")
     label = "Trailer" if kind == "trailer" else v["label"]
     rating_key = esc(v.get("reviewKey", ""))
     rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""
@@ -182,7 +187,7 @@ def episode_group(s):
         bonus_body = f'<div class="series-extras"><h4>{heading}</h4><div class="video-grid extras-grid">' + "\n".join(map(episode, extras)) + '</div></div>'
         body = bonus_body + body if s.get("trailerFirst") else body + bonus_body
     return f'''<section class="episode-group" data-series="{key}" aria-labelledby="group-{key}">
-      <div class="episode-group-head"><h3 id="group-{key}"><a href="#{key}">{esc(s["title"])}</a></h3><p>{episode_count(len(regular))}</p></div>
+      <div class="episode-group-head"><h3 id="group-{key}"><a href="#{key}">{esc(s["title"])}</a></h3><p>{("Filme · Parte 1" if s.get("kind") == "filme" else episode_count(len(regular)))}</p></div>
       {body}</section>'''
 
 

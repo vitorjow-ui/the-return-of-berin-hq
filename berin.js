@@ -249,7 +249,7 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
     track.track.mode = preferences.captions ? "showing" : "disabled";
   }
   const special = movie.kind === "especial";
-  $("rewind-video").textContent = special ? "Recomeçar especial" : movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
+  $("rewind-video").textContent = movie.kind === "filme" ? "Recomeçar filme" : special ? "Recomeçar especial" : movie.number ? "Recomeçar episódio" : "Recomeçar trailer";
   $("auto-next").closest("label").hidden = !movie.next;
   $("play-next-bar").hidden = !movie.next;
   if (movie.next) {
@@ -268,7 +268,8 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   document.title = movie.title + " · " + seriesTitle + " | NetScape";
   if (focusTitle) $("screen-title").focus({preventScroll:true});
   player.setAttribute("aria-label", seriesTitle + " · " + movie.label + " · " + movie.title);
-  const url = mediaRoot + movie.path;
+  const release = movie.releaseAsset === true && /^https:\/\/github\.com\/vitorjow-ui\/the-return-of-berin-hq\/releases\/download\/[a-z0-9.-]+\/[a-z0-9.-]+\.mp4$/.test(movie.path);
+  const url = release ? movie.path : mediaRoot + movie.path;
   const direct = $("direct");
   direct.hidden = Boolean(movie.stream && !movie.download);
   direct.href = movie.download || url;
