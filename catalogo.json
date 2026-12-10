@@ -5,7 +5,7 @@
       "title": "The Last Thief",
       "cover": "assets/serie-last-scape",
       "available": true,
-      "synopsis": "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo. Zaros e o Mago Ty trazem o ladrão de volta, mas algo antigo acorda com ele.",
+      "synopsis": "Do despertar de Berin à chegada a Vharok, em um corte contínuo. Após a fuga do Labirinto de Lava, Berin e o Mago Ty cruzam o caminho de um arqueiro que guarda mais do que uma passagem.",
       "format": "Live action · Filme",
       "art": {
         "wide": "assets/last-scape-chave.webp",
@@ -402,7 +402,7 @@
       "chapters": [
         {
           "title": "A mulher que nunca esqueceu",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "Um dia, já foi de verdade…",
@@ -444,7 +444,7 @@
       "chapters": [
         {
           "title": "Lana e Berin",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "Tyranno",
@@ -491,7 +491,7 @@
       "chapters": [
         {
           "title": "Lumbridge",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "A vigília",
@@ -503,7 +503,7 @@
         },
         {
           "title": "O desarme de Berin",
-          "start": 93.0
+          "start": 93
         },
         {
           "title": "A oferta de Demaisberoh",
@@ -534,7 +534,7 @@
       "chapters": [
         {
           "title": "O Dia Seguinte",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "Chegada da Guilda",
@@ -558,7 +558,7 @@
         },
         {
           "title": "A primeira carta",
-          "start": 1109.0
+          "start": 1109
         },
         {
           "title": "O comércio de Varrock",
@@ -601,7 +601,7 @@
       "chapters": [
         {
           "title": "Taverley, anos antes",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O sermão de Agrith",
@@ -629,7 +629,7 @@
         },
         {
           "title": "O caminho até o covil",
-          "start": 294.0
+          "start": 294
         },
         {
           "title": "O frasco",
@@ -656,7 +656,7 @@
       "chapters": [
         {
           "title": "O Caos se Aproxima · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O preço do Atirador",
@@ -695,7 +695,7 @@
       "chapters": [
         {
           "title": "Flechas da Enganação · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O recado para Dark Jow Jws",
@@ -730,7 +730,7 @@
       "chapters": [
         {
           "title": "A Guerra pelo Equilíbrio · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O desafio entre irmãos",
@@ -738,7 +738,7 @@
         },
         {
           "title": "As últimas palavras do Xamã",
-          "start": 138.0
+          "start": 138
         },
         {
           "title": "A Guerra pelo Equilíbrio · Parte 2",
@@ -773,11 +773,11 @@
       "chapters": [
         {
           "title": "Sussurros de Zaros · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O ritual de Agrith",
-          "start": 74.0
+          "start": 74
         },
         {
           "title": "O Senhor Vazio",
@@ -812,7 +812,7 @@
       "chapters": [
         {
           "title": "O Inimigo do meu Inimigo... · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "A escola da prisão",
@@ -851,7 +851,7 @@
       "chapters": [
         {
           "title": "A Guerra dos Clãs · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O traidor",
@@ -894,7 +894,7 @@
       "chapters": [
         {
           "title": "CC HA · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "A chegada do CC HA",
@@ -953,7 +953,7 @@
       "chapters": [
         {
           "title": "O Mistério dos Deuses · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "A despedida dos Revenants",
@@ -1008,7 +1008,7 @@
       "chapters": [
         {
           "title": "A Ascensão do Ladrão · Parte 1",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "A proposta de Lana",
@@ -1059,7 +1059,7 @@
       "chapters": [
         {
           "title": "Berimbal Mlk",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O império das sombras",
@@ -1090,7 +1090,7 @@
       "chapters": [
         {
           "title": "Parte 1 – A proposta de Ramonzinho",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "O convite",
@@ -1125,7 +1125,7 @@
       "chapters": [
         {
           "title": "Parte 1 – O Roubo Final",
-          "start": 0.0
+          "start": 0
         },
         {
           "title": "Parte 2 – O Oráculo",
@@ -1164,13 +1164,13 @@
       "label": "Filme · Parte 1",
       "kind": "filme",
       "poster": "berin-filme-parte-1",
-      "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
+      "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-corte-completo/the-last-thief-corte-completo.mp4",
       "number": 1,
-      "duration": "9min49s",
-      "synopsis": "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo. Zaros e o Mago Ty trazem o ladrão de volta, mas algo antigo acorda com ele.",
+      "duration": "15min20s",
+      "synopsis": "Do despertar de Berin à chegada a Vharok, em um corte contínuo. Após a fuga do Labirinto de Lava, Berin e o Mago Ty cruzam o caminho de um arqueiro que guarda mais do que uma passagem.",
       "reviews": false,
       "releaseAsset": true,
-      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
+      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-corte-completo/the-last-thief-corte-completo.mp4",
       "pushEnabled": false,
       "chapters": [
         {
@@ -1183,7 +1183,11 @@
         },
         {
           "title": "A Saída do Labirinto",
-          "start": 554.208333
+          "start": 546.208333
+        },
+        {
+          "title": "O Arqueiro e o Ladrão",
+          "start": 679.916667
         }
       ]
     },
