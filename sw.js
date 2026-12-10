@@ -1,8 +1,8 @@
-const cacheName = "netscape-premium-56-last-thief-falas-revisadas";
+const cacheName = "netscape-premium-57-last-thief-acesso-restrito";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
-const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=player-proximo-1","main-slider.js?v=2","push.js?v=renovar-avisos","berin.js?v=last-thief-parte-1","avaliacoes.js?v=series-2","library.js?v=last-thief-parte-1","spotlight.js?v=series-2","install.js?v=home-mobile-2","assets/netscape-runa.svg","assets/icons.svg","assets/berin-chave.webp","assets/berin-chave-mobile.webp","assets/serie-berin-origens-640.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
+const shell = ["index.html","offline.html","app.webmanifest","assets/modern-normalize.css","berin.css","avaliacoes.css?v=cards-1","netscape.css?v=player-proximo-1","main-slider.js?v=2","push.js?v=renovar-avisos","berin.js?v=last-thief-acesso-restrito","avaliacoes.js?v=series-2","library.js?v=last-thief-parte-1","spotlight.js?v=series-2","install.js?v=home-mobile-2","assets/netscape-runa.svg","assets/icons.svg","assets/berin-chave.webp","assets/berin-chave-mobile.webp","assets/serie-berin-origens-640.webp","assets/cinzel700.woff","assets/dmsans400.woff","assets/dmsans700.woff",
   ...["berin","berin-origens","last-scape","aninha","ranged"].map(name => "assets/serie-"+name+"-320.webp")];
 self.addEventListener("install",event => {
   event.waitUntil((async () => {

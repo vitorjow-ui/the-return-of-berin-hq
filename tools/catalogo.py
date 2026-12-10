@@ -78,7 +78,7 @@ def main_slider():
         primary = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else f'<a class="button primary" href="#{episode_href}">{call}</a>'
         secondary = f'<a class="button secondary" href="#{episode_href}">Assistir ao episódio 1</a>' if trailer else f'<a class="button secondary" href="#{key}">Sobre a série</a>'
         if s.get("kind") == "filme" and trailer:
-            primary = f'<a class="button primary" href="#{episode_href}">Assistir à Parte 1</a>'
+            primary = f'<a class="button primary" href="#{episode_href}">{"Acesso restrito" if episodes[0].get("locked") else "Assistir à Parte 1"}</a>' 
             secondary = f'<a class="button secondary" href="#{esc(trailer["id"])}">Ver trailer</a>'
         slides.append(f'''<article class="main-slide" data-main-slide data-feature="{key}" id="main-slide-{n}"{' inert' if n else ' data-active'} aria-labelledby="main-slide-title-{n}">
           <picture class="main-slide-art">{source}<img src="{esc(art["wide"])}" alt="" {priority} decoding="async"></picture>
@@ -133,8 +133,8 @@ def feature(s):
     trailer_first = bool(trailer and s.get("trailerFirst") and s.get("kind") != "filme")
     intro = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer_first else ""
     episode_style = "secondary" if trailer_first else "primary"
-    label = "Parte 1 disponível" if s.get("kind") == "filme" else episode_count(len(entries))
-    call = "Assistir ao filme" if s.get("kind") == "filme" else "Começar pelo episódio 1"
+    label = "Filme com acesso restrito" if entries[0].get("locked") else "Parte 1 disponível" if s.get("kind") == "filme" else episode_count(len(entries))
+    call = "Acesso restrito" if entries[0].get("locked") else "Assistir ao filme" if s.get("kind") == "filme" else "Começar pelo episódio 1"
     extra = f'<a class="feature-secondary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer and not trailer_first else ""
     if comic := s.get("comic"):
         extra += f'<a class="feature-secondary" href="{esc(comic["path"])}">Ler HQ · {int(comic["episodes"])} capítulos</a>'

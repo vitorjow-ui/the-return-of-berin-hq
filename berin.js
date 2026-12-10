@@ -268,6 +268,15 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   document.title = movie.title + " · " + seriesTitle + " | NetScape";
   if (focusTitle) $("screen-title").focus({preventScroll:true});
   player.setAttribute("aria-label", seriesTitle + " · " + movie.label + " · " + movie.title);
+  screenDialog.classList.toggle("access-locked", movie.locked === true);
+  $("film-access-notice").hidden = movie.locked !== true;
+  if (movie.locked === true) {
+    $("direct").removeAttribute("href");
+    $("direct").hidden = true;
+    if (!screenDialog.open) screenDialog.showModal();
+    $("screen-title").focus({preventScroll: true});
+    return;
+  }
   const release = movie.releaseAsset === true && /^https:\/\/github\.com\/vitorjow-ui\/the-return-of-berin-hq\/releases\/download\/[a-z0-9.-]+\/[a-z0-9.-]+\.mp4$/.test(movie.path);
   const url = release ? movie.path : mediaRoot + movie.path;
   const direct = $("direct");

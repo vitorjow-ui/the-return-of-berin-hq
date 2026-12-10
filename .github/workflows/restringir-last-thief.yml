@@ -1,0 +1,29 @@
+name: Restringir The Last Thief
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bloquear:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Guardar as três versões como rascunhos
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          repo='vitorjow-ui/the-return-of-berin-hq'
+          test "$GITHUB_REPOSITORY" = "$repo"
+          ids=(476760330 476536654 476074971)
+          tags=(the-last-thief-falas-revisadas the-last-thief-corte-completo berin-filme-parte-1)
+          for i in "${!ids[@]}"; do
+            gh api "repos/$repo/releases/${ids[$i]}" |
+              jq --exit-status --arg tag "${tags[$i]}" '.tag_name == $tag and .immutable != true and (.assets | length > 0 and all(.name; test("^(the-last-thief|berin-o-filme-parte-1).*\\.mp4$")))' >/dev/null
+          done
+          for i in "${!ids[@]}"; do
+            gh api --method PATCH "repos/$repo/releases/${ids[$i]}" -F draft=true |
+              jq --exit-status --arg tag "${tags[$i]}" '.draft == true and .tag_name == $tag' >/dev/null
+            printf 'Rascunho confirmado: %s\n' "${tags[$i]}"
+          done

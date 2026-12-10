@@ -1164,32 +1164,12 @@
       "label": "Filme · Parte 1",
       "kind": "filme",
       "poster": "berin-filme-parte-1",
-      "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-falas-revisadas/the-last-thief-parte-1-falas-revisadas.mp4",
       "number": 1,
       "duration": "15min26s",
-      "synopsis": "Do despertar de Berin à chegada a Vharok, em um corte contínuo. Após a fuga do Labirinto de Lava, Berin e o Mago Ty cruzam o caminho de um arqueiro que guarda mais do que uma passagem.",
+      "synopsis": "Entre em contato com Victor para pedir autorização.",
       "reviews": false,
-      "releaseAsset": true,
-      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-falas-revisadas/the-last-thief-parte-1-falas-revisadas.mp4",
       "pushEnabled": false,
-      "chapters": [
-        {
-          "title": "O Despertar",
-          "start": 0
-        },
-        {
-          "title": "A Dívida dos Deuses",
-          "start": 199.583333
-        },
-        {
-          "title": "A Saída do Labirinto",
-          "start": 546.208333
-        },
-        {
-          "title": "O Arqueiro e o Ladrão",
-          "start": 679.916667
-        }
-      ]
+      "locked": true
     },
     {
       "id": "trailer-the-last-thief",
