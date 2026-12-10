@@ -1,4 +1,4 @@
-const cacheName = "netscape-premium-55-last-thief-corte-completo";
+const cacheName = "netscape-premium-56-last-thief-falas-revisadas";
 const base = self.registration.scope;
 const absolute = path => new URL(path,base).href;
 const episodeId = /^video-(?:episodio-[1-9][0-9]*|berin-origens-episodio-(?:0[1-9]|[1-9][0-9]{1,2}))$/;
