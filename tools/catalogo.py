@@ -53,9 +53,7 @@ def cover(s):
 
 def main_slider():
     editorial = [
-        ("serie-berin-filme", "Estreia", "Parte 1", "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo."),
-        ("serie-last-scape", "Estreia live-action", "O despertar",
-         "Zaros trouxe Berin de volta. Agora precisa convencê-lo a aceitar o acordo."),
+        ("serie-last-scape", "Live-action", "Parte 1", None),
         ("serie-berin-origens", "Nova série", "O início da lenda",
          "Após o incêndio de Lumbridge, Berin descobre o que se esconde por trás das promessas de reconstrução."),
         ("serie-berin", "Fantasia sombria", "A lenda desperta", None),
@@ -79,6 +77,9 @@ def main_slider():
         call = "Assistir ao filme" if s.get("kind") == "filme" else "Assistir ao episódio 1"
         primary = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer else f'<a class="button primary" href="#{episode_href}">{call}</a>'
         secondary = f'<a class="button secondary" href="#{episode_href}">Assistir ao episódio 1</a>' if trailer else f'<a class="button secondary" href="#{key}">Sobre a série</a>'
+        if s.get("kind") == "filme" and trailer:
+            primary = f'<a class="button primary" href="#{episode_href}">Assistir à Parte 1</a>'
+            secondary = f'<a class="button secondary" href="#{esc(trailer["id"])}">Ver trailer</a>'
         slides.append(f'''<article class="main-slide" data-main-slide data-feature="{key}" id="main-slide-{n}"{' inert' if n else ' data-active'} aria-labelledby="main-slide-title-{n}">
           <picture class="main-slide-art">{source}<img src="{esc(art["wide"])}" alt="" {priority} decoding="async"></picture>
           <div class="main-slide-copy">
@@ -100,7 +101,7 @@ def main_slider():
 
 def home_releases():
     cards = []
-    for key in ("serie-berin-filme", "serie-last-scape", "serie-berin-origens", "serie-berin"):
+    for key in ("serie-last-scape", "serie-berin-origens", "serie-berin"):
         show = next((s for s in series if s["id"] == key and s["available"]), None)
         latest = max((v for v in videos if v["series"] == key and v.get("number")), key=lambda v: v["number"], default=None)
         if not show or not latest:
@@ -129,7 +130,7 @@ def feature(s):
     special = next((v for v in videos if v["series"] == s["id"] and v.get("kind") == "especial"), None)
     bonus = f'<a class="button secondary" href="#{esc(special["id"])}">Assistir ao especial</a>' if special else ""
     trailer = next((v for v in videos if v["series"] == s["id"] and not v.get("number") and v.get("kind", "trailer") == "trailer"), None)
-    trailer_first = bool(trailer and s.get("trailerFirst"))
+    trailer_first = bool(trailer and s.get("trailerFirst") and s.get("kind") != "filme")
     intro = f'<a class="button primary" href="#{esc(trailer["id"])}">Ver trailer</a>' if trailer_first else ""
     episode_style = "secondary" if trailer_first else "primary"
     label = "Parte 1 disponível" if s.get("kind") == "filme" else episode_count(len(entries))
@@ -164,7 +165,7 @@ def profile(s):
 def episode(v):
     image = esc(v["poster"])
     n = v.get("number")
-    kind = "filme" if v.get("kind") == "filme" else "episodio" if n else v.get("kind", "trailer")
+    kind = "episodio" if n else v.get("kind", "trailer")
     label = "Trailer" if kind == "trailer" else v["label"]
     rating_key = esc(v.get("reviewKey", ""))
     rating = f'<p class="card-rating" data-rating-episode="{rating_key}"></p>' if rating_key and v.get("reviews", True) else ""

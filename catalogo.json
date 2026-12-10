@@ -1,30 +1,18 @@
 {
   "series": [
     {
-      "id": "serie-berin-filme",
-      "title": "Berin: O Filme",
-      "cover": "assets/serie-berin-filme",
-      "available": true,
-      "format": "Filme live action",
-      "kind": "filme",
-      "synopsis": "Zaros e o Mago Ty trazem Berin de volta à vida. Entre a proposta de um deus e o despertar de uma ameaça nas profundezas, o ladrão precisa sair do Labirinto de Lava. A primeira parte de uma história à parte da série.",
-      "art": {
-        "wide": "assets/berin-filme-chave.webp",
-        "mobile": "assets/serie-berin-filme-640.webp"
-      }
-    },
-    {
       "id": "serie-last-scape",
       "title": "The Last Thief",
       "cover": "assets/serie-last-scape",
       "available": true,
-      "synopsis": "O deus do caos desce ao Labirinto de Lava com o Mago Ty para despertar Berin, o ladrão que Guilenor preferia manter enterrado. Mas trazer Berin de volta é a parte fácil. Difícil é fazer com que ele aceite o acordo. Uma releitura live-action de fantasia sombria, ambientada no universo de The Return of Berin.",
-      "format": "Live action",
+      "synopsis": "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo. Zaros e o Mago Ty trazem o ladrão de volta, mas algo antigo acorda com ele.",
+      "format": "Live action · Filme",
       "art": {
         "wide": "assets/last-scape-chave.webp",
         "mobile": "assets/serie-last-scape-640.webp"
       },
-      "trailerFirst": true
+      "trailerFirst": true,
+      "kind": "filme"
     },
     {
       "id": "serie-berin",
@@ -1172,48 +1160,6 @@
     {
       "id": "video-episodio-1001",
       "series": "serie-last-scape",
-      "title": "O Despertar",
-      "label": "Episódio 01",
-      "poster": "live-last-scape-01",
-      "path": "video/last-scape-01/o-despertar.mp4",
-      "number": 1,
-      "duration": "3min21s",
-      "synopsis": "No Labirinto de Lava, Zaros e o Mago Ty executam o ritual que traz Berin de volta. Atordoado, o ladrão logo percebe que ninguém o ressuscitou por caridade.",
-      "reviews": false,
-      "download": "video/last-scape-01/o-despertar.mp4"
-    },
-    {
-      "id": "video-episodio-1002",
-      "series": "serie-last-scape",
-      "title": "A Dívida dos Deuses",
-      "label": "Episódio 02",
-      "poster": "live-last-scape-02",
-      "path": "video/last-scape-02/a-divida-dos-deuses.mp4",
-      "number": 2,
-      "duration": "5min38s",
-      "synopsis": "Zaros tem uma proposta para Berin. Mas, quando uma marca reaparece no braço do Mago Ty, o ladrão percebe que o deus do caos não contou tudo. E, nas profundezas do Labirinto de Lava, algo começa a despertar.",
-      "reviews": false,
-      "download": "video/last-scape-02/a-divida-dos-deuses.mp4",
-      "pushEnabled": false
-    },
-    {
-      "id": "trailer-the-last-thief",
-      "series": "serie-last-scape",
-      "title": "Trailer oficial",
-      "label": "Trailer",
-      "kind": "trailer",
-      "poster": "last-thief-trailer",
-      "path": "video/last-thief-trailer/trailer-v2.mp4",
-      "download": "video/last-thief-trailer/trailer-v2.mp4",
-      "duration": "1min10s",
-      "synopsis": "Guilenor enterrou seu ladrão mais temido. Nas profundezas do Labirinto de Lava, Zaros está prestes a trazê-lo de volta.",
-      "musicCredit": "The Summoning",
-      "reviews": false,
-      "pushId": "video-episodio-1000"
-    },
-    {
-      "id": "video-episodio-1101",
-      "series": "serie-berin-filme",
       "title": "Parte 1",
       "label": "Filme · Parte 1",
       "kind": "filme",
@@ -1221,7 +1167,7 @@
       "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
       "number": 1,
       "duration": "9min49s",
-      "synopsis": "Zaros e o Mago Ty trazem Berin de volta à vida. Entre a proposta de um deus e o despertar de uma ameaça nas profundezas, o ladrão precisa sair do Labirinto de Lava. A primeira parte de uma história à parte da série.",
+      "synopsis": "Do despertar de Berin à fuga do Labirinto de Lava, em um corte contínuo. Zaros e o Mago Ty trazem o ladrão de volta, mas algo antigo acorda com ele.",
       "reviews": false,
       "releaseAsset": true,
       "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/berin-filme-parte-1/berin-o-filme-parte-1.mp4",
@@ -1240,6 +1186,21 @@
           "start": 554.208333
         }
       ]
+    },
+    {
+      "id": "trailer-the-last-thief",
+      "series": "serie-last-scape",
+      "title": "Trailer oficial",
+      "label": "Trailer",
+      "kind": "trailer",
+      "poster": "last-thief-trailer",
+      "path": "video/last-thief-trailer/trailer-v2.mp4",
+      "download": "video/last-thief-trailer/trailer-v2.mp4",
+      "duration": "1min10s",
+      "synopsis": "Guilenor enterrou seu ladrão mais temido. Nas profundezas do Labirinto de Lava, Zaros está prestes a trazê-lo de volta.",
+      "musicCredit": "The Summoning",
+      "reviews": false,
+      "pushId": "video-episodio-1000"
     }
   ]
 }
