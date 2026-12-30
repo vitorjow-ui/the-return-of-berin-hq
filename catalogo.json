@@ -4,7 +4,7 @@
       "id": "serie-last-scape",
       "title": "The Last Thief",
       "cover": "assets/serie-last-scape",
-      "available": true,
+      "available": false,
       "synopsis": "Do despertar de Berin à chegada a Vharok, em um corte contínuo. Após a fuga do Labirinto de Lava, Berin e o Mago Ty cruzam o caminho de um arqueiro que guarda mais do que uma passagem.",
       "format": "Live action · Filme",
       "art": {
@@ -1156,35 +1156,6 @@
       "reviewKey": "berin-origens-episodio-15",
       "hqUrl": "hq-origens/#ep-34",
       "captionsEmbedded": true
-    },
-    {
-      "id": "video-episodio-1001",
-      "series": "serie-last-scape",
-      "title": "Parte 1",
-      "label": "Filme · Parte 1",
-      "kind": "filme",
-      "poster": "berin-filme-parte-1",
-      "number": 1,
-      "duration": "15min26s",
-      "synopsis": "Entre em contato com Victor para pedir autorização.",
-      "reviews": false,
-      "pushEnabled": false,
-      "locked": true
-    },
-    {
-      "id": "trailer-the-last-thief",
-      "series": "serie-last-scape",
-      "title": "Trailer oficial",
-      "label": "Trailer",
-      "kind": "trailer",
-      "poster": "last-thief-trailer",
-      "path": "video/last-thief-trailer/trailer-v2.mp4",
-      "download": "video/last-thief-trailer/trailer-v2.mp4",
-      "duration": "1min10s",
-      "synopsis": "Guilenor enterrou seu ladrão mais temido. Nas profundezas do Labirinto de Lava, Zaros está prestes a trazê-lo de volta.",
-      "musicCredit": "The Summoning",
-      "reviews": false,
-      "pushId": "video-episodio-1000"
     }
   ]
 }

@@ -476,6 +476,11 @@ async function render() {
     showMovie("video-episodio-1001");
     return;
   }
+  if (["video-episodio-1000", "video-episodio-1001", "video-episodio-1002", "video-episodio-1101", "trailer-the-last-thief"].includes(route) && !Object.hasOwn(movies, route)) {
+    if (screenDialog.open) hideMovie();
+    location.replace("#serie-last-scape");
+    return;
+  }
   if (Object.hasOwn(movies, route)) { showMovie(route); return; }
   if (screenDialog.open) hideMovie();
   window.netLibrary?.showSection();
