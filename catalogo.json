@@ -3,13 +3,13 @@
     {
       "id": "serie-last-scape",
       "title": "The Last Thief",
-      "cover": "assets/serie-last-scape",
+      "cover": "assets/serie-last-scape-jan2027-oficial",
       "available": false,
-      "synopsis": "Do despertar de Berin à chegada a Vharok, em um corte contínuo. Após a fuga do Labirinto de Lava, Berin e o Mago Ty cruzam o caminho de um arqueiro que guarda mais do que uma passagem.",
+      "synopsis": "Um mundo à beira do caos. The Last Thief estreia em janeiro de 2027. Uma produção Garcia Studios.",
       "format": "Live action · Filme",
       "art": {
-        "wide": "assets/last-scape-chave.webp",
-        "mobile": "assets/serie-last-scape-640.webp"
+        "wide": "assets/last-scape-chave-jan2027-oficial.webp",
+        "mobile": "assets/serie-last-scape-jan2027-oficial-640.webp"
       },
       "trailerFirst": true,
       "kind": "filme"
@@ -1156,6 +1156,22 @@
       "reviewKey": "berin-origens-episodio-15",
       "hqUrl": "hq-origens/#ep-34",
       "captionsEmbedded": true
+    },
+    {
+      "id": "trailer-the-last-thief",
+      "series": "serie-last-scape",
+      "title": "Trailer oficial",
+      "label": "Trailer",
+      "kind": "trailer",
+      "synopsis": "The Last Thief estreia em janeiro de 2027. Uma produção Garcia Studios.",
+      "reviews": false,
+      "pushId": "video-episodio-20270101",
+      "pushEnabled": false,
+      "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-trailer-oficial-jan2027/the-last-thief-trailer-oficial-1080p.mp4",
+      "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-trailer-oficial-jan2027/the-last-thief-trailer-oficial-4k.mp4",
+      "releaseAsset": true,
+      "duration": "2min29s",
+      "poster": "last-thief-trailer-jan2027-oficial"
     }
   ]
 }

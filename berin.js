@@ -282,7 +282,7 @@ function showMovie(key, retry = false, advancing = false, useAlternate = false) 
   const direct = $("direct");
   direct.hidden = Boolean(movie.stream && !movie.download);
   direct.href = movie.download || url;
-  direct.textContent = movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
+  direct.textContent = movie.id === "trailer-the-last-thief" ? "Baixar 4K original" : movie.download ? "Baixar vídeo em MP4" : "Abrir vídeo direto";
   const trailerCredit = $("trailer-music-credit");
   if (trailerCredit) trailerCredit.hidden = movie.musicCredit !== "The Summoning";
   const compatibilityModeAvailable = needsEpisode6Recovery();
@@ -471,7 +471,7 @@ async function render() {
   }
   updateNav();
   // Push links keep the wire ID accepted by previously installed versions of the app.
-  if (route === "video-episodio-1000" && movies["trailer-the-last-thief"]) { showMovie("trailer-the-last-thief"); return; }
+  if (["video-episodio-1000","video-episodio-20270101"].includes(route) && movies["trailer-the-last-thief"]) { showMovie("trailer-the-last-thief"); return; }
   if (["video-episodio-1002", "video-episodio-1101"].includes(route) && movies["video-episodio-1001"]?.kind === "filme") {
     showMovie("video-episodio-1001");
     return;

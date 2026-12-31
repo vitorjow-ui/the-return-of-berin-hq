@@ -13,7 +13,7 @@ def check(video):
     if video.get("pushEnabled") is False:
         return
     number = video.get("number")
-    trailer = (video.get("id") == "trailer-the-last-thief" and video.get("kind") == "trailer" and video.get("series") == "serie-last-scape" and video.get("pushId") == "video-episodio-1000")
+    trailer = (video.get("id") == "trailer-the-last-thief" and video.get("kind") == "trailer" and video.get("series") == "serie-last-scape" and video.get("pushId") == "video-episodio-20270101")
     if not trailer and (type(number) is not int or number < 1):
         return
     identifiers = {} if trailer else {
@@ -22,13 +22,14 @@ def check(video):
         "serie-last-scape": f"video-episodio-{1000 + number}",
         "serie-berin-origens": f"video-berin-origens-episodio-{number:02d}",
     }
-    identifier = "video-episodio-1000" if trailer else identifiers.get(video.get("series"))
+    identifier = "video-episodio-20270101" if trailer else identifiers.get(video.get("series"))
     if not identifier or len(identifier) > 32 or (not trailer and identifier != video.get("id")):
         return
     path = video["path"]
-    if not re.fullmatch(r"video/[a-zA-Z0-9_./-]+\.(mp4|m3u8)(\?[a-zA-Z0-9_=-]+)?", path) or not posixpath.normpath(path).startswith("video/"):
+    release = trailer and video.get("releaseAsset") is True and re.fullmatch(r"https://github\.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-trailer-oficial-jan2027/the-last-thief-trailer-oficial-1080p\.mp4", path)
+    if not release and (not re.fullmatch(r"video/[a-zA-Z0-9_./-]+\.(mp4|m3u8)(\?[a-zA-Z0-9_=-]+)?", path) or not posixpath.normpath(path).startswith("video/")):
         raise ValueError("Invalid media path")
-    request = urllib.request.Request(site + path, method="HEAD")
+    request = urllib.request.Request(path if release else site + path, method="HEAD")
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
             if response.status == 200:
