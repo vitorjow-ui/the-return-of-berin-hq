@@ -1166,7 +1166,7 @@
       "synopsis": "The Last Thief estreia em janeiro de 2027. Uma produção Garcia Studios.",
       "reviews": false,
       "pushId": "video-episodio-20270101",
-      "pushEnabled": false,
+      "pushEnabled": true,
       "path": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-trailer-oficial-jan2027/the-last-thief-trailer-oficial-1080p.mp4",
       "download": "https://github.com/vitorjow-ui/the-return-of-berin-hq/releases/download/the-last-thief-trailer-oficial-jan2027/the-last-thief-trailer-oficial-4k.mp4",
       "releaseAsset": true,
